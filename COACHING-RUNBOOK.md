@@ -18,8 +18,12 @@ In the page run `await SHC.todo()`. It returns:
 `checkPayments`, `plansToMake`, `plansToRedo`, `checkinsDue`, `checkinsToRedo`, `waitingForSimon`.
 
 ## 3. Payments
-For each `checkPayments` client, find the Stripe Checkout session (`stripe_session_id`, or the client's email) with the Stripe connector, account **Simon Hanus Coaching** (sandbox = test mode until the account goes live). The session's `client_reference_id` is the client's id.
-Paid → `await SHC.confirmPayment(id, sessionId)`. Not found → leave it and put it in the report.
+Payments are **real** since 29 Nov 2026 (live Stripe account **Simon Hanus Coaching**, `acct_1UegDPB01btJOCnt`). The Stripe connector only reaches the test sandbox, so check real payments in the Claude app's built-in browser:
+1. Open `https://dashboard.stripe.com/acct_1UegDPB01btJOCnt/search?query=<stripe_session_id>` (a `cs_live_...` id). If the client has no session id, search their email instead.
+2. Open the result. It counts as paid only if the payment shows **Succeeded** (or the checkout session is **Complete**), the amount matches their plan (One-off £80, Monthly £60/month, Premium £100/month), and the session's `client_reference_id` is the client's id.
+3. Paid → `await SHC.confirmPayment(id, sessionId)`. Not found, failed or a different amount → don't confirm; put it in the report for Simon.
+A `cs_test_...` session id means someone paid in test mode (no real money): don't confirm it, tell Simon.
+Never refund, cancel or change anything in Stripe.
 
 ## 4. New plans (`plansToMake`)
 `await SHC.client(id)` gives the answers, flags and logs.

@@ -637,7 +637,7 @@ export function Start({ route, session }) {
                 <label className="check">
                   <input type="checkbox" checked={a.agree_start} onChange={set("agree_start")} />
                   <span>
-                    Please start my coaching straight away. I understand that once my plans are in my client area, I can't cancel that payment for a refund (I can still cancel future months).
+                    Please start my coaching straight away. I understand that once my plans are in my client area, I can't cancel that payment for a refund{p.checkinDays ? " (I can still cancel future months)" : ""}.
                     {E("agree_start") && <span className="err-text"> Required</span>}
                   </span>
                 </label>

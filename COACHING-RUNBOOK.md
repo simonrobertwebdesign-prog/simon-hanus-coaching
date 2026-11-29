@@ -25,6 +25,13 @@ Payments are **real** since 29 Nov 2026 (live Stripe account **Simon Hanus Coach
 A `cs_test_...` session id means someone paid in test mode (no real money): don't confirm it, tell Simon.
 Never refund, cancel or change anything in Stripe.
 
+### Monthly payments still going? (Mondays, and before any check-in)
+`todo().payingMonthly` lists Monthly and Premium clients. For each one, search their email at `https://dashboard.stripe.com/acct_1UegDPB01btJOCnt/search?query=<email>` and open their subscription.
+- **Active:** nothing to do.
+- **Past due / payment failed:** Stripe retries by itself. Tell Simon (name, plan, since when). Keep drafting as normal unless Simon says pause.
+- **Cancelled, or "cancels on <date>":** tell Simon. Coaching carries on to the end of the month they paid for (the terms say so); after that date, don't draft check-ins for them.
+Only look: never retry, refund, cancel or change a subscription yourself.
+
 ## 4. New plans (`plansToMake`)
 `await SHC.client(id)` gives the answers, flags and logs.
 - Heart, chest pain, dizziness/fainting, pregnancy or eating-disorder answers: **don't draft**. Tell Simon first.

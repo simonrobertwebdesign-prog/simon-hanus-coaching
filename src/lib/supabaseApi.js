@@ -6,8 +6,20 @@ const sb = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
 });
 
+// Supabase's own error messages are technical; turn the common ones into plain English.
+export function friendlyError(message = "") {
+  const m = String(message);
+  if (/rate limit/i.test(m)) return "Too many emails have gone out in the last hour. Please try again in an hour.";
+  if (/sending (confirmation|recovery|magic link)? ?email|not authori[sz]ed/i.test(m)) return "We couldn't send the email just now. Please try again later.";
+  if (/already registered|already been registered/i.test(m)) return "There's already an account with that email. Log in instead, or reset your password.";
+  if (/email not confirmed/i.test(m)) return "Please confirm your email first: press the link we emailed you.";
+  if (/password should be at least/i.test(m)) return "Use at least 8 characters for your password.";
+  if (/failed to fetch|network/i.test(m)) return "Couldn't connect. Check your internet and try again.";
+  return m;
+}
+
 function must({ data, error }) {
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(friendlyError(error.message));
   return data;
 }
 

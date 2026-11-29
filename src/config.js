@@ -3,8 +3,8 @@
 export const BRAND = {
   name: "Simon Hanus Coaching",
   coach: "Simon Hanus",
-  // TODO(Simon): the email clients can write to.
-  contactEmail: "",
+  // The email clients can write to (the same support email Stripe shows on receipts).
+  contactEmail: "hsimonrobert26@gmail.com",
   // TODO(Simon): Instagram / TikTok handles, if you want them on the site.
   socials: [],
 };

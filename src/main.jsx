@@ -1,6 +1,15 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { DEMO } from "./config";
 import "./styles.css";
 
-createRoot(document.getElementById("root")).render(<App />);
+// GitHub Pages can't send the header that stops other sites showing ours inside a frame,
+// so the live site refuses to run in one (protects the log-in page from click tricks).
+// The demo previews run inside Claude's frame, so they're left alone.
+const framed = (() => { try { return window.top !== window.self; } catch { return true; } })();
+if (!DEMO && framed) {
+  try { window.top.location.replace(window.location.href); } catch { /* the other site blocked it: show nothing */ }
+} else {
+  createRoot(document.getElementById("root")).render(<App />);
+}

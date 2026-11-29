@@ -40,7 +40,7 @@ const blank = {
   diet: "", allergies: "", likes: "", dislikes: "", meals: "", cooking: "", budget: "", alcohol: "", tracking: "", supplements: "",
   health: {}, health_details: "", peds: "", peds_details: "",
   guardian_name: "", guardian_email: "", guardian_agree: false,
-  agree_terms: false, agree_data: false, agree_results: false,
+  agree_terms: false, agree_start: false, agree_data: false, agree_results: false,
 };
 
 export function Start({ route, session }) {
@@ -118,6 +118,7 @@ export function Start({ route, session }) {
         if (!a.guardian_agree) e.guardian_agree = "Required";
       }
       if (!a.agree_terms) e.agree_terms = "Required";
+      if (!a.agree_start) e.agree_start = "Required";
       if (!a.agree_data) e.agree_data = "Required";
     }
     setErrors(e);
@@ -631,6 +632,13 @@ export function Start({ route, session }) {
                   <span>
                     I agree to the <a href="#terms">terms</a> and I've read the <a href="#health">health disclaimer</a>.
                     {E("agree_terms") && <span className="err-text"> Required</span>}
+                  </span>
+                </label>
+                <label className="check">
+                  <input type="checkbox" checked={a.agree_start} onChange={set("agree_start")} />
+                  <span>
+                    Please start my coaching straight away. I understand that once my plans are in my client area, I can't cancel that payment for a refund (I can still cancel future months).
+                    {E("agree_start") && <span className="err-text"> Required</span>}
                   </span>
                 </label>
                 <label className="check">

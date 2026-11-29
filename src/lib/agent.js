@@ -12,7 +12,7 @@ export function installAgent() {
     version: 1,
     help() {
       return {
-        "todo()": "Everything that needs doing today, grouped.",
+        "todo()": "Everything that needs doing today, grouped. payingMonthly lists Monthly/Premium clients whose Stripe subscription should still be active.",
         "client(id)": "All data for one client, plus a summary for check-ins and a starting point (maintenance guess, tracked numbers, protein) for new plans.",
         "confirmPayment(id, stripeSessionId)": "After checking the payment in Stripe.",
         "draftPlan(clientId, 'training'|'nutrition', content, why[])": "New plan draft for Simon to approve.",
@@ -22,9 +22,11 @@ export function installAgent() {
     },
     async todo() {
       const [clients, appr] = await Promise.all([api.clients(), api.approvals()]);
-      const out = { date: today(), checkPayments: [], plansToMake: [], plansToRedo: [], checkinsDue: [], checkinsToRedo: [], waitingForSimon: appr.plans.length + appr.checkins.length };
+      const out = { date: today(), checkPayments: [], plansToMake: [], plansToRedo: [], checkinsDue: [], checkinsToRedo: [], payingMonthly: [], waitingForSimon: appr.plans.length + appr.checkins.length };
       for (const c of clients) {
         const short = { id: c.id, name: c.full_name, email: c.email, plan: c.plan, flags: c.flags };
+        // Monthly and Premium clients pay every month: the daily run checks their Stripe subscription is still going.
+        if (c.payment_confirmed && planById(c.plan).checkinDays && (c.status === "paid" || c.status === "active")) out.payingMonthly.push({ ...short, status: c.status, stripe_session_id: c.stripe_session_id });
         if (c.status === "paid" && !c.payment_confirmed) out.checkPayments.push({ ...short, stripe_session_id: c.stripe_session_id });
         if (c.status === "paid" && c.payment_confirmed) {
           const b = await api.bundle(c.id);

@@ -66,8 +66,8 @@ export default function App() {
   else if (route.startsWith("app")) page = session.user.role === "coach" ? <Coach route="coach" /> : <Portal route={route} session={session} />;
   else if (route.startsWith("start")) page = <Start route={route} session={session} />;
   else if (route === "paid") page = <Paid session={session} />;
-  else if (route === "login") page = <Login />;
-  else if (route === "signup") page = <Login initialMode="signup" />;
+  else if (route === "login") page = <Login key="login" />;
+  else if (route === "signup") page = <Login key="signup" initialMode="signup" />;
   else if (route === "reset") page = <ResetPassword />;
   else if (["terms", "privacy", "health"].includes(route)) page = <Legal which={route} session={session} />;
   else page = <Home session={session} />;

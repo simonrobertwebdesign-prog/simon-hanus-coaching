@@ -175,7 +175,7 @@ export function Start({ route, session }) {
     try {
       const r = await api.signUp({ email: account.email.trim().toLowerCase(), password: account.password, name: `${a.first_name} ${a.last_name}`.trim() });
       if (r.needsConfirm) {
-        setNote({ kind: "amber", text: "Check your email and press the link to confirm your account. You'll come straight back here to pay. Your answers are saved in this browser." });
+        setNote({ kind: "amber", text: "Check your email (and your spam folder) and press the link to confirm your account. Open it on this same phone or computer: your answers are saved here, and you'll come straight back to pay." });
         return;
       }
       await saveAnswers();

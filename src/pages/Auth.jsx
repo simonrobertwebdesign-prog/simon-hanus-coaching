@@ -19,14 +19,14 @@ export function Login({ initialMode = "login" }) {
         if (f.password.length < 8) throw new Error("Use at least 8 characters for your password.");
         const r = await api.signUp({ email: f.email.trim().toLowerCase(), password: f.password, name: f.name.trim() });
         if (r.needsConfirm) {
-          setNote({ kind: "green", text: "Account made. Check your email and press the link to confirm it." });
+          setNote({ kind: "green", text: "Account made. Check your email (and your spam folder) and press the link to confirm it." });
           return;
         }
         const s = await api.session();
         go(s?.user?.role === "coach" ? "coach" : "app");
       } else if (mode === "reset") {
         await api.resetPassword(f.email.trim());
-        setNote({ kind: "green", text: "If that email has an account, a reset link is on its way." });
+        setNote({ kind: "green", text: "If that email has an account, a reset link is on its way. It can take a minute, and check your spam folder too." });
       } else {
         await api.signIn({ email: f.email.trim().toLowerCase(), password: f.password });
         const s = await api.session();

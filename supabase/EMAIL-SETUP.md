@@ -1,5 +1,18 @@
 # Sign-up and password emails (Brevo)
 
+**Done 29 Nov 2026.** Custom SMTP is on (Brevo login c5c954001@smtp-brevo.com, key named in Brevo,
+stored only in Supabase). The 3 branded templates and subjects below are saved. A test password
+reset to hsimonrobert26@gmail.com showed "Delivered" in Brevo > Transactional > Logs at 23:04.
+"Confirm email" is back on. Brevo's free plan sends 300 emails a day.
+
+Because the sender is a Gmail address, Brevo sends from hsimonrobert26@12962132.brevosend.com
+with the name "Simon Hanus Coaching". That's normal for free addresses. A custom domain later
+would fix it and help keep emails out of spam.
+
+To check an email went out: Brevo > Transactional > Logs (app.brevo.com/transactional/email/logs).
+If the key ever stops working: make a new SMTP key in Brevo and paste it into Supabase's
+SMTP Password box (Simon pastes it, Claude doesn't type keys).
+
 Supabase's built-in email only sends to members of the Supabase team, so real clients never get
 their confirm or password-reset emails. Brevo (free plan) sends them instead.
 

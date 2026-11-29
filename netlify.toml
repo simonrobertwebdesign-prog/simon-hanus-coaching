@@ -1,17 +1,9 @@
 # The live site moved to GitHub Pages on 25 Nov 2026 (Netlify's free credits ran out).
-# "ignore = exit 0" tells Netlify to skip every build, so pushes don't spend credits.
+# The old Netlify address now only sends people to the new one (netlify-redirect/_redirects).
+# Netlify builds only when this file or the redirect folder changes, so ordinary pushes
+# spend no Netlify credits. The first build after the credits reset (18 Dec 2026)
+# publishes the redirect: in Netlify, Deploys > Trigger deploy, or any push.
 [build]
-  command = "npm run build"
-  publish = "dist"
-  ignore = "exit 0"
-
-[build.environment]
-  NODE_VERSION = "20"
-
-# Every page is the same app; routes live after the # in the address.
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Frame-Options = "DENY"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+  command = "echo redirect-only"
+  publish = "netlify-redirect"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify.toml netlify-redirect/"

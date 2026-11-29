@@ -38,8 +38,9 @@ export const PLANS = [
       "Guide to adjusting it yourself",
     ],
     missing: ["Check-ins with your coach", "Plan changes by your coach"],
-    // Stripe payment links. TEST MODE ("buy.stripe.com/test_...") until the coaching Stripe account is live.
-    paymentLink: "https://buy.stripe.com/test_eVq4gybnn04kaLnbw60RG00",
+    // Stripe payment links: REAL payments (live Stripe account "Simon Hanus Coaching", since 29 Nov 2026).
+    // Test links, for trying things without money: oneoff test_eVq4gybnn04kaLnbw60RG00, monthly test_9B68wOajj7wM6v7bw60RG01, premium test_aFa00i6333gw8DffMm0RG02.
+    paymentLink: "https://buy.stripe.com/5kQ6oG2LGbU0dnI5vS2B202",
   },
   {
     id: "monthly",
@@ -60,7 +61,7 @@ export const PLANS = [
       "Plan changes as you progress",
     ],
     missing: [],
-    paymentLink: "https://buy.stripe.com/test_9B68wOajj7wM6v7bw60RG01",
+    paymentLink: "https://buy.stripe.com/aFa00i3PK2jqgzUf6s2B201",
   },
   {
     id: "premium",
@@ -81,11 +82,11 @@ export const PLANS = [
       "Replies to your messages first",
     ],
     missing: [],
-    paymentLink: "https://buy.stripe.com/test_aFa00i6333gw8DffMm0RG02",
+    paymentLink: "https://buy.stripe.com/14A9AS2LG9LS6Zk8I42B200",
   },
 ];
 
 export const planById = (id) => PLANS.find((p) => p.id === id) || PLANS[1];
 
 // Stripe's page where clients manage or cancel a subscription.
-export const STRIPE_CUSTOMER_PORTAL = "https://billing.stripe.com/p/login/test_eVq4gybnn04kaLnbw60RG00";
+export const STRIPE_CUSTOMER_PORTAL = "https://billing.stripe.com/p/login/14A9AS2LG9LS6Zk8I42B200";

@@ -61,6 +61,7 @@ function Showcase() {
   const tabs = [
     ["training", "Your training plan", "Every exercise, set, rep and rest, made for you."],
     ["food", "Your food plan", "Calories, protein and meals you actually like."],
+    ["shop", "Your shopping list", "Everything from the shop you use, with amounts and prices."],
     ["progress", "Your progress", "Strength and bodyweight charts from what you log."],
     ["photos", "Then vs now", "Drag between your first photo and your latest."],
   ];
@@ -121,6 +122,28 @@ function Showcase() {
             </div>
           </div>
         )}
+        {tab === "shop" && (() => {
+          const list = FOOD_JAMIE.shopping || [];
+          const total = list.reduce((n, x) => n + (parseFloat(String(x.price || "").replace(/[^0-9.]/g, "")) || 0), 0);
+          return (
+            <div className="stack">
+              <div className="row between">
+                <h3>{list[0]?.shop || "Your shop"}, this week</h3>
+                <span className="chip green">About £{total.toFixed(2)}</span>
+              </div>
+              <ul className="shop-list static">
+                {list.slice(0, 9).map((x, i) => (
+                  <li key={i}>
+                    <span className="shop-item">{x.item}</span>
+                    <span className="shop-amount">{x.amount}</span>
+                    {x.price && <span className="shop-price">{x.price}</span>}
+                  </li>
+                ))}
+              </ul>
+              <p className="small muted">{list.length > 9 ? `+ ${list.length - 9} more. ` : ""}Real products and prices from the shop's website, checked when your plan is made.</p>
+            </div>
+          );
+        })()}
         {tab === "progress" && (
           <div className="stack" style={{ "--gap": "22px" }}>
             <div>

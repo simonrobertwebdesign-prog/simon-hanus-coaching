@@ -3,13 +3,13 @@ import { Nav, Footer } from "./Home";
 
 // Written to UK rules (Consumer Contracts Regulations, UK GDPR) but not checked by a lawyer yet.
 const contact = BRAND.contactEmail ? `email ${BRAND.contactEmail}` : "send your coach a message from your client area";
-const UPDATED = "29 November 2026";
+const UPDATED = "30 November 2026";
 
 const pages = {
   terms: {
     title: "Terms",
     body: [
-      ["Who we are", `${BRAND.name} is run by ${BRAND.coach}, a sole trader in Oxfordshire, England. "We" and "us" mean ${BRAND.coach}. To get in touch, ${contact}.`],
+      ["Who we are", `${BRAND.name} is run by ${BRAND.coach}, a sole trader based at ${BRAND.address}, England. "We" and "us" mean ${BRAND.coach}. To get in touch, ${contact}.`],
       ["What you're buying", "A training plan and a food plan built for you from your questionnaire, with a shopping list for the shops you use, and access to your client area. On Monthly and Premium, check-ins every 2 weeks or every week, where your plans are reviewed and updated. On the One-off plan, a guide to adjusting the plan yourself."],
       ["Who can join", "Anyone aged 14 or over can join. If you're under 18, a parent or guardian must agree in the questionnaire, and we may contact them about your coaching. Answer the questionnaire honestly, including the health questions. We may refuse or pause coaching if it isn't safe, and refund any unused payment."],
       ["Payments", "Payments are taken by Stripe. The prices shown are the full prices: we're not VAT-registered, so there's nothing extra to add. The One-off plan is a single payment. Monthly and Premium are charged every month on the day you joined until you cancel. Stripe emails you a receipt each time."],
@@ -23,7 +23,7 @@ const pages = {
   privacy: {
     title: "Privacy policy",
     body: [
-      ["Who we are", `${BRAND.coach}, trading as ${BRAND.name}, decides how your information is used (the "controller"). To get in touch, ${contact}.`],
+      ["Who we are", `${BRAND.coach}, trading as ${BRAND.name}, decides how your information is used (the "controller"). Address: ${BRAND.address}. To get in touch, ${contact}.`],
       ["What we collect", "Your name, email and questionnaire answers, including health information you choose to give (health questions, medicines, eating history, what you eat now and whether you use performance-enhancing drugs). If you're under 18, your parent or guardian's name and email. Your training and bodyweight logs, check-in answers, messages and progress photos. Stripe handles your card details; we never see them."],
       ["Why, and what makes it lawful", "To build and update your plans, run check-ins and keep your account working: we need this to give you the coaching you paid for. We use your health information and photos only with your clear consent, which you give in the questionnaire. If you're under 18, your parent or guardian gives consent too, and we don't collect progress photos. We keep payment records because tax law says we must."],
       ["Who can see it", `Only you and ${BRAND.coach}. We use an AI assistant (Claude, made by Anthropic) to help draft plans and check-ins from your data. Nothing is decided by a computer alone: every plan and message is checked by ${BRAND.coach} before you see it. Your account and photos are stored with Supabase in Ireland (EU), payments go through Stripe, and the website itself is hosted by GitHub Pages. Some of these companies, like Anthropic, are in the US; they're bound by data protection terms with safeguards for that. We never sell your data or use it for adverts.`],

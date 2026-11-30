@@ -5,6 +5,8 @@ export const BRAND = {
   coach: "Simon Hanus",
   // The email clients can write to (the same support email Stripe shows on receipts).
   contactEmail: "hsimonrobert26@gmail.com",
+  // Postal address on the terms and privacy pages (UK law for selling online). Simon, 30 Nov 2026.
+  address: "6 Westfield View, Combe, Oxfordshire OX29 8FA",
   // TODO(Simon): Instagram / TikTok handles, if you want them on the site.
   socials: [],
 };

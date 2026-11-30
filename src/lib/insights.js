@@ -7,8 +7,11 @@ export function strengthSeries(workouts, exercise) {
   for (const w of workouts) {
     const e = (w.entries || []).find((x) => x.exercise === exercise);
     const b = e && bestSet(e.sets);
-    if (b) pts.push({ date: w.date, value: Math.round(b.e1rm * 10) / 10, set: b });
+    if (b) pts.push({ date: w.date, value: b.e1rm > 0 ? Math.round(b.e1rm * 10) / 10 : b.reps, set: b });
   }
+  // Bodyweight lifts that later get weight added (pull-ups, dips): plot the kg added, so adding weight shows as progress.
+  const bw = pts.filter((x) => x.set.weight === 0).length;
+  if (bw && bw < pts.length) for (const x of pts) x.value = x.set.weight;
   return pts.sort((a, b) => (a.date < b.date ? -1 : 1));
 }
 
@@ -27,10 +30,30 @@ export function lifts(workouts) {
         sessions: s.length,
         first,
         last,
-        change: first && last ? ((last.value - first.value) / first.value) * 100 : 0,
+        ...changeOf(first, last),
         stalled,
       };
     });
+}
+
+// Change from the first logged best set to the latest. Weighted lifts compare estimated
+// one-rep maxes; bodyweight lifts compare reps; going from bodyweight to added weight shows the kg added.
+function changeOf(first, last) {
+  if (!first || !last) return { change: 0, changeText: "—" };
+  const fw = first.set.weight, lw = last.set.weight;
+  let change, changeText;
+  if (fw > 0 && lw > 0) {
+    change = ((last.value - first.value) / first.value) * 100;
+    changeText = `${change > 0 ? "+" : ""}${change.toFixed(0)}%`;
+  } else if (fw === 0 && lw === 0) {
+    const d = last.set.reps - first.set.reps;
+    change = (d / first.set.reps) * 100;
+    changeText = `${d > 0 ? "+" : ""}${d} rep${Math.abs(d) === 1 ? "" : "s"}`;
+  } else {
+    change = lw > fw ? 100 : -100;
+    changeText = lw > fw ? `+${lw} kg added` : "Back to bodyweight";
+  }
+  return { change, changeText };
 }
 
 export function weeklySessions(workouts, weeks = 8) {
@@ -143,8 +166,8 @@ export function checkinSummary(b) {
     body: bodySummary(b.body),
     lifts: lifts(b.workouts).slice(0, 8).map((l) => ({
       name: l.name,
-      best_now: l.last && `${l.last.set.weight} kg × ${l.last.set.reps}`,
-      best_start: l.first && `${l.first.set.weight} kg × ${l.first.set.reps}`,
+      best_now: l.last && `${l.last.set.weight > 0 ? l.last.set.weight + " kg" : "bodyweight"} × ${l.last.set.reps}`,
+      best_start: l.first && `${l.first.set.weight > 0 ? l.first.set.weight + " kg" : "bodyweight"} × ${l.first.set.reps}`,
       change_pct: Math.round(l.change * 10) / 10,
       stalled: l.stalled,
     })),

@@ -1020,6 +1020,12 @@ h4 { font-weight: 700; font-variation-settings: "wdth" 105; }
 .calc-num { font-size: clamp(2.4rem, 4.4vw, 4.4rem); white-space: nowrap; }
 .calc-num.small-num { font-size: clamp(2rem, 3.4vw, 3.2rem); }
 .calc-goal { color: var(--ink-2); font-size: 0.98rem; max-width: 46ch; }
+/* small phones (iPhone SE and narrower): the big numbers were clipped on the right */
+@media (max-width: 400px) {
+  .calc { padding: 24px 18px; }
+  .calc-num { font-size: 9vw; }
+  .calc-num.small-num { font-size: 8vw; }
+}
 
 /* ---------- the same finish on every page ---------- */
 .panel, .stat, .wizard-main, .approval, .logger-ex, .hist-row, .macro, .modal {

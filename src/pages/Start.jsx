@@ -58,7 +58,9 @@ export function Start({ route, session }) {
     if (!s.came_from) s.came_from = adFromUrl();
     return s;
   });
-  const [step, setStep] = useState(fromRoute ? 1 : saved?.step ?? 0);
+  // Coming in from a plan button starts at "About you", unless this plan is already part-done
+  // (a refresh, or coming back later): then carry on from the saved step.
+  const [step, setStep] = useState(fromRoute ? (saved?.plan === fromRoute && saved?.step > 1 ? saved.step : 1) : saved?.step ?? 0);
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState(null);
@@ -646,7 +648,7 @@ export function Start({ route, session }) {
                 <label className="check">
                   <input type="checkbox" checked={a.agree_data} onChange={set("agree_data")} />
                   <span>
-                    I'm happy for Simon Hanus Coaching to keep my answers, health information, logs{minor ? "" : " and progress photos"} to coach me. I can ask for them to be deleted at any time (<a href="#privacy">privacy policy</a>).
+                    I'm happy for Simon Hanus Coaching to keep my answers, health information{minor ? " and logs" : ", logs and progress photos"} to coach me. I can ask for them to be deleted at any time (<a href="#privacy">privacy policy</a>).
                     {E("agree_data") && <span className="err-text"> Required</span>}
                   </span>
                 </label>

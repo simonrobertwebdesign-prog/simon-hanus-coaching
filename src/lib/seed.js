@@ -284,7 +284,7 @@ function genWorkouts(plan, startISO, weeks, seed, opts = {}) {
         const top = hi || lo || 10;
         const b = base[e.name];
         const prog = opts.stall?.includes(e.name) && w > weeks - 3 ? weeks - 3 : w;
-        const weight = round(b + prog * (b > 60 ? 2.5 : 1.25) * 0.5, b > 30 ? 2.5 : 1);
+        const weight = b === 0 && !opts.addWeight?.includes(e.name) ? round(prog * 0.6, 1) : round(b + prog * (b > 60 ? 2.5 : b > 20 ? 1.25 : 0.5) * 0.5, b > 30 ? 2.5 : 1);
         const sets = Array.from({ length: e.sets }, (_, si) => ({
           weight,
           reps: Math.max(lo || 5, top - si - Math.floor(r() * 2)),
@@ -379,13 +379,18 @@ export function buildSeed() {
 
   const workouts = {
     "c-jamie": genWorkouts(TRAINING_JAMIE, jamieStart, 8, 7, {
-      base: { "Bench press": 62.5, "Back squat": 80, "Overhead press": 40, "Trap bar deadlift": 110, "Chest-supported row": 50, "Pull-up": 0, "Romanian deadlift": 70, "Leg press": 140, "Incline dumbbell press": 22, "Lat pulldown": 55 },
+      base: {
+        "Bench press": 62.5, "Back squat": 80, "Overhead press": 40, "Trap bar deadlift": 110, "Chest-supported row": 50, "Pull-up": 0, "Romanian deadlift": 70, "Leg press": 140, "Incline dumbbell press": 22, "Lat pulldown": 55,
+        "Lateral raise": 8, "Triceps pushdown": 25, "EZ-bar curl": 25, "Lying leg curl": 35, "Standing calf raise": 60, "Cable crunch": 35,
+        "Machine chest press": 50, "Seated cable row": 55, "Rear delt fly": 8, "Incline dumbbell curl": 10, "Overhead triceps extension": 20,
+        "Hack squat": 60, "Hip thrust": 80, "Walking lunge": 14, "Seated leg curl": 40, "Seated calf raise": 40,
+      },
       stall: ["Overhead press"],
     }),
     "c-priya": genWorkouts(TRAINING_PRIYA, priyaStart, 5, 11, {
-      pattern: [0, 2, 4], base: { "Goblet squat": 18, "Romanian deadlift": 40, "Hip thrust": 60, "Dumbbell bench press": 12 },
+      pattern: [0, 2, 4], base: { "Goblet squat": 18, "Romanian deadlift": 40, "Hip thrust": 60, "Dumbbell bench press": 12, "Cable row": 35, "Lat pulldown": 35, "Lateral raise": 5, "Seated dumbbell press": 10 },
     }),
-    "c-ellie": genWorkouts(TRAINING_PRIYA, ellieStart, 6, 5, { pattern: [0, 2, 4], skip: 0.35 }),
+    "c-ellie": genWorkouts(TRAINING_PRIYA, ellieStart, 6, 5, { pattern: [0, 2, 4], skip: 0.35, base: { "Goblet squat": 14, "Romanian deadlift": 30, "Hip thrust": 50, "Dumbbell bench press": 10, "Cable row": 30, "Lat pulldown": 30, "Lateral raise": 4, "Seated dumbbell press": 8 } }),
   };
 
   const body = {

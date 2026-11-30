@@ -6,7 +6,7 @@ import { Brand, Empty, Field, Icon, Loading, Modal, Plate, PlanChip, useToast } 
 import { LineChart, Bars } from "../components/Chart";
 import { PhotoCompare } from "../components/PhotoCompare";
 import { adherence, bodySummary, checkinState, checkinSummary, lastLogged, lifts, sheetRow, startingCalories, strengthSeries, weeklySessions } from "../lib/insights";
-import { cx, fmtDate, fmtDay, initials, kg, relDay, today } from "../lib/util";
+import { cx, fmtDate, fmtDay, initials, kg, relDay, today, wt } from "../lib/util";
 import { installAgent } from "../lib/agent";
 
 export function Coach({ route }) {
@@ -496,9 +496,9 @@ function Overview({ b, reload }) {
               {list.slice(0, 10).map((l) => (
                 <tr key={l.name}>
                   <td>{l.name}</td>
-                  <td>{l.first.set.weight}×{l.first.set.reps}</td>
-                  <td>{l.last.set.weight}×{l.last.set.reps}</td>
-                  <td className={l.change > 0 ? "up" : l.change < 0 ? "down" : ""}>{l.change > 0 ? "+" : ""}{l.change.toFixed(0)}%</td>
+                  <td>{wt(l.first.set.weight)}×{l.first.set.reps}</td>
+                  <td>{wt(l.last.set.weight)}×{l.last.set.reps}</td>
+                  <td className={l.change > 0 ? "up" : l.change < 0 ? "down" : ""}>{l.changeText}</td>
                   <td>{l.stalled ? <span className="chip amber">Stalled</span> : <span className="chip green">Moving</span>}</td>
                 </tr>
               ))}
@@ -512,7 +512,7 @@ function Overview({ b, reload }) {
           {b.workouts.slice(0, 6).map((w) => (
             <div key={w.id} className="hist-row">
               <span className="small muted">{fmtDay(w.date)}</span>
-              <span><b>{w.day_name}</b><span className="small muted">{(w.entries || []).slice(0, 3).map((e) => { const s = e.sets.filter((x) => x.done); return s.length ? `${e.exercise} ${s[0].weight}×${s.map((x) => x.reps).join("/")}` : null; }).filter(Boolean).join(", ")}</span></span>
+              <span><b>{w.day_name}</b><span className="small muted">{(w.entries || []).slice(0, 3).map((e) => { const s = e.sets.filter((x) => x.done); return s.length ? `${e.exercise} ${wt(s[0].weight)}×${s.map((x) => x.reps).join("/")}` : null; }).filter(Boolean).join(", ")}</span></span>
               {w.notes ? <span className="chip blue">Note</span> : <span />}
             </div>
           ))}

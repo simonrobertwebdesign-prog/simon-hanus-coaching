@@ -11,7 +11,7 @@ const METHOD = {
     intro: "How your sessions are built.",
     items: [
       ["0–2", "Reps left in the tank", "Most sets end close to failure. Heavy barbell lifts stay 1 to 3 reps short, so you stay safe and keep good form."],
-      ["2×", "Every muscle, every week", "Each muscle trained at least twice a week, as long as your days allow it."],
+      ["2×", "Every muscle, twice a week", "Each muscle trained at least twice a week, as long as your days allow it."],
       ["6–20", "Hard sets per muscle", "Set by your experience: about 6 to 10 a week when you start, up to around 20 when you're advanced."],
       ["+1", "Reps first, then weight", "Hit the top of your rep range on every set, then add the smallest weight jump. Rest 2 to 3 minutes on the big lifts."],
     ],

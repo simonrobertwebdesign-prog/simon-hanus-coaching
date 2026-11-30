@@ -25,6 +25,8 @@ Payments are **real** since 29 Nov 2026 (live Stripe account **Simon Hanus Coach
 A `cs_test_...` session id means someone paid in test mode (no real money): don't confirm it, tell Simon.
 Never refund, cancel or change anything in Stripe.
 
+**First real payment ever:** put this at the top of the report: "You've got your first paying client, so pay the ICO data protection fee now (£52 a year at ico.org.uk/fee)." Simon decided on 30 Nov to pay it when the first client pays. Keep reminding him in each report until he says it's paid, then note it in the Brain.
+
 ### Monthly payments still going? (Mondays, and before any check-in)
 `todo().payingMonthly` lists Monthly and Premium clients. For each one, search their email at `https://dashboard.stripe.com/acct_1UegDPB01btJOCnt/search?query=<email>` and open their subscription.
 - **Active:** nothing to do.

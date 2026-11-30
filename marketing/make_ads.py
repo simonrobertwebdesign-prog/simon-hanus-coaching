@@ -121,14 +121,14 @@ def ad2(h):
     return f"""{css}
 <div class="brand" style="top:{top}px"><i></i>Simon Hanus Coaching</div>
 <div class="col" style="top:{top+104}px">
-  <h1 class="hf" style="font-size:{92 if story else 88}px">Your food plan comes with a shopping list.</h1>
-  <p class="lf">For the supermarket you already use.</p>
+  <h1 class="hf" style="font-size:{92 if story else 88}px">Premium comes with a shopping list.</h1>
+  <p class="lf">For the supermarket you already use, in your budget.</p>
   <div class="card2">
     <div class="top"><b>This week</b><span class="chip">About £{total:.2f}</span></div>
     <ul>{rows}</ul>
     <div class="note">Example list. Your real one is checked on your shop's website when your plan is made.</div>
   </div>
-  <div class="pf">Coaching from £60 a month</div>
+  <div class="pf">Premium, £100 a month</div>
 </div>"""
 
 
@@ -140,7 +140,7 @@ def ad3(h):
     pcx, pcy = (960, 1360) if story else (965, 1130)
     pts = [
         "A training plan for your days and gym",
-        "A food plan with a shopping list",
+        "A food plan built around how you eat",
         "A check-in every 2 weeks",
         "Your own client area to log it all",
     ]

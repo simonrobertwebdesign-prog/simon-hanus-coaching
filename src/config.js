@@ -52,7 +52,7 @@ export const PLANS = [
     plate: 20,
     colour: "crimson",
     checkinDays: 14,
-    popular: true,
+    // No "Recommended" badge on any plan: people pick for themselves (Simon, 30 Nov: "no recommended badge let them decide").
     blurb: "A fuller questionnaire for a more detailed plan, and a check-in every 2 weeks that moves it forward with you.",
     includes: [
       "Fuller questionnaire: your day, history and habits",

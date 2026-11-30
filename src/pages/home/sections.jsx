@@ -321,9 +321,8 @@ function PlanCard({ p }) {
     });
   });
   return (
-    <article ref={ref} className={"plan2 " + p.colour + (p.popular ? " popular" : "")}>
+    <article ref={ref} className={"plan2 " + p.colour}>
       <div className="plan2-shine" aria-hidden="true" />
-      {p.popular && <span className="ribbon">Recommended</span>}
       <PlateArt plan={p.id} className="spin" />
       <h3>{p.name}</h3>
       <span className="small muted">{p.plate} kg plate, {p.checkinDays ? `check-in every ${p.checkinDays === 7 ? "week" : "2 weeks"}` : "no check-ins"}</span>
@@ -341,7 +340,7 @@ function PlanCard({ p }) {
         {p.includes.map((i) => <li key={i}><span className="tick" aria-hidden="true">✓</span>{i}</li>)}
         {p.missing.map((i) => <li key={i} className="no"><span className="cross" aria-hidden="true">–</span><span><span className="sr-only">Not included: </span>{i}</span></li>)}
       </ul>
-      <button className={"btn block" + (p.popular ? "" : " ghost")} onClick={() => go("start-" + p.id)}>Choose {p.name.toLowerCase()}</button>
+      <button className="btn block" onClick={() => go("start-" + p.id)}>Choose {p.name.toLowerCase()}</button>
     </article>
   );
 }

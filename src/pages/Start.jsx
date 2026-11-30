@@ -191,6 +191,20 @@ export function Start({ route, session }) {
     }
   }
 
+  // Someone who already has an account and saved answers (for example they confirmed their email
+  // on another phone, or pressed "Go to payment" in their area) shouldn't fill everything in again:
+  // not paid yet = straight to the payment step for their plan; already paid = their area, so nobody pays twice.
+  useEffect(() => {
+    if (!loggedIn) return;
+    let off = false;
+    api.myClient().then((c) => {
+      if (off || !c) return;
+      if (c.status === "new") { setPlan(c.plan); setStep(9); }
+      else go("app");
+    }).catch(() => {});
+    return () => { off = true; };
+  }, [loggedIn]);
+
   // After confirming email, the person lands back here logged in.
   useEffect(() => {
     if (step === 8 && loggedIn) {

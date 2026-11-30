@@ -171,6 +171,10 @@ create function public.start_client(p_plan text, p_full_name text, p_answers jso
 language plpgsql security definer set search_path = public as $$
 begin
   if auth.uid() is null then raise exception 'Not signed in'; end if;
+  -- once someone has paid, their plan and answers can't be swapped from the website (30 Nov 2026)
+  if exists (select 1 from clients where id = auth.uid() and status <> 'new') then
+    raise exception 'Your coaching has already started. Message your coach to change anything.';
+  end if;
   insert into clients (id, full_name, email, plan, flags)
   values (auth.uid(), p_full_name, (select email from profiles where id = auth.uid()), p_plan,
           coalesce(p_answers->'_flags', '[]'::jsonb))

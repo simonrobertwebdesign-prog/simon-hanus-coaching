@@ -48,7 +48,7 @@ const blank = {
 export function Start({ route, session }) {
   const saved = store("shc-q");
   const fromRoute = route.startsWith("start-") ? route.slice(6) : null;
-  const [plan, setPlan] = useState(fromRoute || saved?.plan || "monthly");
+  const [plan, setPlan] = useState(fromRoute || saved?.plan || ""); // no plan picked for them
   const [a, setA] = useState(() => {
     const s = { ...blank, ...(saved?.answers || {}) };
     // answers saved before the tracking question changed (23 Nov)
@@ -99,6 +99,7 @@ export function Start({ route, session }) {
       const v = a[k];
       if (v === "" || v == null || (Array.isArray(v) && !v.length)) e[k] = msg;
     };
+    if (s === 0 && !plan) e.plan = "Pick a plan to continue";
     if (s === 1) {
       need("first_name"); need("last_name"); need("age"); need("sex");
       if (a.age && !(Number.isInteger(+a.age) && +a.age > 0 && +a.age <= 100)) e.age = "Please enter your age in years.";
@@ -256,13 +257,17 @@ export function Start({ route, session }) {
       </header>
       <main className="wrap wizard">
         <aside className="wizard-side">
-          <div className="row" style={{ gap: 12 }}>
-            <Plate plan={plan} size={44} />
-            <div>
-              <b>{p.name}</b>
-              <div className="small muted">£{p.price} {p.period === "once" ? "one payment" : "a month"}</div>
+          {plan ? (
+            <div className="row" style={{ gap: 12 }}>
+              <Plate plan={plan} size={44} />
+              <div>
+                <b>{p.name}</b>
+                <div className="small muted">£{p.price} {p.period === "once" ? "one payment" : "a month"}</div>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div><b>Pick your plate</b><div className="small muted">Three plans to choose from</div></div>
+          )}
           <div className="progress-bar" style={{ marginTop: 18 }} aria-hidden="true"><i style={{ width: ruler + "%" }} /></div>
           <ol>
             {STEPS.map((s, i) => (
@@ -286,7 +291,7 @@ export function Start({ route, session }) {
                   <button
                     key={x.id}
                     type="button"
-                    onClick={() => setPlan(x.id)}
+                    onClick={() => { setPlan(x.id); setErrors((e) => ({ ...e, plan: undefined })); }}
                     className="choice plan-pick"
                     aria-pressed={plan === x.id}
                   >
@@ -299,6 +304,7 @@ export function Start({ route, session }) {
                     <b className="pp-price">£{x.price}{x.period === "month" ? "/mo" : ""}</b>
                   </button>
                 ))}
+                {E("plan") && <div className="err-text" role="alert">{E("plan")}</div>}
               </div>
             </>
           )}

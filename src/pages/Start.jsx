@@ -3,6 +3,7 @@ import { PLANS, planById, adFromUrl } from "../config";
 import { api } from "../lib/api";
 import { go } from "../lib/router";
 import { store, cx } from "../lib/util";
+import { asks, forPlan, questionCount, minutesFor } from "../lib/tiers";
 import { Brand, Choices, Field, Plate, Seg } from "../components/ui";
 
 const HEALTH = [
@@ -37,6 +38,7 @@ const blank = {
   experience: "", consistent: "", days: "", train_days: [], session: "", where: "", gym_name: "", equipment: [], dumbbell_max: "", routine: "", lifts: "", style_pref: "", priority: [], likes_ex: "", dislikes_ex: "", injuries: "", cardio_likes: [],
   work: "", steps: "", other_activity: "", sleep: "", stress: "", train_time: "",
   weight_trend: "", dieting: "", calories_now: "", protein_now: "", maintenance_known: "", scales: [], normal_day: "", eating_out: "", food_style: "", supps_open: "", shops: [], shops_other: "", shop_size: "", shop_where: "", found_us: "", came_from: "", anything_else: "",
+  day_shape: "", household: "", prep: "", kitchen: [],
   diet: "", allergies: "", likes: "", dislikes: "", meals: "", cooking: "", budget: "", alcohol: "", tracking: "", supplements: "",
   health: {}, health_details: "", peds: "", peds_details: "",
   guardian_name: "", guardian_email: "", guardian_agree: false,
@@ -84,12 +86,16 @@ export function Start({ route, session }) {
   // Only a "Yes" in the health check needs more detail; injuries are already described on the training step.
   const healthYes = HEALTH.some(([k]) => a.health[k] === "Yes");
 
+  // Each plan has its own questionnaire: a heavier plate asks more (see lib/tiers.js).
+  const has = (k) => asks(plan, k);
+
   // Logged in already? Skip the account step.
   const loggedIn = !!session?.user && session.user.role !== "coach";
 
   function validate(s) {
     const e = {};
     const need = (k, msg = "Please answer this") => {
+      if (!asks(plan, k)) return; // not on this plan's questionnaire
       const v = a[k];
       if (v === "" || v == null || (Array.isArray(v) && !v.length)) e[k] = msg;
     };
@@ -106,8 +112,8 @@ export function Start({ route, session }) {
     if (s === 5) {
       need("weight_trend", "Please pick one"); need("dieting", "Please pick one"); need("tracking", "Please pick one");
       need("diet"); need("cooking"); need("meals"); need("food_style", "Please pick one");
-      if (!a.shops?.length) e.shops = "Pick at least one";
-      const num = (k, lo, hi, msg) => { if (a[k] !== "" && !(+a[k] >= lo && +a[k] <= hi)) e[k] = msg; };
+      if (has("shops") && !a.shops?.length) e.shops = "Pick at least one";
+      const num = (k, lo, hi, msg) => { if (asks(plan, k) && a[k] !== "" && !(+a[k] >= lo && +a[k] <= hi)) e[k] = msg; };
       num("calories_now", 800, 8000, "Enter calories a day, e.g. 2400");
       num("maintenance_known", 1000, 8000, "Enter calories a day, e.g. 2600");
       num("protein_now", 10, 500, "Enter grams a day, e.g. 140");
@@ -144,7 +150,7 @@ export function Start({ route, session }) {
     if (minor) extra.push(`Under 18 (age ${a.age}). Parent/guardian ${a.guardian_name.trim()} (${a.guardian_email.trim()}) agreed.`);
     if (a.peds === "Yes, now") extra.push("Using steroids or other PEDs now" + (a.peds_details.trim() ? ": " + a.peds_details.trim() : ""));
     const clean = minor ? { ...a, agree_results: false } : { ...a, guardian_name: "", guardian_email: "", guardian_agree: false };
-    const answers = { ...clean, height_cm, weight_kg, _flags: [...flags, ...extra], submitted_at: new Date().toISOString() };
+    const answers = { ...forPlan(clean, plan), height_cm, weight_kg, _flags: [...flags, ...extra], submitted_at: new Date().toISOString() };
     await api.startClient({ plan, full_name: `${a.first_name} ${a.last_name}`.trim(), answers });
   }
 
@@ -274,7 +280,7 @@ export function Start({ route, session }) {
           {step === 0 && (
             <>
               <h1 id="step-title" style={{ marginTop: 8 }}>Pick your plan</h1>
-              <p className="intro">All three include a training plan and a food plan built for you. Not sure? Pick the closest one: you can message your coach to change it later.</p>
+              <p className="intro">All three include a training plan and a food plan built for you. The heavier the plate, the more we ask, so the more your plans fit your life. Not sure? Pick the closest one: you can message your coach to change it later.</p>
               <div className="wizard-body">
                 {PLANS.map((x) => (
                   <button
@@ -288,6 +294,7 @@ export function Start({ route, session }) {
                     <span className="pp-text">
                       <b className="pp-name">{x.name}</b>
                       <span className="pp-blurb">{x.blurb}</span>
+                      <span className="pp-depth">{questionCount(x.id)} questions, about {minutesFor(x.id)} minutes</span>
                     </span>
                     <b className="pp-price">£{x.price}{x.period === "month" ? "/mo" : ""}</b>
                   </button>
@@ -355,37 +362,51 @@ export function Start({ route, session }) {
                 {a.goal === "Not sure: my coach decides" && (
                   <p className="small muted">No problem. Your coach picks the best start from your answers and tells you why.</p>
                 )}
-                <Field label="Anything specific?" hint="E.g. lose 6 kg, bench 100 kg, bigger arms.">
-                  <input className="input" value={a.target} onChange={set("target")} />
-                </Field>
-                <div className="two">
-                  <Field label="Got a date to aim for?" hint="E.g. holiday on 12 June. Leave blank if not.">
-                    <input className="input" value={a.event} onChange={set("event")} />
+                {has("target") && (
+                  <Field label="Anything specific?" hint="E.g. lose 6 kg, bench 100 kg, bigger arms.">
+                    <input className="input" value={a.target} onChange={set("target")} />
                   </Field>
-                  <Field label="Want to compete one day?">
-                    <Choices options={["No", "Maybe one day", "Yes, I've got a show or meet booked"]} value={a.compete} onChange={set("compete")} label="Compete" />
-                  </Field>
-                </div>
+                )}
+                {has("event") && <div className="two">
+                  {has("event") && (
+                    <Field label="Got a date to aim for?" hint="E.g. holiday on 12 June. Leave blank if not.">
+                      <input className="input" value={a.event} onChange={set("event")} />
+                    </Field>
+                  )}
+                  {has("compete") && (
+                    <Field label="Want to compete one day?">
+                      <Choices options={["No", "Maybe one day", "Yes, I've got a show or meet booked"]} value={a.compete} onChange={set("compete")} label="Compete" />
+                    </Field>
+                  )}
+                </div>}
                 <div className="two">
                   <Field label="Goal weight, if you have one" hint={a.weight_unit === "st" ? "E.g. 11 st 10 lb. Leave blank if not." : "E.g. 75 kg. Leave blank if not."}>
                     <input className="input" value={a.goal_weight} onChange={set("goal_weight")} />
                   </Field>
-                  <Field label="Waist, if you know it" hint="Around your belly button, e.g. 84 cm or 33 in. A tape measure tells you more than the scales.">
-                    <input className="input" value={a.waist} onChange={set("waist")} />
-                  </Field>
+                  {has("waist") && (
+                    <Field label="Waist, if you know it" hint="Around your belly button, e.g. 84 cm or 33 in. A tape measure tells you more than the scales.">
+                      <input className="input" value={a.waist} onChange={set("waist")} />
+                    </Field>
+                  )}
                 </div>
                 <Field label="Which sounds most like you now?" hint="Helps set how fast to gain or lose.">
                   <Choices options={["Lean", "In between", "Carrying extra fat", "Not sure"]} value={a.body_now} onChange={set("body_now")} label="Body now" />
                 </Field>
-                <Field label="Why now?" error={E("why_now")}>
-                  <textarea className={cx("textarea", E("why_now") && "err")} value={a.why_now} onChange={set("why_now")} />
-                </Field>
-                <Field label="What's held you back before?">
-                  <textarea className="textarea" value={a.holding_back} onChange={set("holding_back")} />
-                </Field>
-                <Field label="Have you had a coach before?">
-                  <Choices options={["No", "Yes, it went well", "Yes, it didn't work out"]} value={a.coached_before} onChange={set("coached_before")} label="Coached before" />
-                </Field>
+                {has("why_now") && (
+                  <Field label="Why now?" error={E("why_now")}>
+                    <textarea className={cx("textarea", E("why_now") && "err")} value={a.why_now} onChange={set("why_now")} />
+                  </Field>
+                )}
+                {has("holding_back") && (
+                  <Field label="What's held you back before?">
+                    <textarea className="textarea" value={a.holding_back} onChange={set("holding_back")} />
+                  </Field>
+                )}
+                {has("coached_before") && (
+                  <Field label="Have you had a coach before?">
+                    <Choices options={["No", "Yes, it went well", "Yes, it didn't work out"]} value={a.coached_before} onChange={set("coached_before")} label="Coached before" />
+                  </Field>
+                )}
               </div>
             </>
           )}
@@ -399,17 +420,21 @@ export function Start({ route, session }) {
                 <Field label="How long have you been training properly?" error={E("experience")}>
                   <Choices options={["Not yet", "Under 6 months", "6 months – 2 years", "2–5 years", "5+ years"]} value={a.experience} onChange={set("experience")} label="Experience" />
                 </Field>
-                {a.experience && a.experience !== "Not yet" && (
+                {has("consistent") && a.experience && a.experience !== "Not yet" && (
                   <Field label="Have you trained regularly for the last 3 months?">
                     <Choices options={["Yes", "On and off", "No, I'm coming back after a break"]} value={a.consistent} onChange={set("consistent")} label="Training lately" />
                   </Field>
                 )}
-                <Field label="What does your training look like now?" hint="Rough is fine: days, split, favourite lifts.">
-                  <textarea className="textarea" value={a.routine} onChange={set("routine")} />
-                </Field>
-                <Field label="Best lifts, if you know them" hint="E.g. bench 80 kg × 5, squat 100 kg × 5.">
-                  <input className="input" value={a.lifts} onChange={set("lifts")} />
-                </Field>
+                {has("routine") && (
+                  <Field label="What does your training look like now?" hint="Rough is fine: days, split, favourite lifts.">
+                    <textarea className="textarea" value={a.routine} onChange={set("routine")} />
+                  </Field>
+                )}
+                {has("lifts") && (
+                  <Field label="Best lifts, if you know them" hint="E.g. bench 80 kg × 5, squat 100 kg × 5.">
+                    <input className="input" value={a.lifts} onChange={set("lifts")} />
+                  </Field>
+                )}
 
                 <h2 className="q-sub">When and where</h2>
                 <Field label="Days a week you can train" error={E("days")}>
@@ -440,20 +465,30 @@ export function Start({ route, session }) {
                   </>
                 )}
 
-                <h2 className="q-sub">What you like</h2>
-                <Field label="How do you like to train?">
-                  <Choices options={["Heavier weights, fewer reps", "Lighter weights, more reps", "A mix", "Not sure: coach decides"]} value={a.style_pref} onChange={set("style_pref")} label="Training style" />
-                </Field>
-                <Field label="Muscles you most want to grow" hint="Pick up to 2, or leave blank for an all-round plan.">
-                  <Choices multi options={["Chest", "Back", "Shoulders", "Arms", "Legs", "Glutes"]} value={a.priority} onChange={(v) => set("priority")(v.slice(-2))} label="Priority muscles" />
-                </Field>
-                <div className="two">
-                  <Field label="Exercises you love" hint="These stay in your plan where they fit."><input className="input" value={a.likes_ex} onChange={set("likes_ex")} /></Field>
-                  <Field label="Exercises you won't do or can't do" hint="These stay out."><input className="input" value={a.dislikes_ex} onChange={set("dislikes_ex")} /></Field>
-                </div>
-                <Field label="Cardio you'd happily do" hint="Pick any. Leave blank if none.">
-                  <Choices multi options={["Walking", "Running", "Cycling", "Rowing", "Stairs or stepper", "Swimming", "Classes or sport"]} value={a.cardio_likes} onChange={set("cardio_likes")} label="Cardio" />
-                </Field>
+                {has("style_pref") && <h2 className="q-sub">What you like</h2>}
+                {has("style_pref") && (
+                  <Field label="How do you like to train?">
+                    <Choices options={["Heavier weights, fewer reps", "Lighter weights, more reps", "A mix", "Not sure: coach decides"]} value={a.style_pref} onChange={set("style_pref")} label="Training style" />
+                  </Field>
+                )}
+                {has("priority") && (
+                  <Field label="Muscles you most want to grow" hint="Pick up to 2, or leave blank for an all-round plan.">
+                    <Choices multi options={["Chest", "Back", "Shoulders", "Arms", "Legs", "Glutes"]} value={a.priority} onChange={(v) => set("priority")(v.slice(-2))} label="Priority muscles" />
+                  </Field>
+                )}
+                {has("likes_ex") && <div className="two">
+                  {has("likes_ex") && (
+                    <Field label="Exercises you love" hint="These stay in your plan where they fit."><input className="input" value={a.likes_ex} onChange={set("likes_ex")} /></Field>
+                  )}
+                  {has("dislikes_ex") && (
+                    <Field label="Exercises you won't do or can't do" hint="These stay out."><input className="input" value={a.dislikes_ex} onChange={set("dislikes_ex")} /></Field>
+                  )}
+                </div>}
+                {has("cardio_likes") && (
+                  <Field label="Cardio you'd happily do" hint="Pick any. Leave blank if none.">
+                    <Choices multi options={["Walking", "Running", "Cycling", "Rowing", "Stairs or stepper", "Swimming", "Classes or sport"]} value={a.cardio_likes} onChange={set("cardio_likes")} label="Cardio" />
+                  </Field>
+                )}
                 <Field label="Any injuries or pain?" hint="Leave blank if none.">
                   <input className="input" value={a.injuries} onChange={set("injuries")} />
                 </Field>
@@ -472,18 +507,29 @@ export function Start({ route, session }) {
                 <Field label="Steps a day (roughly)">
                   <Choices options={["Under 5,000", "5,000–8,000", "8,000–12,000", "12,000+", "No idea"]} value={a.steps} onChange={set("steps")} label="Steps" />
                 </Field>
-                <Field label="Other sport or cardio in a normal week" hint="E.g. football twice a week, 3 runs. Leave blank if none.">
-                  <input className="input" value={a.other_activity} onChange={set("other_activity")} />
-                </Field>
+                {has("other_activity") && (
+                  <Field label="Other sport or cardio in a normal week" hint="E.g. football twice a week, 3 runs. Leave blank if none.">
+                    <input className="input" value={a.other_activity} onChange={set("other_activity")} />
+                  </Field>
+                )}
                 <Field label="Sleep a night" error={E("sleep")}>
                   <Choices options={["Under 6 h", "6–7 h", "7–8 h", "8+ h"]} value={a.sleep} onChange={set("sleep")} label="Sleep" />
                 </Field>
-                <Field label="Stress at the moment">
-                  <Choices options={["Low", "Medium", "High"]} value={a.stress} onChange={set("stress")} label="Stress" />
-                </Field>
-                <Field label="When do you usually train?">
-                  <Choices options={["Morning", "Lunchtime", "After work", "Evening", "It changes"]} value={a.train_time} onChange={set("train_time")} label="Training time" />
-                </Field>
+                {has("stress") && (
+                  <Field label="Stress at the moment">
+                    <Choices options={["Low", "Medium", "High"]} value={a.stress} onChange={set("stress")} label="Stress" />
+                  </Field>
+                )}
+                {has("train_time") && (
+                  <Field label="When do you usually train?">
+                    <Choices options={["Morning", "Lunchtime", "After work", "Evening", "It changes"]} value={a.train_time} onChange={set("train_time")} label="Training time" />
+                  </Field>
+                )}
+                {has("day_shape") && (
+                  <Field label="Walk us through a normal weekday" hint="Rough times are fine, e.g. up at 7, work 9 to 5, gym at 6, bed at 11. Your meals get timed around it.">
+                    <textarea className="textarea" value={a.day_shape} onChange={set("day_shape")} />
+                  </Field>
+                )}
               </div>
             </>
           )}
@@ -491,19 +537,23 @@ export function Start({ route, session }) {
           {step === 5 && (
             <>
               <h1 id="step-title" style={{ marginTop: 8 }}>Food</h1>
-              <p className="intro">Where you're starting from, then the food you like and can afford.</p>
+              <p className="intro">{has("shops") ? "Where you're starting from, the food you like, and where you shop, so your shopping list fits your supermarket and your budget." : "Where you're starting from, then the food you like and can make."}</p>
               <div className="wizard-body">
                 <h2 className="q-sub">Where you're starting</h2>
                 <Field label="Your weight over the last month" error={E("weight_trend")}>
                   <Choices options={["Going down", "About the same", "Going up", "Not sure"]} value={a.weight_trend} onChange={set("weight_trend")} label="Weight trend" />
                 </Field>
-                <Field label="Are you dieting at the moment?" error={E("dieting")}>
-                  <Choices options={["No", "Yes, under 2 months", "Yes, 2–6 months", "Yes, over 6 months"]} value={a.dieting} onChange={set("dieting")} label="Dieting now" />
-                </Field>
-                <Field label="Do you track calories?" error={E("tracking")}>
-                  <Choices options={["Never", "I have before", "Yes, right now"]} value={a.tracking} onChange={set("tracking")} label="Tracking" />
-                </Field>
-                {a.tracking && a.tracking !== "Never" && (
+                {has("dieting") && (
+                  <Field label="Are you dieting at the moment?" error={E("dieting")}>
+                    <Choices options={["No", "Yes, under 2 months", "Yes, 2–6 months", "Yes, over 6 months"]} value={a.dieting} onChange={set("dieting")} label="Dieting now" />
+                  </Field>
+                )}
+                {has("tracking") && (
+                  <Field label="Do you track calories?" error={E("tracking")}>
+                    <Choices options={["Never", "I have before", "Yes, right now"]} value={a.tracking} onChange={set("tracking")} label="Tracking" />
+                  </Field>
+                )}
+                {has("tracking") && a.tracking && a.tracking !== "Never" && (
                   <div className="panel stack" style={{ "--gap": "14px" }}>
                     <span className="small muted">Rough numbers are fine. If you know them, your plan can start from what you really eat instead of a guess.</span>
                     <div className="two">
@@ -522,9 +572,11 @@ export function Start({ route, session }) {
                 <Field label="What do you have at home?" hint="Bathroom scales are for your morning weigh-ins. Kitchen scales help but aren't a must.">
                   <Choices multi options={["Bathroom scales", "Kitchen scales"]} value={a.scales} onChange={set("scales")} label="Scales" />
                 </Field>
-                <Field label="Takeaways or eating out in a normal week">
-                  <Choices options={["Rarely", "1–2 times", "3–5 times", "Most days"]} value={a.eating_out} onChange={set("eating_out")} label="Eating out" />
-                </Field>
+                {has("eating_out") && (
+                  <Field label="Takeaways or eating out in a normal week">
+                    <Choices options={["Rarely", "1–2 times", "3–5 times", "Most days"]} value={a.eating_out} onChange={set("eating_out")} label="Eating out" />
+                  </Field>
+                )}
 
                 <h2 className="q-sub">Your food plan</h2>
                 <Field label="How do you want your food?" error={E("food_style")}>
@@ -533,15 +585,17 @@ export function Start({ route, session }) {
                 <Field label="Supplements in your plan?" hint="Any supplement listed goes in its own table, with how much and when, within safe limits.">
                   <Choices options={["None, food only", "Just protein powder", "Open to proven ones, like creatine", "Not sure: coach decides"]} value={a.supps_open} onChange={set("supps_open")} label="Supplements in plan" />
                 </Field>
-                <Field label="Where do you buy your food?" hint="Pick any. Your food plan only uses things these shops sell, with a shopping list for each." error={E("shops")}>
-                  <Choices multi options={SHOPS} value={a.shops} onChange={set("shops")} label="Shops" />
-                </Field>
-                {a.shops?.includes("Other") && (
+                {has("shops") && (
+                  <Field label="Where do you buy your food?" hint="Pick any. Your food plan only uses things these shops sell, with a shopping list for each." error={E("shops")}>
+                    <Choices multi options={SHOPS} value={a.shops} onChange={set("shops")} label="Shops" />
+                  </Field>
+                )}
+                {has("shops") && a.shops?.includes("Other") && (
                   <Field label="Which other shop?">
                     <input className="input" value={a.shops_other} onChange={set("shops_other")} />
                   </Field>
                 )}
-                {a.shops?.length > 0 && (
+                {has("shops") && a.shops?.length > 0 && (
                   <>
                     <Field label="What kind of store, mostly?" hint="Small stores carry less, so the plan sticks to what they stock.">
                       <Choices options={["A big supermarket", "A small local one (Express, Local, Metro)", "Online delivery", "A mix"]} value={a.shop_size} onChange={set("shop_size")} label="Store size" />
@@ -561,24 +615,45 @@ export function Start({ route, session }) {
                   <Field label="Foods you love"><textarea className="textarea" value={a.likes} onChange={set("likes")} /></Field>
                   <Field label="Foods you won't eat"><textarea className="textarea" value={a.dislikes} onChange={set("dislikes")} /></Field>
                 </div>
-                <Field label="What does a normal day of eating look like?" hint="Rough is fine, e.g. cereal, a meal deal, chicken and pasta, crisps in the evening.">
-                  <textarea className="textarea" value={a.normal_day} onChange={set("normal_day")} />
-                </Field>
+                {has("normal_day") && (
+                  <Field label="What does a normal day of eating look like?" hint="Rough is fine, e.g. cereal, a meal deal, chicken and pasta, crisps in the evening.">
+                    <textarea className="textarea" value={a.normal_day} onChange={set("normal_day")} />
+                  </Field>
+                )}
                 <Field label="Meals a day you'd like" error={E("meals")}>
                   <Choices options={["2", "3", "4", "5"]} value={a.meals} onChange={set("meals")} label="Meals" />
                 </Field>
                 <Field label="Cooking" error={E("cooking")}>
                   <Choices options={["I love cooking", "Basic meals", "As little as possible"]} value={a.cooking} onChange={set("cooking")} label="Cooking" />
                 </Field>
-                <Field label="Food budget a week, roughly">
-                  <Choices options={["Under £40", "£40–£60", "£60–£90", "£90+", "Not sure"]} value={a.budget} onChange={set("budget")} label="Budget" />
-                </Field>
-                <Field label="Alcohol in a normal week">
-                  <Choices options={["None", "1–5 drinks", "6–14 drinks", "15+"]} value={a.alcohol} onChange={set("alcohol")} label="Alcohol" />
-                </Field>
-                <Field label="Supplements you take now" hint="E.g. whey, creatine. Leave blank if none.">
-                  <input className="input" value={a.supplements} onChange={set("supplements")} />
-                </Field>
+                {has("budget") && (
+                  <Field label="Food budget a week, roughly">
+                    <Choices options={["Under £40", "£40–£60", "£60–£90", "£90+", "Not sure"]} value={a.budget} onChange={set("budget")} label="Budget" />
+                  </Field>
+                )}
+                {has("household") && (
+                  <>
+                    <Field label="Who do you shop and cook for?" hint="So the amounts on your shopping list are right.">
+                      <Choices options={["Just me", "Me and a partner", "A family", "A shared kitchen (flat or student house)"]} value={a.household} onChange={set("household")} label="Household" />
+                    </Field>
+                    <Field label="How do you like to cook?">
+                      <Choices options={["Fresh for each meal", "Batch cook 2–3 times a week", "Quick, grab-and-go food"]} value={a.prep} onChange={set("prep")} label="Cooking style" />
+                    </Field>
+                    <Field label="What's in your kitchen?" hint="Pick any. Your meals only use what you have.">
+                      <Choices multi options={["Oven", "Hob", "Microwave", "Air fryer", "Slow cooker", "Blender", "A fridge or microwave at work"]} value={a.kitchen} onChange={set("kitchen")} label="Kitchen" />
+                    </Field>
+                  </>
+                )}
+                {has("alcohol") && (
+                  <Field label="Alcohol in a normal week">
+                    <Choices options={["None", "1–5 drinks", "6–14 drinks", "15+"]} value={a.alcohol} onChange={set("alcohol")} label="Alcohol" />
+                  </Field>
+                )}
+                {has("supplements") && (
+                  <Field label="Supplements you take now" hint="E.g. whey, creatine. Leave blank if none.">
+                    <input className="input" value={a.supplements} onChange={set("supplements")} />
+                  </Field>
+                )}
               </div>
             </>
           )}

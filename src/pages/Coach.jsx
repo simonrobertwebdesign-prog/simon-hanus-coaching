@@ -242,7 +242,7 @@ function PlanApproval({ p, onDone }) {
         onApprove={async () => { await api.approvePlan(p.id); toast("Plan is live for " + p.client?.full_name.split(" ")[0]); onDone(); }}
         onChanges={async (fb) => { await api.requestPlanChanges(p.id, fb); toast("Sent back with your notes"); onDone(); }}
       />
-      {edit && <PlanEditor plan={p} onClose={() => setEdit(false)} onSaved={() => { setEdit(false); onDone(); }} />}
+      {edit && <PlanEditor plan={p} tier={p.client?.plan} onClose={() => setEdit(false)} onSaved={() => { setEdit(false); onDone(); }} />}
     </section>
   );
 }
@@ -454,6 +454,7 @@ function ClientDetail({ id, onChange }) {
       {editing && (
         <PlanEditor
           plan={editing}
+          tier={c.plan}
           onClose={() => setEditing(null)}
           onSaved={() => { setEditing(null); load(); onChange?.(); }}
         />
@@ -535,7 +536,7 @@ const LABELS = {
   routine: "Current training", lifts: "Best lifts", style_pref: "Likes to train", priority: "Priority muscles", likes_ex: "Loves", dislikes_ex: "Won't / can't do", cardio_likes: "Cardio they like", injuries: "Injuries",
   work: "Job / day", steps: "Steps", other_activity: "Other sport / cardio", sleep: "Sleep", stress: "Stress", train_time: "Trains at (time)",
   weight_trend: "Weight, last month", dieting: "Dieting now", tracking: "Tracks calories", calories_now: "Calories now (kcal)", protein_now: "Protein now (g)",
-  maintenance_known: "Their maintenance (kcal)", scales: "Scales at home", eating_out: "Eats out", food_style: "Food style", supps_open: "Supplements in plan", shops: "Shops at", shops_other: "Other shop", shop_size: "Store size", shop_where: "Store / town",
+  maintenance_known: "Their maintenance (kcal)", scales: "Scales at home", eating_out: "Eats out", food_style: "Food style", supps_open: "Supplements in plan", shops: "Shops at", shops_other: "Other shop", shop_size: "Store size", shop_where: "Store / town", household: "Shops and cooks for", prep: "Likes to cook", kitchen: "Kitchen kit", day_shape: "Normal weekday",
   diet: "Diet", allergies: "Allergies", likes: "Foods loved", dislikes: "Won't eat", normal_day: "Normal day of eating", meals: "Meals a day", cooking: "Cooking", budget: "Budget", alcohol: "Alcohol", supplements: "Supplements",
   health_details: "Health details", peds: "Steroids / PEDs", peds_details: "PED details",
   guardian_name: "Parent / guardian", guardian_email: "Guardian email",
@@ -665,7 +666,7 @@ function MessagesTab({ b, reload }) {
 const blankTraining = { title: "", summary: "", days_per_week: 3, schedule: "", effort: "", progression: "", days: [{ name: "Day 1", focus: "", exercises: [{ name: "", sets: 3, reps: "8-12", rest: "2 min", notes: "" }] }], notes: [] };
 const blankFood = { title: "", summary: "", calories: 2200, protein_g: 150, carbs_g: 240, fat_g: 70, water_l: 3, meals: [{ name: "Breakfast", items: [{ food: "", amount: "" }] }], supplements: [], swaps: [], notes: [] };
 
-function PlanEditor({ plan, onClose, onSaved }) {
+function PlanEditor({ plan, tier, onClose, onSaved }) {
   const toast = useToast();
   const isTraining = plan.kind === "training";
   const [c, setC] = useState(() => structuredClone(plan.content || (isTraining ? blankTraining : blankFood)));
@@ -773,7 +774,8 @@ function PlanEditor({ plan, onClose, onSaved }) {
               </table>
               <button className="textbtn small" onClick={() => set("supplements", [...(c.supplements || []), { name: "", dose: "", when: "", why: "" }])}>+ Add supplement</button>
             </div>
-            <div className="panel" style={{ padding: 14 }}>
+            {(planById(tier).shoppingList || c.shopping?.length > 0) && (
+              <div className="panel" style={{ padding: 14 }}>
               <b>Shopping list</b> <span className="small muted">A week's food from their shops, grouped by shop</span>
               <table className="ed-table" style={{ marginTop: 8 }}>
                 <tbody>
@@ -793,6 +795,7 @@ function PlanEditor({ plan, onClose, onSaved }) {
               </table>
               <button className="textbtn small" onClick={() => set("shopping", [...(c.shopping || []), { shop: c.shopping?.at(-1)?.shop || "", item: "", amount: "", price: "" }])}>+ Add item</button>
             </div>
+            )}
             <Field label="Swaps (one per line)"><textarea className="textarea" value={lines("swaps")} onChange={(e) => set("swaps", e.target.value.split("\n").filter(Boolean))} /></Field>
           </>
         )}

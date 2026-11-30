@@ -5,7 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { useGSAP } from "@gsap/react";
-import { PLANS } from "../../config";
+import { PLANS, COMPARE, ALL_PLANS } from "../../config";
+import { LEVEL, questionCount, minutesFor } from "../../lib/tiers";
 import { go } from "../../lib/router";
 import { prefersReduced, finePointer } from "./motion";
 
@@ -202,12 +203,73 @@ export function Pillars() {
 // ---------- how it works: cards that stack as you scroll ----------
 
 const STEPS = [
-  ["Pick your plate", "One-off, monthly or premium. The heavier the plate, the more often you check in."],
-  ["Answer the questions", "About 10 minutes on your goals, training, food and health. Under 18? A parent or guardian signs off."],
-  ["Get your plans", "Training and food plans made for you, in your client area within 48 hours."],
+  ["Pick your plate", "One-off, Monthly or Premium. The heavier the plate, the more we ask and the more coaching you get."],
+  ["Answer the questions", `${minutesFor("oneoff")} to ${minutesFor("premium")} minutes on your goals, training, food and health, depending on your plate. Under 18? A parent or guardian signs off.`],
+  ["Get your plans", "Training and food plans built for you and checked by your coach, in your client area within 48 hours."],
   ["Train and log", "Weights, reps, sets and bodyweight, straight from your phone in the gym."],
-  ["Check in and grow", "Your numbers get read and your plan moves on, every week or every 2 weeks."],
+  ["Check in and grow", "On Monthly and Premium, your numbers get read and your plan moves on, every 2 weeks or every week."],
 ];
+
+// A small piece of the real product next to each step (example numbers).
+function StepArt({ i }) {
+  if (i === 0)
+    return (
+      <div className="sa sa-plates">
+        {PLANS.map((p) => (
+          <div key={p.id}>
+            <PlateArt plan={p.id} />
+            <b>£{p.price}</b>
+            <span>{p.period === "once" ? "once" : "a month"}</span>
+          </div>
+        ))}
+      </div>
+    );
+  if (i === 1)
+    return (
+      <div className="sa sa-q">
+        <span className="sa-k">Days a week you can train</span>
+        <div className="sa-chips">{["2", "3", "4", "5", "6"].map((n) => <span key={n} className={n === "4" ? "on" : ""}>{n}</span>)}</div>
+        <div className="sa-depth">
+          {PLANS.map((p) => (
+            <div key={p.id}>
+              <span>{p.plate} kg</span>
+              <i className={p.colour} style={{ "--w": questionCount(p.id) / questionCount("premium") }} />
+              <span>{questionCount(p.id)}</span>
+            </div>
+          ))}
+          <small>Questions on each plan</small>
+        </div>
+      </div>
+    );
+  if (i === 2)
+    return (
+      <div className="sa sa-plan">
+        <div className="sa-top"><b>Upper / lower, 4 days</b><span className="sa-stamp">Checked by your coach</span></div>
+        <ul>
+          <li><span>Bench press</span><span>3 × 6–8</span></li>
+          <li><span>Chest-supported row</span><span>3 × 8–10</span></li>
+          <li><span>Incline dumbbell press</span><span>3 × 8–12</span></li>
+          <li><span>Lat pulldown</span><span>3 × 10–12</span></li>
+        </ul>
+      </div>
+    );
+  if (i === 3)
+    return (
+      <div className="sa sa-log">
+        <span className="sa-k">Bench press, set 3 of 3</span>
+        <div className="sa-big"><b>65</b> kg <b>× 8</b></div>
+        <span className="sa-last">Last time: 62.5 kg × 8</span>
+        <span className="sa-done">✓ Set done</span>
+      </div>
+    );
+  return (
+    <div className="sa sa-msg">
+      <span className="sa-k">Check-in reply from your coach</span>
+      <p>Bench is up 5 kg in 4 weeks and your weight is moving at the right pace. Keep everything the same this week.</p>
+      <span className="sa-meta">Week 4, example client</span>
+    </div>
+  );
+}
 
 export function StackSteps() {
   const root = useRef(null);
@@ -235,6 +297,7 @@ export function StackSteps() {
                 <h3>{t}</h3>
                 <p>{s}</p>
               </div>
+              <StepArt i={i} />
             </li>
           ))}
         </ol>
@@ -270,6 +333,10 @@ function PlanCard({ p }) {
       </div>
       <span className="small muted per-week">{p.period === "once" ? "No subscription" : `About £${Math.round((p.price * 12) / 52)} a week`}</span>
       <p className="muted">{p.blurb}</p>
+      <div className="depth">
+        <div className="depth-bar" aria-hidden="true">{[1, 2, 3].map((l) => <i key={l} className={l <= LEVEL[p.id] ? "on" : ""} />)}</div>
+        <span>{questionCount(p.id)} questions, about {minutesFor(p.id)} minutes</span>
+      </div>
       <ul>
         {p.includes.map((i) => <li key={i}><span className="tick" aria-hidden="true">✓</span>{i}</li>)}
         {p.missing.map((i) => <li key={i} className="no"><span className="cross" aria-hidden="true">–</span><span><span className="sr-only">Not included: </span>{i}</span></li>)}
@@ -284,11 +351,48 @@ export function PlanCards() {
     <section className="section plans-sec" id="plans">
       <div className="wrap">
         <h2>Pick your plate</h2>
-        <p className="lead" style={{ marginTop: 16, maxWidth: "46ch" }}>Every plan includes a training plan and a food plan built for you. Heavier plate, more coaching.</p>
+        <p className="lead" style={{ marginTop: 16, maxWidth: "52ch" }}>Every plan includes a training plan and a food plan built for you. A heavier plate asks more questions, so your plans fit more of your life, and comes with more coaching.</p>
         <div className="plans2">{PLANS.map((p) => <PlanCard key={p.id} p={p} />)}</div>
-        <p className="small muted" style={{ marginTop: 22 }}>Monthly and Premium renew each month until you cancel. Prices include everything; no extra fees.</p>
+        <p className="small muted" style={{ marginTop: 22 }}>{ALL_PLANS} Monthly and Premium renew each month until you cancel. Prices include everything; no extra fees.</p>
+        <h3 className="cmp-h">Compare the plates</h3>
+        <Compare />
       </div>
     </section>
+  );
+}
+
+function Compare() {
+  return (
+    <div className="cmp-wrap" role="region" aria-label="Compare the plans" tabIndex={0}>
+      <table className="cmp">
+        <thead>
+          <tr>
+            <th scope="col"><span className="sr-only">What you get</span></th>
+            {PLANS.map((p) => (
+              <th scope="col" key={p.id} className={p.colour}>
+                <PlateArt plan={p.id} />
+                <b>{p.name}</b>
+                <span>£{p.price} {p.period === "once" ? "once" : "a month"}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {COMPARE.map(([label, ...vals]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              {vals.map((v, i) => (
+                <td key={i}>
+                  {v === true ? <span className="c-yes">✓<span className="sr-only">Included</span></span>
+                    : v ? <>{v}{label === "Questionnaire" && <small>{questionCount(PLANS[i].id)} questions</small>}</>
+                    : <span className="c-no">–<span className="sr-only">Not included</span></span>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -320,8 +424,8 @@ export function FinalCta() {
     <section className="wrap" style={{ paddingBottom: 40 }}>
       <div ref={spot} className="cta2">
         <div>
-          <h2>Your first plan is 10 minutes away.</h2>
-          <p>Pick your plate, answer the questions, and your plans get built for you.</p>
+          <h2>Start today.</h2>
+          <p>Answer the questions, pay, and your training and food plans arrive within 48 hours, checked by your coach.</p>
         </div>
         <div className="mag-zone">
           <button ref={mag} className="btn big-btn" onClick={() => go("start")}>Start the questionnaire</button>

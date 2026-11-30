@@ -31,15 +31,15 @@ export const PLANS = [
     plate: 15,
     colour: "steel",
     checkinDays: null,
-    blurb: "Your training plan and food plan, built from your answers. Yours to keep.",
+    blurb: "The essentials questionnaire, then a training plan and a food plan built from it. Yours to keep.",
+    // The cards only list what differs; every plan also gets the client area (see ALL_PLANS).
     includes: [
+      "Essentials questionnaire",
       "Training plan built for you",
-      "Food plan and shopping list for your shop",
-      "Client area to log every set",
-      "Progress charts and photos",
+      "Food plan built for you",
       "Guide to adjusting it yourself",
     ],
-    missing: ["Check-ins with your coach", "Plan changes by your coach"],
+    missing: ["Check-ins with your coach", "Shopping list for your supermarket"],
     // Stripe payment links: REAL payments (live Stripe account "Simon Hanus Coaching", since 29 Nov 2026).
     // Test links, for trying things without money: oneoff test_eVq4gybnn04kaLnbw60RG00, monthly test_9B68wOajj7wM6v7bw60RG01, premium test_aFa00i6333gw8DffMm0RG02.
     paymentLink: "https://buy.stripe.com/5kQ6oG2LGbU0dnI5vS2B202",
@@ -53,16 +53,15 @@ export const PLANS = [
     colour: "crimson",
     checkinDays: 14,
     popular: true,
-    blurb: "Your plans, plus a check-in every 2 weeks that moves them forward with you.",
+    blurb: "A fuller questionnaire for a more detailed plan, and a check-in every 2 weeks that moves it forward with you.",
     includes: [
+      "Fuller questionnaire: your day, history and habits",
       "Training plan built for you",
-      "Food plan and shopping list for your shop",
-      "Client area to log every set",
-      "Progress charts and photos",
+      "Food plan built around how you eat now",
       "Check-in every 2 weeks",
       "Plan changes as you progress",
     ],
-    missing: [],
+    missing: ["Shopping list for your supermarket"],
     paymentLink: "https://buy.stripe.com/aFa00i3PK2jqgzUf6s2B201",
   },
   {
@@ -73,12 +72,13 @@ export const PLANS = [
     plate: 25,
     colour: "purple",
     checkinDays: 7,
-    blurb: "Weekly check-ins for faster changes and closer support.",
+    blurb: "The full questionnaire for the most tailored plans, a weekly shopping list for your supermarket, and a check-in every week.",
+    shoppingList: true,
     includes: [
+      "Full questionnaire: everything, shops and budget too",
       "Training plan built for you",
-      "Food plan and shopping list for your shop",
-      "Client area to log every set",
-      "Progress charts and photos",
+      "Food plan from your own supermarket, in your budget",
+      "Weekly shopping list with amounts and prices",
       "Check-in every week",
       "Plan changes as you progress",
       "Replies to your messages first",
@@ -89,6 +89,21 @@ export const PLANS = [
 ];
 
 export const planById = (id) => PLANS.find((p) => p.id === id) || PLANS[1];
+
+// What every plan gets, whichever plate.
+export const ALL_PLANS = "Every plan includes your client area: log every set, see your progress charts, and keep private progress photos.";
+
+// The compare table under the plan cards. One row per difference, in plain words.
+export const COMPARE = [
+  ["Questionnaire", "Essentials", "Fuller: your day, history and habits", "Everything, shops and budget too"],
+  ["Training plan", "Built from your answers", "Built from more detail", "Built from everything you tell us"],
+  ["Food plan", "Built for you", "Built around how you eat now", "From your supermarket, in your budget"],
+  ["Shopping list", null, null, "Every week, with amounts and prices"],
+  ["Check-ins", null, "Every 2 weeks", "Every week"],
+  ["Plan changes", "You adjust it with the guide", "As you progress", "As you progress, small tweaks weekly"],
+  ["Messages to your coach", "Yes", "Yes", "Answered first"],
+  ["Client area, charts and photos", true, true, true],
+];
 
 // Stripe's page where clients manage or cancel a subscription.
 export const STRIPE_CUSTOMER_PORTAL = "https://billing.stripe.com/p/login/14A9AS2LG9LS6Zk8I42B200";

@@ -365,6 +365,10 @@ p { margin: 0; }
 .side nav button[aria-current="page"] { background: var(--paper); color: var(--ink); }
 .side nav svg { width: 20px; height: 20px; flex: none; }
 .side .count { margin-left: auto; background: var(--red); color: #fff; border-radius: 99px; font-size: 0.75rem; padding: 1px 8px; font-weight: 800; }
+.side-plan { display: flex; align-items: center; gap: 10px; margin: 18px 8px 0; padding: 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); }
+.side-plan b { display: block; color: var(--ink); font-size: 0.88rem; }
+.side-plan small { color: #8f9aa5; font-size: 0.78rem; }
+.upsell { padding: 4px 2px; }
 .side .foot { margin-top: auto; display: grid; gap: 6px; padding: 0 8px; font-size: 0.88rem; }
 .side .foot button { background: none; border: 0; color: #9fabb6; text-align: left; padding: 4px 0; cursor: pointer; }
 .side .foot button:hover { color: #fff; }
@@ -1062,6 +1066,8 @@ h4 { font-weight: 700; font-variation-settings: "wdth" 105; }
 .plan-pick { width: 100%; border-radius: 16px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px; text-align: left; }
 .plan-pick .pp-name { display: block; font-size: 1.1rem; }
 .plan-pick .pp-blurb { font-weight: 400; opacity: 0.8; }
+.plan-pick .pp-blurb { display: block; }
+.plan-pick .pp-depth { display: block; margin-top: 6px; font-size: 0.8rem; font-weight: 600; opacity: 0.65; }
 .plan-pick .pp-price { font-size: 1.3rem; white-space: nowrap; }
 @media (max-width: 560px) {
   .plan-pick { grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: start; }
@@ -1110,3 +1116,109 @@ h3[data-h="4"] { margin: 0; font-size: 1rem; line-height: 1.2; font-weight: 700;
   .shop-list.static .shop-amount { grid-column: 1; grid-row: 2; font-size: 0.88rem; margin-top: 0; }
   .shop-list.static .shop-price { grid-column: 2; grid-row: 1 / span 2; }
 }
+
+/* ---------- 30 Nov: three plates, three questionnaires ---------- */
+
+/* How it works: a small piece of the real product beside each step */
+.step-card { grid-template-columns: auto minmax(0, 1fr) minmax(0, 340px); }
+.sa {
+  align-self: center; justify-self: end; width: 100%; max-width: 340px; padding: 18px; border-radius: 16px;
+  background: rgba(10, 10, 12, 0.72); border: 1px solid var(--rule); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.9);
+  font-size: 0.9rem; display: grid; gap: 10px;
+}
+.sa-k { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.sa-plates { grid-template-columns: repeat(3, 1fr); text-align: center; gap: 8px; }
+.sa-plates .plate-art { width: 100%; max-width: 92px; height: auto; display: block; margin: 0 auto 8px; }
+.sa-plates b { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.sa-plates span { font-size: 0.75rem; color: var(--muted); }
+.sa-chips { display: flex; gap: 6px; }
+.sa-chips span { flex: 1; text-align: center; padding: 8px 0; border-radius: 999px; border: 1px solid var(--rule); font-weight: 700; color: var(--graphite); }
+.sa-chips span.on { background: var(--ink); color: #0a0a0b; border-color: var(--ink); }
+.sa-depth { display: grid; gap: 6px; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--rule-soft); }
+.sa-depth > div { display: grid; grid-template-columns: 40px 1fr 24px; gap: 10px; align-items: center; font-size: 0.78rem; color: var(--graphite); font-variant-numeric: tabular-nums; }
+.sa-depth > div > span:last-child { text-align: right; font-weight: 700; color: var(--ink); }
+.sa-depth i { height: 6px; border-radius: 99px; background: var(--rule-soft); position: relative; overflow: hidden; }
+.sa-depth i::after { content: ""; position: absolute; inset: 0; width: calc(var(--w) * 100%); border-radius: inherit; background: var(--steel); }
+.sa-depth i.crimson::after { background: var(--red-hot); }
+.sa-depth i.purple::after { background: #8b3fd1; }
+.sa-depth small { font-size: 0.72rem; color: var(--muted); }
+.sa-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sa-stamp { font-size: 0.72rem; font-weight: 800; color: var(--green); border: 1px solid rgba(63, 178, 127, 0.5); background: var(--green-bg); padding: 3px 9px; border-radius: 999px; }
+.sa-plan ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.sa-plan li { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--rule-soft); color: var(--graphite); }
+.sa-plan li span:first-child { color: var(--ink); font-weight: 600; }
+.sa-big { font-size: 0.95rem; color: var(--muted); }
+.sa-big b { font-size: 2.6rem; color: var(--ink); font-variation-settings: "wdth" 115; line-height: 1; }
+.sa-last { font-size: 0.8rem; color: var(--graphite); }
+.sa-done { justify-self: start; font-size: 0.8rem; font-weight: 800; background: var(--red); color: #fff; padding: 7px 14px; border-radius: 999px; }
+.sa-msg p { margin: 0; padding: 12px 14px; border-radius: 4px 14px 14px 14px; background: var(--surface); color: var(--ink-2); line-height: 1.5; }
+.sa-meta { font-size: 0.72rem; color: var(--muted); }
+@media (max-width: 1000px) { .step-card { grid-template-columns: auto minmax(0, 1fr); } .sa { grid-column: 1 / -1; justify-self: stretch; max-width: none; } }
+@media (max-width: 760px) { .step-card { grid-template-columns: minmax(0, 1fr); } .sa { padding: 14px; } .sa-big b { font-size: 2.1rem; } }
+
+/* Plan cards: how much each questionnaire asks */
+.depth { display: grid; gap: 7px; margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--rule-soft); }
+.depth span { font-size: 0.84rem; font-weight: 700; color: var(--ink-2); }
+.depth-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.depth-bar i { height: 6px; border-radius: 99px; background: var(--rule); }
+.plan2.steel .depth-bar i.on { background: var(--steel); }
+.plan2.crimson .depth-bar i.on { background: var(--red-hot); }
+.plan2.purple .depth-bar i.on { background: #8b3fd1; }
+
+/* Compare the plates */
+.cmp-h { margin-top: 64px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.cmp-wrap { margin-top: 22px; overflow-x: auto; border-radius: var(--r-lg); border: 1px solid var(--rule); background: linear-gradient(170deg, #1b1b20, #111114); }
+.cmp-wrap:focus-visible { outline: 2px solid var(--purple-ink); outline-offset: 3px; }
+.cmp { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 0.95rem; }
+.cmp th, .cmp td { padding: 15px 18px; text-align: left; vertical-align: top; border-top: 1px solid var(--rule-soft); }
+.cmp thead th { border-top: 0; vertical-align: bottom; padding-top: 22px; }
+.cmp thead th .plate-art { width: 40px; height: 40px; display: block; margin-bottom: 10px; }
+.cmp thead th b { display: block; font-size: 1.05rem; }
+.cmp thead th span { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+.cmp tbody th { font-weight: 700; color: var(--graphite); width: 22%; }
+.cmp td { color: var(--ink-2); width: 26%; }
+.cmp td small { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 3px; }
+.cmp td:last-child, .cmp thead th.purple { background: rgba(109, 40, 184, 0.08); }
+.cmp .c-yes { color: var(--green); font-weight: 800; }
+.cmp .c-no { color: var(--muted); }
+.cmp tbody th, .cmp thead th:first-child { position: sticky; left: 0; background: #16161a; z-index: 1; }
+/* Phones: each row's name sits above its three answers, so nothing scrolls sideways */
+@media (max-width: 700px) {
+  .cmp, .cmp thead, .cmp tbody { display: block; min-width: 0; }
+  .cmp { font-size: 0.86rem; }
+  .cmp tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule-soft); }
+  .cmp thead tr { border-top: 0; }
+  .cmp thead th:first-child { display: none; }
+  .cmp th, .cmp td { border-top: 0; padding: 10px 12px; position: static; }
+  .cmp tbody th { grid-column: 1 / -1; width: auto; padding-bottom: 0; background: none; font-size: 0.78rem; color: var(--muted); }
+  .cmp td { width: auto; padding-top: 6px; }
+  .cmp thead th { padding-top: 16px; }
+  .cmp thead th b { font-size: 0.9rem; }
+  .cmp thead th .plate-art { width: 32px; height: 32px; }
+  .cmp td:last-child, .cmp thead th.purple { background: none; }
+}
+
+/* Client-area tour: it reads as the real app */
+.app-bar { display: flex; align-items: center; gap: 10px; margin: -6px 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--rule-soft); font-size: 0.9rem; }
+.app-bar-dots { display: inline-flex; gap: 3px; }
+.app-bar-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--steel); }
+.app-bar-dots i:nth-child(2) { background: var(--red-hot); }
+.app-bar-dots i:nth-child(3) { background: #8b3fd1; }
+.app-bar-plan { margin-left: auto; font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+.only-chip { display: inline-block; margin-left: 8px; vertical-align: 2px; font-size: 0.68rem; font-weight: 800; color: var(--purple-ink); border: 1px solid rgba(196, 161, 245, 0.45); padding: 1px 8px; border-radius: 999px; }
+
+/* Footer */
+.footer2 { border-top: 1px solid var(--rule-soft); padding: 64px 0 36px; color: var(--graphite); font-size: 0.92rem; overflow: hidden; }
+.f-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
+.f-brand p { margin-top: 16px; max-width: 34ch; }
+.f-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.f-cols > div { display: grid; gap: 10px; align-content: start; }
+.f-cols b { color: var(--ink); font-size: 0.85rem; margin-bottom: 4px; }
+.f-cols button, .f-cols a { background: none; border: 0; padding: 0; text-align: left; color: var(--graphite); cursor: pointer; font: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.f-cols button:hover, .f-cols a:hover { color: var(--ink); }
+.f-word {
+  margin: 64px 0 28px; font-size: clamp(3.4rem, 13.5vw, 13rem); line-height: 0.85; font-weight: 900; letter-spacing: -0.04em;
+  font-variation-settings: "wdth" 120; color: transparent; -webkit-text-stroke: 1.5px #3a3a42; white-space: nowrap;
+}
+.f-bottom { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: 0.84rem; color: var(--muted); padding-top: 22px; border-top: 1px solid var(--rule-soft); }
+@media (max-width: 900px) { .f-top { grid-template-columns: minmax(0, 1fr); } .f-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

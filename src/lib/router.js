@@ -8,12 +8,19 @@ export function useRoute() {
   const [route, setRoute] = useState(read);
   useEffect(() => {
     const on = () => {
+      let done = false;
       const update = () => {
+        if (done) return;
+        done = true;
         setRoute(read());
         window.scrollTo({ top: 0 });
       };
-      // Smooth fade between pages where the browser supports it.
-      if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Smooth fade between pages where the browser supports it. Only on a page you can see: a hidden
+      // tab (like the Claude app's browser pane when it's closed, used by the daily run) never draws,
+      // so the fade would wait and the page would not change.
+      const visible = document.visibilityState === "visible";
+      if (document.startViewTransition && visible && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setTimeout(update, 500); // safety net if the fade never starts
         const vt = document.startViewTransition(() => flushSync(update));
         // A transition can be skipped (e.g. the phone's address bar resizes the view). That's fine.
         const quiet = () => {};

@@ -92,3 +92,19 @@ export const planById = (id) => PLANS.find((p) => p.id === id) || PLANS[1];
 
 // Stripe's page where clients manage or cancel a subscription.
 export const STRIPE_CUSTOMER_PORTAL = "https://billing.stripe.com/p/login/14A9AS2LG9LS6Zk8I42B200";
+
+// Advert test (30 Nov 2026): each advert's link ends in ?utm_source=meta&utm_campaign=test1&utm_content=adN.
+// The questionnaire keeps which advert someone came from, and the coach area shows it as "Came from".
+export const ADS = {
+  ad1: "Advert 1: Load the bar",
+  ad2: "Advert 2: Your shopping list",
+  ad3: "Advert 3: Checked by your coach",
+};
+export function adFromUrl(search = typeof location !== "undefined" ? location.search : "") {
+  const q = new URLSearchParams(search);
+  const content = q.get("utm_content"), source = q.get("utm_source"), campaign = q.get("utm_campaign");
+  if (!content && !source) return "";
+  const name = ADS[content] || content || "An advert or link";
+  const where = [source, campaign].filter(Boolean).join(", ");
+  return (where ? `${name} (${where})` : name).slice(0, 120);
+}

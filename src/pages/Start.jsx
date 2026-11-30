@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { PLANS, planById } from "../config";
+import { PLANS, planById, adFromUrl } from "../config";
 import { api } from "../lib/api";
 import { go } from "../lib/router";
 import { store, cx } from "../lib/util";
@@ -36,7 +36,7 @@ const blank = {
   goal: "", cut_pace: "", target: "", event: "", compete: "", goal_weight: "", body_now: "", waist: "", why_now: "", holding_back: "", coached_before: "",
   experience: "", consistent: "", days: "", train_days: [], session: "", where: "", gym_name: "", equipment: [], dumbbell_max: "", routine: "", lifts: "", style_pref: "", priority: [], likes_ex: "", dislikes_ex: "", injuries: "", cardio_likes: [],
   work: "", steps: "", other_activity: "", sleep: "", stress: "", train_time: "",
-  weight_trend: "", dieting: "", calories_now: "", protein_now: "", maintenance_known: "", scales: [], normal_day: "", eating_out: "", food_style: "", supps_open: "", shops: [], shops_other: "", shop_size: "", shop_where: "", found_us: "", anything_else: "",
+  weight_trend: "", dieting: "", calories_now: "", protein_now: "", maintenance_known: "", scales: [], normal_day: "", eating_out: "", food_style: "", supps_open: "", shops: [], shops_other: "", shop_size: "", shop_where: "", found_us: "", came_from: "", anything_else: "",
   diet: "", allergies: "", likes: "", dislikes: "", meals: "", cooking: "", budget: "", alcohol: "", tracking: "", supplements: "",
   health: {}, health_details: "", peds: "", peds_details: "",
   guardian_name: "", guardian_email: "", guardian_agree: false,
@@ -54,6 +54,8 @@ export function Start({ route, session }) {
     // goals and budgets saved before 25 Nov
     s.goal = { "Build muscle": "Bulk: build muscle", "Lose fat": "Cut: lose fat", "Build muscle and lose fat": "Recomp: lose fat and build muscle" }[s.goal] || s.goal;
     s.budget = { Tight: "Under £40", Normal: "£40–£60", Flexible: "£90+" }[s.budget] || s.budget;
+    // which advert they came from, if the link says (kept with the answers, shown to the coach)
+    if (!s.came_from) s.came_from = adFromUrl();
     return s;
   });
   const [step, setStep] = useState(fromRoute ? 1 : saved?.step ?? 0);

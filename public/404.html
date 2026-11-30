@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Simon Hanus Coaching</title>
+<meta name="robots" content="noindex">
+<script>
+  // GitHub Pages shows this for any address it doesn't have (for example /simon-hanus-coaching/terms).
+  // Send people to the same page inside the site instead of a dead end.
+  (function () {
+    var base = "/simon-hanus-coaching/";
+    var rest = location.pathname.indexOf(base) === 0 ? location.pathname.slice(base.length) : "";
+    rest = rest.replace(/\/+$/, "").replace(/\.html$/, "");
+    location.replace(base + location.search + (rest ? "#" + rest : location.hash));
+  })();
+</script>
+</head>
+<body style="background:#141416;color:#f4f4f5;font-family:system-ui,sans-serif;padding:40px">
+  <p>Taking you to <a href="/simon-hanus-coaching/" style="color:#f4f4f5">Simon Hanus Coaching</a>…</p>
+</body>
+</html>

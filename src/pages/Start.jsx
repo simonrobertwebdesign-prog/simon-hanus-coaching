@@ -260,7 +260,7 @@ export function Start({ route, session }) {
           {step === 0 && (
             <>
               <h1 id="step-title" style={{ marginTop: 8 }}>Pick your plan</h1>
-              <p className="intro">You can change plan later. All three include a training plan and a food plan built for you.</p>
+              <p className="intro">All three include a training plan and a food plan built for you. Not sure? Pick the closest one: you can message your coach to change it later.</p>
               <div className="wizard-body">
                 {PLANS.map((x) => (
                   <button

@@ -71,7 +71,7 @@ export function Bars({ data, height = 160, target, colour = "var(--ink)" }) {
         <g>
           <line x1={m.l} x2={W - m.r} y1={y(target)} y2={y(target)} stroke="var(--red)" strokeDasharray="4 5" />
           <text x={W - m.r} y={y(target) - 5} textAnchor="end" style={{ fill: "var(--red)" }}>
-            plan: {target}
+            Plan: {target}
           </text>
         </g>
       ) : null}

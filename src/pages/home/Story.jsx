@@ -241,7 +241,7 @@ export function Story() {
                     <div>
                       <span className="pr-top">
                         <b>{p.name}</b>
-                        {p.popular && <span className="chip red">Most popular</span>}
+                        {p.popular && <span className="chip red">Recommended</span>}
                       </span>
                       <span className="pr-meta">
                         <span className="sr-only">{p.plate} kg plate, {priceText(p)}, {detailText(p).toLowerCase()}</span>

@@ -6,7 +6,7 @@ import { Brand, Choices, Empty, Field, Icon, Loading, Modal, Plate, useToast } f
 import { LineChart, Bars } from "../components/Chart";
 import { PhotoCompare } from "../components/PhotoCompare";
 import { adherence, bodySummary, checkinState, lastTimeFor, lifts, nextDay, strengthSeries, weeklySessions } from "../lib/insights";
-import { bestSet, cx, fmtDate, fmtDay, kg, relDay, today } from "../lib/util";
+import { bestSet, cx, fmtDate, fmtDay, kg, relDay, today, wt } from "../lib/util";
 
 const NAV = [
   ["app", "Today", "today"],
@@ -252,7 +252,7 @@ function TrainingView({ plan, workouts, onLog }) {
                   <td>
                     {e.name}
                     {e.notes && <span className="note">{e.notes}</span>}
-                    {last && <span className="note">Last: {last.sets.map((s) => `${s.weight}×${s.reps}`).join(", ")}</span>}
+                    {last && <span className="note">Last: {last.sets.map((s) => `${wt(s.weight)}×${s.reps}`).join(", ")}</span>}
                   </td>
                   <td>{e.sets}</td><td>{e.reps}</td><td>{e.rest}</td>
                 </tr>
@@ -279,8 +279,8 @@ function History({ workouts }) {
           return (
             <button key={w.id} className="hist-row" style={{ textAlign: "left", cursor: "pointer" }} onClick={() => setOpen(w)}>
               <span className="muted small">{fmtDay(w.date)}</span>
-              <span><b>{w.day_name}</b><span className="small muted">{top.map((x) => `${x.e.exercise} ${x.b.weight}×${x.b.reps}`).join(", ")}</span></span>
-              <span className="chip">{(w.entries || []).reduce((n, e) => n + e.sets.filter((s) => s.done).length, 0)} sets</span>
+              <span><b>{w.day_name}</b><span className="small muted">{top.map((x) => `${x.e.exercise} ${wt(x.b.weight)}×${x.b.reps}`).join(", ")}</span></span>
+              <span className="chip">{((n) => `${n} set${n === 1 ? "" : "s"}`)((w.entries || []).reduce((n, e) => n + e.sets.filter((s) => s.done).length, 0))}</span>
             </button>
           );
         })}
@@ -292,7 +292,7 @@ function History({ workouts }) {
           {(open.entries || []).map((e) => (
             <div key={e.exercise} style={{ marginTop: 14 }}>
               <b>{e.exercise}</b>
-              <div className="small muted">{e.sets.filter((s) => s.done).map((s) => `${s.weight} kg × ${s.reps}`).join(", ") || "Not done"}</div>
+              <div className="small muted">{e.sets.filter((s) => s.done).map((s) => `${+s.weight > 0 ? s.weight + " kg" : "Bodyweight"} × ${s.reps}`).join(", ") || "Not done"}</div>
             </div>
           ))}
           {open.notes && <p className="quote" style={{ marginTop: 16 }}>{open.notes}</p>}
@@ -354,7 +354,7 @@ function Logger({ day, workouts, onClose, onSaved }) {
               <h3 data-h="4">{e.exercise}</h3>
               <span className="chip">{e.target}</span>
             </div>
-            {e.last && <div className="last">Last time ({fmtDate(e.last.date)}): {e.last.sets.map((s) => `${s.weight}×${s.reps}`).join(", ")}</div>}
+            {e.last && <div className="last">Last time ({fmtDate(e.last.date)}): {e.last.sets.map((s) => `${wt(s.weight)}×${s.reps}`).join(", ")}</div>}
             <div className="sets">
               <div className="set-head"><span>Set</span><span>kg</span><span>Reps</span><span>Done</span></div>
               {e.sets.map((s, k) => (
@@ -468,7 +468,7 @@ function ProgressView({ d, reload }) {
         {series.length ? (
           <>
             <LineChart series={[{ name: pick, colour: "var(--blue)", points: series }]} />
-            <p className="small muted" style={{ marginTop: 8 }}>Each point is your best set that day, turned into an estimated one-rep max so different weights and reps can be compared.</p>
+            <p className="small muted" style={{ marginTop: 8 }}>{series.length && series.every((x) => x.set.weight === 0) ? "Each point is your most reps in one set that day." : series.some((x) => x.set.weight === 0) ? "Each point is the weight you added that day (0 = bodyweight)." : "Each point is your best set that day, turned into an estimated one-rep max so different weights and reps can be compared."}</p>
           </>
         ) : (
           <Empty title="Nothing logged yet">Log a workout and your strength chart starts here.</Empty>
@@ -483,9 +483,9 @@ function ProgressView({ d, reload }) {
               {list.map((l) => (
                 <tr key={l.name}>
                   <td>{l.name}</td>
-                  <td>{l.first.set.weight}×{l.first.set.reps}</td>
-                  <td>{l.last.set.weight}×{l.last.set.reps}</td>
-                  <td className={l.change > 0 ? "up" : l.change < 0 ? "down" : ""}>{l.change > 0 ? "+" : ""}{l.change.toFixed(0)}%</td>
+                  <td>{wt(l.first.set.weight)}×{l.first.set.reps}</td>
+                  <td>{wt(l.last.set.weight)}×{l.last.set.reps}</td>
+                  <td className={l.change > 0 ? "up" : l.change < 0 ? "down" : ""}>{l.changeText}</td>
                 </tr>
               ))}
             </tbody>

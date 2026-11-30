@@ -52,12 +52,16 @@ export const e1rm = (w, r) => (r > 0 && w > 0 ? w * (1 + r / 30) : 0);
 export function bestSet(sets = []) {
   let best = null;
   for (const s of sets) {
-    if (!s || !s.done || !s.weight || !s.reps) continue;
-    const v = e1rm(+s.weight, +s.reps);
-    if (!best || v > best.e1rm) best = { weight: +s.weight, reps: +s.reps, e1rm: v };
+    if (!s || !s.done || !s.reps) continue;
+    const w = +s.weight || 0; // 0 = bodyweight (pull-ups, press-ups, bodyweight-only plans)
+    const v = w > 0 ? e1rm(w, +s.reps) : 0;
+    if (!best || v > best.e1rm || (v === best.e1rm && +s.reps > best.reps)) best = { weight: w, reps: +s.reps, e1rm: v };
   }
   return best;
 }
+
+// How a set's weight is shown: bodyweight sets have no weight, so say "BW" instead of 0.
+export const wt = (w) => (+w > 0 ? String(w) : "BW");
 
 // Rolling average of bodyweight, so one heavy morning does not look like a trend.
 export function smooth(points, window = 7) {

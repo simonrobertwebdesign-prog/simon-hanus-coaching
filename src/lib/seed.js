@@ -1,3 +1,4 @@
+import { forPlan } from "./tiers";
 // Demo data so the site can be clicked through before the database is connected.
 // Every person here is made up and labelled as demo data on screen.
 import { addDays, today, rng, round, uid } from "./util";
@@ -207,6 +208,21 @@ export const FOOD_PRIYA = {
     { name: "Snack", items: [{ food: "Skyr", amount: "150 g" }, { food: "Apple", amount: "1" }] },
     { name: "Dinner", items: [{ food: "Salmon fillet", amount: "130 g" }, { food: "New potatoes", amount: "200 g" }, { food: "Green veg", amount: "200 g" }] },
   ],
+  // Premium: a week's shopping from her supermarket (example client, made-up prices).
+  shopping: [
+    { shop: "Sainsbury's", item: "Free range eggs, 12 pack", amount: "2 packs", note: "(some left over)", price: "£5.80" },
+    { shop: "Sainsbury's", item: "Liquid egg whites, 500 g carton", amount: "2 cartons", price: "£3.00" },
+    { shop: "Sainsbury's", item: "Wholemeal bread, 800 g loaf", amount: "1 loaf", price: "£0.85" },
+    { shop: "Sainsbury's", item: "Chicken breast mini fillets, 640 g pack", amount: "1 pack", price: "£4.75" },
+    { shop: "Sainsbury's", item: "Wholemeal tortilla wraps, 8 pack", amount: "1 pack", price: "£1.20" },
+    { shop: "Sainsbury's", item: "Mixed salad leaves, 120 g bag", amount: "3 bags", price: "£2.40" },
+    { shop: "Sainsbury's", item: "Natural skyr, 450 g pot", amount: "3 pots", price: "£4.50" },
+    { shop: "Sainsbury's", item: "Apples, 6 pack", amount: "1 pack, plus 1", price: "£1.85" },
+    { shop: "Sainsbury's", item: "Salmon fillets, 2 pack (240 g)", amount: "4 packs", price: "£17.00" },
+    { shop: "Sainsbury's", item: "Baby new potatoes, 1 kg bag", amount: "2 bags", price: "£1.70" },
+    { shop: "Sainsbury's", item: "Tenderstem broccoli, 200 g", amount: "3 packs", price: "£4.50" },
+    { shop: "Sainsbury's", item: "Frozen green beans, 1 kg bag", amount: "1 bag", note: "(lasts 2 weeks)", price: "£1.25" },
+  ],
   swaps: ["Salmon ↔ chicken thighs or prawns"],
   notes: ["One meal out a week is fine. Pick a protein and a veg."],
 };
@@ -353,7 +369,7 @@ export function buildSeed() {
       flags: ["Knee pain on deep squats (answer in questionnaire)"], coach_notes: "", created_at: t,
     },
     {
-      id: "c-sam", full_name: "Sam Carter", email: "sam.carter@example.com", plan: "monthly",
+      id: "c-sam", full_name: "Sam Carter", email: "sam.carter@example.com", plan: "premium",
       status: "paid", start_date: null, next_checkin: null, payment_confirmed: true, stripe_session_id: "demo-sam",
       flags: ["Injury: Lower back gets tight after deadlifts. Fine otherwise."], coach_notes: "Holiday in Spain 20 June. Stag do 14 to 16 March. Plays 5-a-side on Wednesdays.", created_at: t,
     },
@@ -366,11 +382,11 @@ export function buildSeed() {
 
   const plans = [
     { id: "p-j-t", client_id: "c-jamie", kind: "training", status: "live", version: 2, content: TRAINING_JAMIE, why: [], created_by: "claude", created_at: addDays(jamieStart, 28), approved_at: addDays(jamieStart, 28) },
-    { id: "p-j-f", client_id: "c-jamie", kind: "nutrition", status: "live", version: 2, content: FOOD_JAMIE, why: [], created_by: "claude", created_at: addDays(jamieStart, 28), approved_at: addDays(jamieStart, 28) },
+    { id: "p-j-f", client_id: "c-jamie", kind: "nutrition", status: "live", version: 2, content: { ...FOOD_JAMIE, shopping: [] }, why: [], created_by: "claude", created_at: addDays(jamieStart, 28), approved_at: addDays(jamieStart, 28) },
     { id: "p-p-t", client_id: "c-priya", kind: "training", status: "live", version: 1, content: TRAINING_PRIYA, why: [], created_by: "claude", created_at: priyaStart, approved_at: priyaStart },
     { id: "p-p-f", client_id: "c-priya", kind: "nutrition", status: "live", version: 1, content: FOOD_PRIYA, why: [], created_by: "claude", created_at: priyaStart, approved_at: priyaStart },
     { id: "p-e-t", client_id: "c-ellie", kind: "training", status: "live", version: 1, content: TRAINING_PRIYA, why: [], created_by: "coach", created_at: ellieStart, approved_at: ellieStart },
-    { id: "p-e-f", client_id: "c-ellie", kind: "nutrition", status: "live", version: 1, content: { ...FOOD_PRIYA, calories: 1850, protein_g: 135 }, why: [], created_by: "coach", created_at: ellieStart, approved_at: ellieStart },
+    { id: "p-e-f", client_id: "c-ellie", kind: "nutrition", status: "live", version: 1, content: { ...FOOD_PRIYA, calories: 1850, protein_g: 135, shopping: [] }, why: [], created_by: "coach", created_at: ellieStart, approved_at: ellieStart },
     { id: "p-t-t", client_id: "c-tom", kind: "training", status: "draft", version: 1, content: TRAINING_TOM_DRAFT, why: WHY_TOM, created_by: "claude", created_at: t },
     { id: "p-t-f", client_id: "c-tom", kind: "nutrition", status: "draft", version: 1, content: FOOD_TOM_DRAFT, why: WHY_TOM_FOOD, created_by: "claude", created_at: t },
     { id: "p-s-t", client_id: "c-sam", kind: "training", status: "draft", version: 1, content: SAM.training, why: SAM.whyTraining, created_by: "claude", created_at: t },
@@ -461,6 +477,8 @@ export function buildSeed() {
     },
     "c-jamie": { age: 24, sex: "Male", height_cm: 178, weight_kg: 72.5, goal: "Bulk: build muscle", experience: "2–5 years", days: 4, session: "75 min", where: "Commercial gym", diet: "Anything", shops: ["Tesco"], shop_size: "A big supermarket", budget: "£40–£60", food_style: "Mostly whole foods, plus protein powder", health: {} },
   };
+  // Each plan has its own questionnaire, so keep only what that plan asks.
+  for (const c of clients) if (answers[c.id]) answers[c.id] = forPlan(answers[c.id], c.plan);
 
   const messages = [
     { id: uid(), client_id: "c-jamie", from: "client", body: "Is it ok to train Saturday instead of Friday this week?", created_at: addDays(t, -3) },

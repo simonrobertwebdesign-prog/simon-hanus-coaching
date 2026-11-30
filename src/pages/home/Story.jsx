@@ -16,7 +16,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, ScrambleTextPlugin);
 const LOAD_ORDER = ["premium", "monthly", "oneoff"];
 const planById = (id) => PLANS.find((p) => p.id === id);
 const priceText = (p) => `£${p.price} ${p.period === "once" ? "once" : "a month"}`;
-const detailText = (p) => (p.checkinDays ? `Check-in every ${p.checkinDays === 7 ? "week" : "2 weeks"}` : "Plans only, no check-ins");
+const detailText = (p) => ({ oneoff: "The essentials, plans to keep", monthly: "Check-in every 2 weeks", premium: "Weekly check-in and shopping list" }[p.id]);
 const fmt = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
 const repTotal = (r) => r.split(",").reduce((s, n) => s + +n, 0);
 
@@ -162,8 +162,12 @@ export function Story() {
       const p = planById(id);
       const row = q(`.plate-row[data-plan="${id}"]`);
       tl.fromTo(row, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.03, ease: "power2.out" }, a);
-      tl.to(q(`.plate-row[data-plan="${id}"] .scr-kg`), { scrambleText: { text: `${p.plate} kg`, chars: "0123456789", speed: 0.5 }, duration: 0.03 }, a);
-      tl.to(q(`.plate-row[data-plan="${id}"] .scr-price`), { scrambleText: { text: priceText(p), chars: "0123456789£", speed: 0.5 }, duration: 0.05 }, a + 0.01);
+      // The scoreboard flicker plays on its own clock once the plate lands, so stopping mid-scroll
+      // never leaves half-scrambled prices on screen.
+      tl.call(() => {
+        gsap.to(q(`.plate-row[data-plan="${id}"] .scr-kg`), { scrambleText: { text: `${p.plate} kg`, chars: "0123456789", speed: 0.5 }, duration: 0.5, overwrite: true });
+        gsap.to(q(`.plate-row[data-plan="${id}"] .scr-price`), { scrambleText: { text: priceText(p), chars: "0123456789£", speed: 0.5 }, duration: 0.8, delay: 0.1, overwrite: true });
+      }, null, a);
       tl.fromTo(row, { "--lit": 0 }, { "--lit": 1, duration: (b - a) * 0.6 }, a + (b - a) * 0.4);
     });
     tl.fromTo(q(".ch-plates .plates-foot"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.02 }, T.clip[0]);

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "../lib/api";
 import { go } from "../lib/router";
 import { planById, STRIPE_CUSTOMER_PORTAL } from "../config";
+import { minutesFor } from "../lib/tiers";
 import { Brand, Choices, Empty, Field, Icon, Loading, Modal, Plate, useToast } from "../components/ui";
 import { LineChart, Bars } from "../components/Chart";
 import { PhotoCompare } from "../components/PhotoCompare";
@@ -49,6 +50,15 @@ export function Portal({ route, session }) {
             </button>
           ))}
         </nav>
+        {d?.client?.plan && (
+          <div className="side-plan">
+            <Plate plan={d.client.plan} size={34} />
+            <div>
+              <b>{planById(d.client.plan).name}</b>
+              <small>{planById(d.client.plan).checkinDays === 7 ? "Check-in every week" : planById(d.client.plan).checkinDays ? "Check-in every 2 weeks" : "Your plans to keep"}</small>
+            </div>
+          </div>
+        )}
         <div className="foot">
           {STRIPE_CUSTOMER_PORTAL && <a href={STRIPE_CUSTOMER_PORTAL} style={{ color: "#9fabb6" }}>Manage payments</a>}
           <button onClick={async () => { await api.signOut(); go("home"); }}>Log out</button>
@@ -93,7 +103,7 @@ export function Portal({ route, session }) {
     return shell(`Hi ${name}`, null, (
       <div className="panel">
         <Empty title="Let's get you started">
-          <p>You haven't filled in the questionnaire yet. It takes about 10 minutes.</p>
+          <p>You haven't filled in the questionnaire yet. It takes {minutesFor("oneoff")} to {minutesFor("premium")} minutes, depending on your plan.</p>
           <button className="btn" style={{ marginTop: 18 }} onClick={() => go("start")}>Start the questionnaire</button>
         </Empty>
       </div>
@@ -104,7 +114,7 @@ export function Portal({ route, session }) {
   const waiting = !training || !food;
 
   if (route === "app-training") return shell("Training", training?.content?.title, waiting ? <Waiting d={d} /> : <TrainingView plan={training} workouts={d.workouts} onLog={setLogDay} reload={reload} />);
-  if (route === "app-food") return shell("Food", food?.content?.title, waiting ? <Waiting d={d} /> : <FoodView plan={food} />);
+  if (route === "app-food") return shell("Food", food?.content?.title, waiting ? <Waiting d={d} /> : <FoodView plan={food} tier={d.client.plan} />);
   if (route === "app-progress") return shell("Progress", "Everything you log, as charts.", <ProgressView d={d} reload={reload} />);
   if (route === "app-photos")
     return d.minor
@@ -381,7 +391,7 @@ function Logger({ day, workouts, onClose, onSaved }) {
   );
 }
 
-function FoodView({ plan }) {
+function FoodView({ plan, tier }) {
   const c = plan.content;
   return (
     <div className="stack" style={{ "--gap": "16px" }}>
@@ -423,7 +433,9 @@ function FoodView({ plan }) {
           </table>
         </div>
       )}
-      {c.shopping?.length > 0 && <ShoppingList plan={plan} />}
+      {c.shopping?.length > 0 ? <ShoppingList plan={plan} /> : !planById(tier).shoppingList && (
+        <p className="small muted upsell">Want a weekly shopping list for your supermarket, with amounts and prices? It comes with Premium coaching. Message your coach to move up.</p>
+      )}
       <div className="cols">
         {c.swaps?.length > 0 && <div className="panel"><h2 data-h="3">Easy swaps</h2><ul>{c.swaps.map((s) => <li key={s}>{s}</li>)}</ul></div>}
         {c.notes?.length > 0 && <div className="panel"><h2 data-h="3">Notes</h2><ul>{c.notes.map((s) => <li key={s}>{s}</li>)}</ul></div>}

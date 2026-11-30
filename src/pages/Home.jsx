@@ -61,7 +61,7 @@ function Showcase() {
   const tabs = [
     ["training", "Your training plan", "Every exercise, set, rep and rest, made for you."],
     ["food", "Your food plan", "Calories, protein and meals you actually like."],
-    ["shop", "Your shopping list", "Everything from the shop you use, with amounts and prices."],
+    ["shop", "Your shopping list", "A week's food from the shop you use, with amounts and prices.", "Premium"],
     ["progress", "Your progress", "Strength and bodyweight charts from what you log."],
     ["photos", "Then vs now", "Drag between your first photo and your latest."],
   ];
@@ -73,15 +73,20 @@ function Showcase() {
           Your own area on the site, on your phone or laptop. Your coach sees the same numbers you do.
         </p>
         <div className="show-tabs" role="tablist" aria-label="Client area">
-          {tabs.map(([id, t, s]) => (
+          {tabs.map(([id, t, s, only]) => (
             <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>
-              <b>{t}</b>
+              <b>{t}{only && <span className="only-chip">{only}</span>}</b>
               <span>{s}</span>
             </button>
           ))}
         </div>
       </div>
       <TiltScreen>
+        <div className="app-bar">
+          {tab === "shop" ? <Plate plan="premium" size={26} /> : <span className="app-bar-dots" aria-hidden="true"><i /><i /><i /></span>}
+          <b>Your client area</b>
+          <span className="app-bar-plan">{tab === "shop" ? "Premium only" : "On every plan"}</span>
+        </div>
         {tab === "training" && (
           <div className="stack">
             <div className="row between">
@@ -140,7 +145,7 @@ function Showcase() {
                   </li>
                 ))}
               </ul>
-              <p className="small muted">{list.length > 9 ? `+ ${list.length - 9} more. ` : ""}Real products and prices from the shop's website, checked when your plan is made.</p>
+              <p className="small muted">{list.length > 9 ? `+ ${list.length - 9} more. ` : ""}On Premium: products and prices from your shop's website, checked when your plan is made.</p>
             </div>
           );
         })()}
@@ -186,13 +191,14 @@ function InsideSection() {
 }
 
 const FAQ = [
+  ["What's the difference between the plans?", "Each plate has its own questionnaire. One-off asks the essentials and gives you plans to keep. Monthly asks about your day, your training history and how you eat now, then checks in every 2 weeks. Premium asks everything, including where you shop and your budget, so it adds a weekly shopping list and checks in every week. The more we know, the more your plans fit your life."],
   ["Who are the plans for?", "Anyone aged 14 or over who wants to build muscle, lose fat, get stronger or just get fitter, from complete beginners to people who've trained for years. Under 18? A parent or guardian signs off in the questionnaire. Gym or home: the questionnaire asks what you have."],
   ["What do I need to start?", "Somewhere to train (a gym, or home with the kit you have), your phone to log sessions, and bathroom scales for morning weigh-ins. Kitchen scales help with the food plan but aren't a must."],
   ["How fast do I get my plans?", "Within 48 hours of paying. Your coach checks every plan before it reaches you."],
   ["What happens at a check-in?", "You send your weight, how training went and how you feel. Your coach looks at everything you've logged and sends back what's working, what changes, and why."],
   ["Can I cancel?", "Yes. Monthly and Premium have no minimum term. Cancel any time with \"Manage payments\" in your client area and you won't be charged again; your coaching carries on to the end of the month you've paid for."],
   ["Do I need to count calories?", "Your food plan gives you meals and amounts, so you don't have to track every bite. If you like tracking, the targets are there too."],
-  ["Will the food be in my supermarket?", "Yes. You tell us where you shop, and your plan only uses things those shops sell, with a weekly shopping list and rough prices. If something's out of stock, your plan has easy swaps."],
+  ["Will the food be in my supermarket?", "On Premium, yes: you tell us where you shop, your budget and what's in your kitchen, and your plan only uses things those shops sell, with a weekly shopping list and rough prices. On One-off and Monthly, your plan uses everyday foods any big supermarket sells, with easy swaps."],
   ["I have an injury or a health condition. Can I still join?", "Tell us in the questionnaire. Your coach looks at it personally, plans around it, and may ask you to check with your GP first."],
 ];
 
@@ -273,14 +279,43 @@ export function Home({ session }) {
 
 export function Footer() {
   return (
-    <footer className="footer">
-      <div className="wrap row between">
-        <span>© {new Date().getFullYear()} {BRAND.name}</span>
-        <div className="row">
-          <button onClick={() => go("terms")}>Terms</button>
-          <button onClick={() => go("privacy")}>Privacy</button>
-          <button onClick={() => go("health")}>Health disclaimer</button>
-          {BRAND.contactEmail && <a href={"mailto:" + BRAND.contactEmail}>{BRAND.contactEmail}</a>}
+    <footer className="footer2">
+      <div className="wrap">
+        <div className="f-top">
+          <div className="f-brand">
+            <Brand onClick={() => go("home")} />
+            <p>Training and food plans built from your answers, checked by your coach, and changed as you get stronger.</p>
+          </div>
+          <nav className="f-cols" aria-label="Footer">
+            <div>
+              <b>Plans</b>
+              {PLANS.map((p) => (
+                <button key={p.id} onClick={() => go("start-" + p.id)}>{p.name}, £{p.price}{p.period === "month" ? " a month" : ""}</button>
+              ))}
+            </div>
+            <div>
+              <b>Your account</b>
+              <button onClick={() => go("start")}>Start the questionnaire</button>
+              <button onClick={() => go("login")}>Log in</button>
+            </div>
+            <div>
+              <b>The small print</b>
+              <button onClick={() => go("terms")}>Terms</button>
+              <button onClick={() => go("privacy")}>Privacy</button>
+              <button onClick={() => go("health")}>Health disclaimer</button>
+            </div>
+            {BRAND.contactEmail && (
+              <div>
+                <b>Contact</b>
+                <a href={"mailto:" + BRAND.contactEmail}>{BRAND.contactEmail}</a>
+              </div>
+            )}
+          </nav>
+        </div>
+        <div className="f-word" aria-hidden="true">Load the bar.</div>
+        <div className="f-bottom">
+          <span>© {new Date().getFullYear()} {BRAND.name}</span>
+          <span>Payments taken securely by Stripe. Prices in pounds, everything included.</span>
         </div>
       </div>
     </footer>

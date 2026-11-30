@@ -63,6 +63,12 @@ export function Start({ route, session }) {
   // Coming in from a plan button starts at "About you", unless this plan is already part-done
   // (a refresh, or coming back later): then carry on from the saved step.
   const [step, setStep] = useState(fromRoute ? (saved?.plan === fromRoute && saved?.step > 1 ? saved.step : 1) : saved?.step ?? 0);
+  // Going from #start to #start-premium (back button, or a typed link) keeps this page open, so follow the new plan.
+  useEffect(() => {
+    if (!fromRoute || !PLANS.some((x) => x.id === fromRoute)) return;
+    setPlan(fromRoute);
+    setStep((n) => (n === 0 ? 1 : n));
+  }, [fromRoute]);
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState(null);

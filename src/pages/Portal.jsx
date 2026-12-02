@@ -512,7 +512,7 @@ function ProgressView({ d, reload }) {
           <h2 data-h="3">Bodyweight</h2>
           <div className="legend"><span><i style={{ background: "var(--muted)" }} />Weigh-ins</span><span><i style={{ background: "var(--red)" }} />7-day trend</span></div>
         </div>
-        {b ? <LineChart series={[{ name: "Weigh-ins", colour: "var(--muted)", points: b.points, faint: true, width: 1.5 }, { name: "Trend", colour: "var(--red)", points: b.smooth }]} showDots={false} /> : <Empty title="No weigh-ins yet">Weigh yourself 3–4 mornings a week and add it above.</Empty>}
+        {b ? <LineChart series={[{ name: "Weigh-ins", colour: "var(--muted)", points: b.points, faint: true, width: 1.5 }, { name: "Trend", colour: "var(--red)", points: b.smooth }]} showDots={false} /> : <Empty title="No weigh-ins yet">Weigh yourself most mornings and add it above.</Empty>}
       </div>
       <div className="panel">
         <div className="panel-head">

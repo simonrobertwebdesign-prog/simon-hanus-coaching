@@ -4,7 +4,7 @@ import { buildSeed } from "./seed";
 import { addDays, today, uid, store, sessionStore } from "./util";
 import { planById } from "../config";
 
-const KEY = "shc-demo-v4";
+const KEY = "shc-demo-v5";
 let db = store(KEY) || buildSeed();
 // Made-up gift codes for the demo (real ones live in Stripe and the gift_codes table).
 db.giftCodes ||= ["GIFT-DEMO1", "GIFT-DEMO2", "GIFT-DEMO3"].map((code) => ({ code, client_id: null, given_at: null }));

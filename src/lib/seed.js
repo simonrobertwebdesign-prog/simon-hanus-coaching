@@ -14,7 +14,7 @@ export const TRAINING_JAMIE = {
     "Four sessions a week: two upper body, two lower body. Each muscle is trained twice a week with enough rest to recover and grow.",
   days_per_week: 4,
   schedule: "Mon upper A, Tue lower A, Thu upper B, Fri lower B",
-  effort: "Finish most sets with 1–2 reps left in the tank. Last set of each exercise can go to 0–1.",
+  effort: "Finish most sets with 1–2 reps left in the tank. The last set of machine, cable and arm exercises can go to failure. On the barbell lifts (bench, squat, overhead press, deadlifts) always keep 1–3 in the tank.",
   progression:
     "Use the rep range. When you hit the top of the range on every set, add the smallest weight jump next time and start again at the bottom.",
   days: [
@@ -51,7 +51,7 @@ export const TRAINING_JAMIE = {
         ex("Pull-up", 3, "6-10", "2 min", "Add weight once you get 10 on every set."),
         ex("Machine chest press", 3, "8-10", "2 min"),
         ex("Seated cable row", 3, "10-12", "2 min"),
-        ex("Rear delt fly", 3, "12-15", "1 min"),
+        ex("Lateral raise", 3, "12-15", "1 min"),
         ex("Incline dumbbell curl", 2, "10-12", "1 min"),
         ex("Overhead triceps extension", 2, "10-12", "1 min"),
       ],
@@ -60,7 +60,7 @@ export const TRAINING_JAMIE = {
       name: "Lower B",
       focus: "Hinge focus",
       exercises: [
-        ex("Trap bar deadlift", 3, "4-6", "3 min"),
+        ex("Trap bar deadlift", 3, "5-7", "3 min"),
         ex("Hack squat", 3, "8-10", "2 min"),
         ex("Hip thrust", 3, "8-12", "2 min"),
         ex("Walking lunge", 2, "10 each leg", "1.5 min"),
@@ -78,11 +78,11 @@ export const TRAINING_JAMIE = {
 export const FOOD_JAMIE = {
   title: "Lean bulk",
   calories: 2850,
-  protein_g: 165,
-  carbs_g: 360,
+  protein_g: 150,
+  carbs_g: 375,
   fat_g: 80,
   water_l: 3,
-  summary: "A small surplus so you gain about 0.25 kg a week, mostly muscle.",
+  summary: "A small surplus so you gain about 0.25–0.35 kg a week, mostly muscle.",
   meals: [
     {
       name: "Breakfast",
@@ -156,7 +156,7 @@ export const FOOD_JAMIE = {
   ],
   notes: [
     "Hit protein and calories most days; the exact foods can change.",
-    "Weigh yourself 3–4 mornings a week after the toilet, before food.",
+    "Weigh yourself most mornings, after the toilet and before food. The weekly average is what counts.",
   ],
 };
 
@@ -165,7 +165,7 @@ export const TRAINING_PRIYA = {
   summary: "Three full-body sessions a week. Keeps strength up while you lose fat.",
   days_per_week: 3,
   schedule: "Mon, Wed, Fri",
-  effort: "Stop each set with 1–3 reps left.",
+  effort: "Finish most sets with 1–2 reps left. The last set of machine and small-muscle exercises can go to failure; keep 1–3 in the tank on Romanian deadlifts.",
   progression: "Same as always: top of the rep range on every set, then add a little weight.",
   days: [
     {
@@ -198,10 +198,10 @@ export const FOOD_PRIYA = {
   title: "Fat loss",
   calories: 1750,
   protein_g: 130,
-  carbs_g: 170,
-  fat_g: 60,
+  carbs_g: 180,
+  fat_g: 55,
   water_l: 2.5,
-  summary: "About 400 kcal under maintenance, aiming for 0.4–0.6 kg a week.",
+  summary: "About 400 kcal under maintenance, aiming to lose about 0.35–0.45 kg a week (0.5–0.7% of your weight).",
   meals: [
     { name: "Breakfast", items: [{ food: "Eggs", amount: "2" }, { food: "Egg whites", amount: "100 g" }, { food: "Wholemeal toast", amount: "1 slice" }] },
     { name: "Lunch", items: [{ food: "Chicken wrap", amount: "1 large" }, { food: "Salad", amount: "1 bowl" }] },
@@ -228,25 +228,25 @@ export const FOOD_PRIYA = {
 };
 
 export const TRAINING_TOM_DRAFT = {
-  title: "Push / pull / legs, 3 days",
-  summary: "Three sessions a week to fit around shifts. Simple lifts, easy to progress.",
+  title: "Full body, 3 days",
+  summary: "Three full-body sessions a week to fit around shifts. Every muscle trained twice or more, with simple lifts that are easy to progress.",
   days_per_week: 3,
-  schedule: "Any 3 days with a rest day after legs",
+  schedule: "Any 3 days, with a day off between them when shifts allow",
   effort: "Leave 2 reps in the tank for the first 4 weeks while you learn the lifts.",
   progression: "Top of the rep range on every set, then add the smallest jump.",
   days: [
-    { name: "Push", focus: "Chest, shoulders, triceps", exercises: [ex("Dumbbell bench press", 3, "8-10", "2 min"), ex("Seated shoulder press", 3, "8-10", "2 min"), ex("Cable fly", 2, "12-15", "1 min"), ex("Lateral raise", 3, "12-15", "1 min"), ex("Triceps pushdown", 2, "10-12", "1 min")] },
-    { name: "Pull", focus: "Back, biceps", exercises: [ex("Lat pulldown", 3, "8-10", "2 min"), ex("Chest-supported row", 3, "8-10", "2 min"), ex("Face pull", 2, "12-15", "1 min"), ex("Dumbbell curl", 3, "10-12", "1 min")] },
-    { name: "Legs", focus: "Quads, hamstrings, calves", exercises: [ex("Leg press", 3, "10-12", "2 min"), ex("Romanian deadlift", 3, "8-10", "2 min"), ex("Leg extension", 2, "12-15", "1 min"), ex("Lying leg curl", 2, "10-12", "1 min"), ex("Calf raise", 3, "12-15", "1 min")] },
+    { name: "Full body A", focus: "Legs, chest, back", exercises: [ex("Leg press", 3, "10-12", "2 min"), ex("Dumbbell bench press", 3, "8-10", "2 min"), ex("Lat pulldown", 3, "8-10", "2 min"), ex("Lying leg curl", 2, "10-12", "1.5 min"), ex("Lateral raise", 2, "12-15", "1 min")] },
+    { name: "Full body B", focus: "Hinge, shoulders, back", exercises: [ex("Dumbbell Romanian deadlift", 3, "8-10", "2 min"), ex("Seated shoulder press", 3, "8-10", "2 min"), ex("Chest-supported row", 3, "8-10", "2 min"), ex("Leg extension", 2, "12-15", "1 min"), ex("Dumbbell curl", 2, "10-12", "1 min"), ex("Triceps pushdown", 2, "10-12", "1 min")] },
+    { name: "Full body C", focus: "Squat, chest, back", exercises: [ex("Goblet squat", 3, "8-12", "2 min"), ex("Machine chest press", 3, "8-10", "2 min"), ex("Seated cable row", 3, "10-12", "2 min"), ex("Seated leg curl", 2, "10-12", "1.5 min"), ex("Calf raise", 3, "12-15", "1 min"), ex("Face pull", 2, "12-15", "1 min")] },
   ],
-  notes: ["Machines first while you build technique; barbell squats can come in at week 5."],
+  notes: ["Machines and dumbbells first while you build technique; barbell squats can come in at week 5."],
 };
 
 export const WHY_TOM = [
   {
-    point: "3 days, push / pull / legs",
+    point: "3 days, full body",
     why: "He said shifts change week to week and 3 days is all he can promise.",
-    effect: "He can stick to it, and every muscle still gets hard work once a week plus arms on two days.",
+    effect: "He can stick to it, and every muscle still gets trained twice or more a week.",
   },
   {
     point: "Machines and dumbbells first",
@@ -262,12 +262,12 @@ export const WHY_TOM = [
 
 export const FOOD_TOM_DRAFT = {
   title: "Build muscle, simple meals",
-  calories: 2650,
+  calories: 2500,
   protein_g: 150,
-  carbs_g: 320,
-  fat_g: 80,
+  carbs_g: 315,
+  fat_g: 70,
   water_l: 3,
-  summary: "Small surplus with meals he can make in 10 minutes.",
+  summary: "A small surplus (about 100 kcal a day) with meals you can make in 10 minutes.",
   meals: [
     { name: "Breakfast", items: [{ food: "Overnight oats with Greek yoghurt", amount: "1 pot" }, { food: "Banana", amount: "1" }] },
     { name: "Lunch", items: [{ food: "Meal-deal: chicken sandwich", amount: "1" }, { food: "Protein yoghurt", amount: "1" }, { food: "Fruit", amount: "1" }] },
@@ -279,7 +279,7 @@ export const FOOD_TOM_DRAFT = {
 };
 
 export const WHY_TOM_FOOD = [
-  { point: "2,650 kcal", why: "His weight has been flat for months on about 2,400 kcal.", effect: "Roughly +250 kcal a day, so about 0.25 kg gained a week, mostly muscle." },
+  { point: "2,500 kcal", why: "His weight has been flat for months on about 2,400 kcal, and he's new to lifting.", effect: "About +100 kcal a day (under 5% over), so he gains slowly and mostly muscle while he learns. If his weight hasn't moved in 3 weeks, add 100–200 kcal." },
   { point: "Meal-deal lunch", why: "Said he eats at work and can't bring food.", effect: "He'll actually hit protein on shift days instead of skipping lunch." },
 ];
 
@@ -411,7 +411,7 @@ export function buildSeed() {
 
   const body = {
     "c-jamie": genBody(jamieStart, 8, 72.6, 0.3, 3),
-    "c-priya": genBody(priyaStart, 5, 68.2, -0.55, 4),
+    "c-priya": genBody(priyaStart, 5, 68.2, -0.4, 4),
     "c-ellie": genBody(ellieStart, 6, 64.0, 0.05, 9),
   };
 

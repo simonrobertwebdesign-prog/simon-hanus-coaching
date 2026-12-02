@@ -1,5 +1,5 @@
 -- 2 Dec 2026: gift codes for friends, and the coach's private notes moved to their own table.
--- Applied to project azoywyvjgxnwohiihegs on 2 Dec 2026.
+-- Applied to project azoywyvjgxnwohiihegs on 2 Dec 2026, 15:21 (Simon: "yes, run the 2 Dec SQL").
 
 -- 1. Private notes. clients.coach_notes sat on the client's own row, which the client can read,
 --    so the coach's private notes could be seen by the client through the database API.

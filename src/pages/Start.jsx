@@ -371,7 +371,7 @@ export function Start({ route, session }) {
                 </Field>
                 {a.goal === "Cut: lose fat" && (
                   <Field label="How fast do you want to lose it?" hint="Faster means more hunger. Very lean people are kept on the slower pace to protect muscle.">
-                    <Choices options={["Steady: about 0.5% of my weight a week", "Faster: up to 1% a week", "Not sure: coach decides"]} value={a.cut_pace} onChange={set("cut_pace")} label="Cut pace" />
+                    <Choices options={["Steady: about 0.5–0.7% of my weight a week", "Faster: up to 1% a week", "Not sure: coach decides"]} value={a.cut_pace} onChange={set("cut_pace")} label="Cut pace" />
                   </Field>
                 )}
                 {a.goal === "Not sure: my coach decides" && (

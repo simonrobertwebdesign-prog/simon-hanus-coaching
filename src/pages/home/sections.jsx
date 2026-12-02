@@ -163,10 +163,10 @@ export function Marquee() {
     });
   }, { scope: root });
   const plate = <span className="mq-plate"><PlateArt plan="monthly" /></span>;
-  const one = <>{["Load the bar", "Plans built for you", "Checked before you see them"].map((t) => <span key={t} className="mq-item">{t}{plate}</span>)}</>;
+  const one = <>{["Lift with a plan", "Plans built for you", "Checked before you see them"].map((t) => <span key={t} className="mq-item">{t}{plate}</span>)}</>;
   const two = <>{["Train hard", "Eat properly", "Log every set", "Check in", "Grow"].map((t) => <span key={t} className="mq-item">{t}{plate}</span>)}</>;
   return (
-    <section ref={root} className="marquee" aria-label="Load the bar. Plans built for you.">
+    <section ref={root} className="marquee" aria-label="Lift with a plan. Plans built for you.">
       <div aria-hidden="true">
         <MarqueeRow>{one}{one}</MarqueeRow>
         <MarqueeRow reverse>{two}{two}</MarqueeRow>

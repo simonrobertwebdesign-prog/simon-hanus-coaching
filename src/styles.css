@@ -1217,7 +1217,7 @@ h3[data-h="4"] { margin: 0; font-size: 1rem; line-height: 1.2; font-weight: 700;
 .f-cols button, .f-cols a { background: none; border: 0; padding: 0; text-align: left; color: var(--graphite); cursor: pointer; font: inherit; text-decoration: none; overflow-wrap: anywhere; }
 .f-cols button:hover, .f-cols a:hover { color: var(--ink); }
 .f-word {
-  margin: 64px 0 28px; font-size: clamp(3.4rem, 13.5vw, 13rem); line-height: 0.85; font-weight: 900; letter-spacing: -0.04em;
+  margin: 64px 0 28px; font-size: clamp(2.4rem, 10.5vw, 11rem); line-height: 0.85; font-weight: 900; letter-spacing: -0.04em;
   font-variation-settings: "wdth" 120; color: transparent; -webkit-text-stroke: 1.5px #3a3a42; white-space: nowrap;
 }
 .f-bottom { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: 0.84rem; color: var(--muted); padding-top: 22px; border-top: 1px solid var(--rule-soft); }
@@ -1248,3 +1248,53 @@ h3[data-h="4"] { margin: 0; font-size: 1rem; line-height: 1.2; font-weight: 700;
 .howto-fold > summary { cursor: pointer; font-weight: 700; font-size: 0.9rem; color: var(--red-ink); min-height: 44px; display: inline-flex; align-items: center; }
 .howto-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .howto-head > .x { flex: none; }
+
+/* ---------- home story: the progress chart (2 Dec redo) ---------- */
+.ch-climb .climb-panel { max-width: min(100%, 800px); }
+.ch-climb .climb-panel h2 { max-width: 22ch; }
+.climb-num { transform-origin: left bottom; }
+.climb-num.pop .climb-kg { animation: kg-pop 0.9s cubic-bezier(.2, .8, .2, 1); }
+@keyframes kg-pop {
+  0% { color: #fff; text-shadow: 0 0 0 rgba(240, 86, 108, 0); transform: scale(1); }
+  25% { color: #ff8a9b; text-shadow: 0 0 38px rgba(240, 86, 108, 0.95); transform: scale(1.06); }
+  100% { color: var(--ink); text-shadow: 0 0 0 rgba(240, 86, 108, 0); transform: scale(1); }
+}
+.climb-card {
+  margin-top: 16px; padding: 14px 18px 12px; border-radius: 22px; max-width: 720px;
+  background: linear-gradient(160deg, rgba(34, 34, 39, 0.72), rgba(16, 16, 20, 0.6));
+  border: 1px solid rgba(255, 255, 255, 0.09); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.climb-card .climb-how { margin: 6px 0 0; font-size: 0.92rem; color: var(--graphite); }
+.ch-climb .climb-chart { max-width: none; max-height: none; width: 100%; margin: 0; }
+.climb-chart .grid { stroke: rgba(255, 255, 255, 0.07); }
+.climb-chart text { fill: var(--muted); font: 600 12px var(--font); }
+.climb-chart .wk { transition: fill 0.25s; }
+.climb-chart .wk.on { fill: #fff; font-weight: 800; }
+.climb-chart .line { fill: none; stroke: #f0566c; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.climb-chart .glow { fill: none; stroke: #d12a45; stroke-width: 9; opacity: 0.75; }
+.climb-chart .scan { stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.climb-chart .dot { fill: #141416; stroke: #f0566c; stroke-width: 2.5; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.2); transition: opacity 0.25s, transform 0.45s cubic-bezier(.3, 1.6, .5, 1); }
+.climb-chart .dot.on { opacity: 1; transform: scale(1); }
+.climb-chart .tag { font: 800 13px var(--display); font-variation-settings: "wdth" 110; opacity: 0; transform-box: fill-box; transform-origin: center bottom; transform: translateY(8px) scale(0.8); transition: opacity 0.3s, transform 0.45s cubic-bezier(.3, 1.6, .5, 1); }
+.climb-chart .tag.on { opacity: 1; transform: none; }
+.climb-chart .tag.up { fill: #ff8a9b; }
+.climb-chart .tag.reps { fill: var(--purple-ink); }
+.climb-chart .core { fill: #fff; filter: drop-shadow(0 0 10px rgba(240, 86, 108, 1)); }
+.climb-chart .ring { fill: none; stroke: #f0566c; stroke-width: 2; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.story.is-motion .climb-chart .ring { animation: climb-ring 1.6s ease-out infinite; }
+@keyframes climb-ring { from { transform: scale(1); opacity: 0.8; } to { transform: scale(3); opacity: 0; } }
+.climb-chart .pr-mark { opacity: 0; }
+.climb-chart.pr .pr-mark { opacity: 1; }
+.climb-chart .burst { fill: none; stroke: #ff8a9b; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.climb-chart .spark { stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 10 30; stroke-dashoffset: 10; opacity: 0; }
+.story.is-motion .climb-chart.pr .burst { animation: climb-burst 1.2s ease-out both; }
+.story.is-motion .climb-chart.pr .spark { animation: climb-spark 0.9s ease-out 0.08s both; }
+@keyframes climb-burst { from { transform: scale(0.6); opacity: 1; } to { transform: scale(4); opacity: 0; } }
+@keyframes climb-spark { 0% { stroke-dashoffset: 10; opacity: 1; } 55% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -10; opacity: 0; } }
+@media (max-width: 760px) {
+  .climb-card { padding: 10px 10px 10px; border-radius: 18px; margin-top: 12px; }
+  .climb-chart text { font-size: 14px; }
+  .climb-chart .tag { font-size: 15px; }
+  .climb-card .climb-how { font-size: 0.84rem; }
+}

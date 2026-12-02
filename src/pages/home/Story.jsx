@@ -30,36 +30,78 @@ function deltaText(i) {
 }
 
 // ---------- the chart ----------
-const CW = 520, CH = 210, M = { l: 38, r: 14, t: 14, b: 30 };
-const cx = (w) => M.l + (w / (CLIMB.length - 1)) * (CW - M.l - M.r);
-const cy = (kg) => M.t + (1 - (kg - 60) / 12.5) * (CH - M.t - M.b);
-const LINE = CLIMB.map((c, i) => `${i ? "L" : "M"}${cx(i).toFixed(1)},${cy(c.kg).toFixed(1)}`).join(" ");
-const AREA = `${LINE} L${cx(CLIMB.length - 1)},${CH - M.b} L${cx(0)},${CH - M.b} Z`;
+const LAST = CLIMB.length - 1;
+const n1 = (v) => v.toFixed(1);
 
-function ClimbChart({ full }) {
+// Chart shapes for a given width (wider on desktop, narrower on phones so the labels stay readable).
+function geometry(W) {
+  const H = 250, M = { l: 50, r: 30, t: 44, b: 34 };
+  const x = (w) => M.l + (w / LAST) * (W - M.l - M.r);
+  const y = (kg) => M.t + (1 - (kg - 60) / 12.5) * (H - M.t - M.b);
+  // The weight holds through each week, then steps up: the same curve as the big number (kgAt).
+  let line = `M${n1(x(0))},${n1(y(CLIMB[0].kg))}`;
+  CLIMB.forEach((c, i) => {
+    if (!i) return;
+    if (c.kg > CLIMB[i - 1].kg) {
+      const a = x(i - 1 + 0.55), b = x(i - 1 + 0.85), ya = y(CLIMB[i - 1].kg), yb = y(c.kg);
+      line += ` H${n1(a)} C${n1(a + (b - a) / 3)},${n1(ya)} ${n1(b - (b - a) / 3)},${n1(yb)} ${n1(b)},${n1(yb)}`;
+    }
+    line += ` H${n1(x(i))}`;
+  });
+  return { W, H, M, x, y, line, area: `${line} V${H - M.b} H${n1(x(0))} Z` };
+}
+
+function tagFor(i) {
+  if (!i) return null;
+  const a = CLIMB[i - 1], b = CLIMB[i];
+  if (b.kg > a.kg) return { up: true, text: `+${fmt(b.kg - a.kg)} kg` };
+  const d = repTotal(b.reps) - repTotal(a.reps);
+  return d > 0 ? { up: false, text: `+${d} rep${d === 1 ? "" : "s"}` } : null;
+}
+
+function ClimbChart({ g, full }) {
+  const { W, H, M, x, y, line, area } = g;
+  const end = CLIMB[LAST];
+  const hx = x(full ? LAST : 0), hy = y(full ? end.kg : CLIMB[0].kg);
   return (
-    <svg className="climb-chart" viewBox={`0 0 ${CW} ${CH}`} aria-hidden="true">
+    <svg className={"climb-chart" + (full ? " pr" : "")} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
       <defs>
         <linearGradient id="climb-fill" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#9e1028" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#9e1028" stopOpacity="0" />
+          <stop offset="0" stopColor="#d12a45" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#d12a45" stopOpacity="0" />
         </linearGradient>
-        <clipPath id="climb-clip"><rect className="climb-reveal" x="0" y="0" width={full ? CW : M.l} height={CH} /></clipPath>
+        <filter id="climb-glow" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="6" /></filter>
+        <clipPath id="climb-clip"><rect className="climb-reveal" x="0" y="0" width={full ? W : M.l} height={H} /></clipPath>
       </defs>
       {[60, 65, 70].map((v) => (
         <g key={v}>
-          <line x1={M.l} x2={CW - M.r} y1={cy(v)} y2={cy(v)} className="grid" />
-          <text x={M.l - 8} y={cy(v) + 4} textAnchor="end">{v}</text>
+          <line x1={M.l} x2={W - M.r} y1={y(v)} y2={y(v)} className="grid" />
+          <text x={M.l - 10} y={y(v) + 4} textAnchor="end">{v} kg</text>
         </g>
       ))}
-      <line x1={M.l} x2={CW - M.r} y1={cy(62.5)} y2={cy(62.5)} className="start" />
-      {CLIMB.map((c, i) => <text key={i} x={cx(i)} y={CH - 8} textAnchor="middle" className={"wk wk-" + i}>W{i + 1}</text>)}
+      {CLIMB.map((c, i) => <text key={i} x={x(i)} y={H - 9} textAnchor="middle" className={"wk" + (full && i === LAST ? " on" : "")}>W{i + 1}</text>)}
       <g clipPath="url(#climb-clip)">
-        <path d={AREA} fill="url(#climb-fill)" />
-        <path d={LINE} className="line" />
+        <path d={area} fill="url(#climb-fill)" />
+        <path d={line} className="glow" filter="url(#climb-glow)" />
+        <path d={line} className="line" />
       </g>
-      {CLIMB.map((c, i) => <circle key={i} cx={cx(i)} cy={cy(c.kg)} r="5" className={"dot" + (full ? " on" : "")} data-i={i} />)}
-      <circle className="head" cx={cx(full ? CLIMB.length - 1 : 0)} cy={cy(full ? 70 : 62.5)} r="8" />
+      <line className="scan" x1={hx} x2={hx} y1={hy} y2={H - M.b} />
+      {CLIMB.map((c, i) => <circle key={i} cx={x(i)} cy={y(c.kg)} r="5.5" className={"dot" + (full ? " on" : "")} />)}
+      {CLIMB.map((c, i) => {
+        const t = tagFor(i);
+        if (!t) return null;
+        return t.up
+          ? <text key={i} x={x(i - 1 + 0.7)} y={y(c.kg) - 16} textAnchor="middle" className={"tag up" + (full ? " on" : "")} data-i={i}>{t.text}</text>
+          : <text key={i} x={x(i)} y={y(c.kg) + 26} textAnchor="middle" className={"tag reps" + (full ? " on" : "")} data-i={i}>{t.text}</text>;
+      })}
+      <g className="pr-mark" transform={`translate(${n1(x(LAST))},${n1(y(end.kg))})`}>
+        <circle className="burst" r="12" />
+        {Array.from({ length: 8 }, (_, k) => <g key={k} transform={`rotate(${k * 45})`}><line className="spark" x1="0" y1="-17" x2="0" y2="-27" /></g>)}
+      </g>
+      <g className="head" transform={`translate(${n1(hx)},${n1(hy)})`}>
+        <circle className="ring" r="9" />
+        <circle className="core" r="7" />
+      </g>
     </svg>
   );
 }
@@ -73,6 +115,7 @@ export function Story() {
   const [still] = useState(prefersReduced);
   const [gl, setGl] = useState("loading");
   const phone = typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches;
+  const G = geometry(phone ? 430 : 760);
 
   // Load the 3D world after the words are on screen, so the page shows fast.
   useEffect(() => {
@@ -176,7 +219,8 @@ export function Story() {
     // 3. The numbers climb, week by week, and the bar goes up with them.
     tl.fromTo(q(".ch-climb"), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: span(T.climbIn) }, T.climbIn[0]);
     const kgEl = q(".climb-kg")[0], wkEl = q(".climb-week")[0], dEl = q(".climb-delta")[0], setsEl = q(".climb-sets")[0];
-    const reveal = q(".climb-reveal")[0], head = q(".climb-chart .head")[0], dots = q(".climb-chart .dot"), wks = q(".climb-chart .wk");
+    const numEl = q(".climb-num")[0], chart = q(".climb-chart")[0], reveal = q(".climb-reveal")[0], head = q(".climb-chart .head")[0];
+    const scan = q(".climb-chart .scan")[0], dots = q(".climb-chart .dot"), wks = q(".climb-chart .wk"), tags = q(".climb-chart .tag");
     let last = -1;
     const proxy = { p: T.climb[0] };
     tl.to(proxy, {
@@ -185,19 +229,24 @@ export function Story() {
       onUpdate: () => {
         const w = weekAt(proxy.p);
         const kg = kgAt(w);
-        const ci = Math.min(CLIMB.length - 1, Math.floor(w + 0.45));
+        const ci = Math.min(LAST, Math.floor(w + 0.45));
+        const hx = n1(G.x(w)), hy = n1(G.y(kg));
         kgEl.textContent = fmt(Math.round(kg * 2) / 2);
-        reveal.setAttribute("width", String(cx(w) + 2));
-        head.setAttribute("cx", cx(w).toFixed(1));
-        head.setAttribute("cy", cy(kg).toFixed(1));
+        reveal.setAttribute("width", n1(G.x(w) + 2));
+        head.setAttribute("transform", `translate(${hx},${hy})`);
+        scan.setAttribute("x1", hx); scan.setAttribute("x2", hx); scan.setAttribute("y1", hy);
         if (ci !== last) {
+          const heavier = last >= 0 && ci > last && CLIMB[ci].kg > CLIMB[last].kg;
           last = ci;
           wkEl.textContent = `Week ${ci + 1}`;
           dEl.textContent = deltaText(ci);
-          dEl.className = "climb-delta" + (ci === 0 ? "" : CLIMB[ci].kg > CLIMB[ci - 1].kg ? " up" : " reps") + (ci === CLIMB.length - 1 ? " best" : "");
+          dEl.className = "climb-delta" + (ci === 0 ? "" : CLIMB[ci].kg > CLIMB[ci - 1].kg ? " up" : " reps") + (ci === LAST ? " best" : "");
           setsEl.textContent = `${fmt(CLIMB[ci].kg)} kg × ${CLIMB[ci].reps}`;
           dots.forEach((d, i) => d.classList.toggle("on", i <= ci));
           wks.forEach((d, i) => d.classList.toggle("on", i === ci));
+          tags.forEach((t) => t.classList.toggle("on", +t.dataset.i <= ci));
+          chart.classList.toggle("pr", ci === LAST);
+          if (heavier) { numEl.classList.remove("pop"); void numEl.offsetWidth; numEl.classList.add("pop"); }
           gsap.fromTo(dEl, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power2.out", overwrite: true });
         }
       },
@@ -220,8 +269,8 @@ export function Story() {
         <div className="story-ch ch-hero">
           <div className="wrap">
             <h1 className="story-h1">
-              <span className="l">Load</span>
-              <span className="l hollow">the bar.</span>
+              <span className="l">Lift</span>
+              <span className="l hollow">with a plan.</span>
             </h1>
             <div className="hero-rest">
               <p className="lead">Online coaching with training and food plans built for you, checked before they reach you, and changed as you get stronger.</p>
@@ -231,7 +280,7 @@ export function Story() {
               </div>
             </div>
           </div>
-          {!still && <div className="scroll-cue" aria-hidden="true"><span />Scroll to load the bar</div>}
+          {!still && <div className="scroll-cue" aria-hidden="true"><span />Scroll to load the plates</div>}
         </div>
 
         <div className="story-ch ch-plates">
@@ -278,8 +327,10 @@ export function Story() {
                 </div>
               </div>
               <div className="climb-log"><b>Bench press</b><span className="climb-sets">{fmt(still ? lastWeek.kg : CLIMB[0].kg)} kg × {still ? lastWeek.reps : CLIMB[0].reps}</span></div>
-              <ClimbChart full={still} />
-              <p className="climb-how">Hit the top of your reps on every set, then add the smallest weight. Same weight with more reps counts as progress too.</p>
+              <div className="climb-card">
+                <ClimbChart g={G} full={still} />
+                <p className="climb-how">Hit the top of your reps on every set, then add the smallest weight. Same weight with more reps counts as progress too.</p>
+              </div>
               <p className="small muted">Example client with made-up numbers.</p>
             </div>
           </div>

@@ -61,7 +61,7 @@ def page(w, h, body):
     return f"<!doctype html><html><head><meta charset='utf-8'><style>{BASE_CSS}</style></head><body><div class='ad' style='height:{h}px'>{body}</div></body></html>"
 
 
-# ---------- Advert 1: Lift with a plan (the three plates are the three plans) ----------
+# ---------- Advert 1: Stronger by design (the three plates are the three plans) ----------
 def ad1(h):
     story = h > 1500
     top = 300 if story else 84
@@ -78,7 +78,7 @@ def ad1(h):
     return f"""
 <svg class="layer" width="1080" height="{h}">{svg}</svg>
 <div class="brand" style="top:{top}px"><i></i>Simon Hanus Coaching</div>
-<h1 class="h" style="top:{top+110}px;font-size:120px;white-space:nowrap">Lift<span class="o">with a plan.</span></h1>
+<h1 class="h" style="top:{top+110}px;font-size:120px;white-space:nowrap">Stronger<span class="o">by design.</span></h1>
 <p class="lede" style="top:{top+460}px;max-width:860px">Online coaching. Training and food plans built for you and checked by your coach.</p>
 {labels}"""
 
@@ -163,7 +163,7 @@ ul.got li{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start
 <div class="price" style="top:{1250 if story else 1110}px;font-size:84px">£60<span style="font-size:44px"> a month</span><small style='max-width:560px;line-height:1.3'>Monthly coaching.<br>Cancel future months any time.</small></div>"""
 
 
-ADS = [("1-lift-with-a-plan", ad1), ("2-shopping-list", ad2), ("3-checked-by-your-coach", ad3)]
+ADS = [("1-stronger-by-design", ad1), ("2-shopping-list", ad2), ("3-checked-by-your-coach", ad3)]
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--allow-file-access-from-files"])

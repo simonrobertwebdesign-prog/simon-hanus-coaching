@@ -4,3 +4,5 @@ preview-dist
 .netlify
 .env
 .env.*
+exercise-library/sheet.html
+exercise-library/__pycache__/

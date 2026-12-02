@@ -1,0 +1,298 @@
+[
+  {
+    "slug": "back-squat", "name": "Back squat", "aliases": ["Barbell squat", "Squat"],
+    "muscles": "Thighs and glutes", "kit": "Barbell and a squat rack",
+    "setup": ["Set the bar in the rack at chest height.", "Step under it and rest it across the top of your back, not your neck.", "Feet about shoulder width, toes turned out a little."],
+    "steps": ["Brace your stomach as if you're about to be poked.", "Sit down and back between your heels, knees going the same way as your toes.", "Go as low as you can while your back stays flat, taking 2–3 seconds.", "Drive up through your whole foot."],
+    "tips": ["Keep the bar over the middle of your foot the whole way.", "Set the rack's safety bars just below your lowest point."],
+    "mistakes": ["Knees caving in on the way up.", "Heels lifting off the floor."]
+  },
+  {
+    "slug": "goblet-squat", "name": "Goblet squat", "aliases": [],
+    "muscles": "Thighs and glutes", "kit": "One dumbbell or kettlebell",
+    "setup": ["Hold one end of the dumbbell against your chest with both hands.", "Feet a bit wider than your hips, toes turned out a little."],
+    "steps": ["Brace your stomach.", "Sit down between your heels, elbows going inside your knees.", "Lower for 2–3 seconds, chest up.", "Stand back up through your whole foot."],
+    "tips": ["Keep the dumbbell touching your chest the whole time."],
+    "mistakes": ["Letting the chest drop forward.", "Rising onto your toes."]
+  },
+  {
+    "slug": "hack-squat", "name": "Hack squat", "aliases": ["Hack squat machine"],
+    "muscles": "Thighs, mostly the front", "kit": "Hack squat machine",
+    "setup": ["Back flat on the pad, shoulders under the pads.", "Feet in the middle of the platform, about shoulder width."],
+    "steps": ["Unlock the safety handles.", "Bend your knees and lower for 2–3 seconds, as deep as you can control.", "Push the platform away through your whole foot.", "Stop just before your knees lock."],
+    "tips": ["Feet higher on the platform works your glutes more, lower works the front of your thighs more."],
+    "mistakes": ["Lifting your hips off the pad at the bottom.", "Slamming your knees straight at the top."]
+  },
+  {
+    "slug": "leg-press", "name": "Leg press", "aliases": ["45 degree leg press"],
+    "muscles": "Thighs and glutes", "kit": "Leg press machine",
+    "setup": ["Sit with your back and hips flat against the pad.", "Feet in the middle of the platform, about shoulder width."],
+    "steps": ["Push the platform up and unlock the safety handles.", "Lower for 2–3 seconds until your knees come towards your chest.", "Stop before your lower back starts to lift off the pad.", "Press back up and stop just before your knees lock."],
+    "tips": ["Hold the side handles to keep your hips down."],
+    "mistakes": ["Lower back rounding off the pad at the bottom.", "Locking your knees hard at the top."]
+  },
+  {
+    "slug": "leg-extension", "name": "Leg extension", "aliases": [],
+    "muscles": "Front of the thighs", "kit": "Leg extension machine",
+    "setup": ["Line your knees up with the machine's pivot.", "Pad sitting just above your ankles.", "Hold the side handles."],
+    "steps": ["Straighten your legs until they're nearly locked.", "Squeeze the front of your thighs for a moment.", "Lower for 2–3 seconds back to the start."],
+    "tips": ["Keep your hips down on the seat."],
+    "mistakes": ["Swinging the weight up with your body.", "Dropping the weight back down."]
+  },
+  {
+    "slug": "lying-leg-curl", "name": "Lying leg curl", "aliases": [],
+    "muscles": "Back of the thighs", "kit": "Lying leg curl machine",
+    "setup": ["Lie face down, knees just off the end of the pad.", "Pad sitting just above your heels.", "Hold the handles."],
+    "steps": ["Curl your heels towards your bum.", "Squeeze for a moment at the top.", "Lower for 2–3 seconds until your legs are nearly straight."],
+    "tips": ["Press your hips into the pad the whole time."],
+    "mistakes": ["Hips lifting up as you curl.", "Letting the weight drop on the way down."]
+  },
+  {
+    "slug": "seated-leg-curl", "name": "Seated leg curl", "aliases": [],
+    "muscles": "Back of the thighs", "kit": "Seated leg curl machine",
+    "setup": ["Line your knees up with the machine's pivot.", "Lower pad behind your ankles, top pad snug on your thighs.", "Sit back into the seat."],
+    "steps": ["Pull your heels down and back as far as you can.", "Squeeze for a moment.", "Let your legs come back up for 2–3 seconds until nearly straight."],
+    "tips": ["Leaning forward a little gives a better stretch."],
+    "mistakes": ["Top pad too loose, so you lift out of the seat.", "Rushing the way back."]
+  },
+  {
+    "slug": "walking-lunge", "name": "Walking lunge", "aliases": ["Lunge", "Dumbbell lunge"],
+    "muscles": "Thighs and glutes", "kit": "Two dumbbells, or none",
+    "setup": ["Stand tall with a dumbbell in each hand by your sides.", "Find a clear space of 10 steps or so."],
+    "steps": ["Take a long step forward.", "Lower for 2–3 seconds until your back knee nearly touches the floor.", "Push through your front foot and step through into the next lunge.", "Swap legs every step."],
+    "tips": ["Most of your weight on the front foot."],
+    "mistakes": ["Steps so short your front heel lifts.", "Leaning forward to get up."]
+  },
+  {
+    "slug": "dumbbell-split-squat", "name": "Dumbbell split squat", "aliases": ["Split squat"],
+    "muscles": "Thighs and glutes", "kit": "Two dumbbells",
+    "setup": ["Stand in a long stride, a dumbbell in each hand.", "Back heel off the floor."],
+    "steps": ["Lower straight down for 2–3 seconds until your back knee nearly touches the floor.", "Push up through your front foot.", "Do all the reps, then swap legs."],
+    "tips": ["Feet hip width apart side to side, like on train tracks, for balance."],
+    "mistakes": ["Front heel lifting.", "Pushing off the back foot instead of the front one."]
+  },
+  {
+    "slug": "romanian-deadlift", "name": "Romanian deadlift", "aliases": ["RDL", "Barbell Romanian deadlift", "Dumbbell Romanian deadlift"],
+    "muscles": "Back of the thighs, glutes and lower back", "kit": "Barbell or two dumbbells",
+    "setup": ["Stand holding the bar in front of your thighs, hands just outside your legs.", "Knees slightly bent, and they stay that way."],
+    "steps": ["Push your hips back like closing a car door with your bum.", "Slide the bar down your thighs for 2–3 seconds, back flat.", "Stop when you feel a strong stretch in the back of your thighs, usually around mid-shin.", "Squeeze your glutes to stand back up."],
+    "tips": ["Keep the bar touching your legs the whole way."],
+    "mistakes": ["Rounding your back to reach lower.", "Bending your knees more as you go down, which turns it into a squat."]
+  },
+  {
+    "slug": "trap-bar-deadlift", "name": "Trap bar deadlift", "aliases": ["Hex bar deadlift"],
+    "muscles": "Thighs, glutes and back", "kit": "Trap bar (hex bar)",
+    "setup": ["Stand in the middle of the bar, feet hip width.", "Squat down and grip the handles in the middle.", "Chest up, back flat, arms straight."],
+    "steps": ["Brace your stomach.", "Push the floor away and stand up tall.", "Lower for 2–3 seconds by pushing your hips back and bending your knees.", "Touch the plates to the floor lightly and go again."],
+    "tips": ["Think 'push the floor away' rather than 'pull the bar up'."],
+    "mistakes": ["Hips shooting up first so your back does the work.", "Leaning back at the top."]
+  },
+  {
+    "slug": "hip-thrust", "name": "Hip thrust", "aliases": ["Barbell hip thrust"],
+    "muscles": "Glutes", "kit": "Barbell, a bench and a bar pad",
+    "setup": ["Sit on the floor with your upper back against the side of a bench.", "Roll the padded bar over your hips.", "Feet flat, about shoulder width."],
+    "steps": ["Push through your heels and lift your hips until your body is flat from shoulders to knees.", "Squeeze your glutes hard for a second.", "Lower for 2–3 seconds."],
+    "tips": ["At the top your shins should be straight up and down.", "Keep your chin tucked so your ribs stay down."],
+    "mistakes": ["Arching your lower back instead of using your glutes.", "Feet too far away so your hamstrings take over."]
+  },
+  {
+    "slug": "standing-calf-raise", "name": "Standing calf raise", "aliases": ["Calf raise"],
+    "muscles": "Calves", "kit": "A step or machine, and a dumbbell if needed",
+    "setup": ["Stand with the balls of your feet on the edge of a step.", "Hold something for balance."],
+    "steps": ["Rise up onto your toes as high as you can.", "Hold the top for a second.", "Lower for 2–3 seconds until your heels drop below the step.", "Pause in the stretch before going again."],
+    "tips": ["Keep your knees straight but not locked."],
+    "mistakes": ["Bouncing at the bottom.", "Only going halfway."]
+  },
+  {
+    "slug": "seated-calf-raise", "name": "Seated calf raise", "aliases": [],
+    "muscles": "Calves, the lower part", "kit": "Seated calf machine",
+    "setup": ["Sit with the pad snug on your thighs just above the knees.", "Balls of your feet on the edge of the foot plate."],
+    "steps": ["Push up onto your toes as high as you can.", "Hold the top for a second.", "Lower for 2–3 seconds into a deep stretch.", "Pause before going again."],
+    "tips": ["Slow reps work better than heavy, bouncy ones here."],
+    "mistakes": ["Bouncing out of the bottom.", "Short reps."]
+  },
+  {
+    "slug": "bench-press", "name": "Bench press", "aliases": ["Barbell bench press", "Flat bench press"],
+    "muscles": "Chest, front of the shoulders and triceps", "kit": "Barbell, flat bench and a rack",
+    "setup": ["Lie with your eyes under the bar.", "Hands a bit wider than your shoulders.", "Squeeze your shoulder blades together and keep your feet flat."],
+    "steps": ["Unrack the bar and hold it over your shoulders.", "Lower for 2–3 seconds to your lower chest, elbows at about 45 degrees from your body.", "Touch your chest lightly.", "Press back up to straight arms."],
+    "tips": ["Use safety bars or a spotter when you train hard."],
+    "mistakes": ["Bouncing the bar off your chest.", "Elbows flared straight out to the sides."]
+  },
+  {
+    "slug": "dumbbell-bench-press", "name": "Dumbbell bench press", "aliases": ["Flat dumbbell press"],
+    "muscles": "Chest, front of the shoulders and triceps", "kit": "Two dumbbells and a flat bench",
+    "setup": ["Sit with the dumbbells on your thighs, then lie back and bring them up over your chest.", "Shoulder blades squeezed together, feet flat."],
+    "steps": ["Lower for 2–3 seconds until the dumbbells are beside your chest.", "Feel the stretch across your chest.", "Press back up until your arms are straight."],
+    "tips": ["Dumbbells let you go a little deeper than a bar. Use that stretch."],
+    "mistakes": ["Clanging the dumbbells together at the top.", "Dropping them out wide at the bottom."]
+  },
+  {
+    "slug": "incline-dumbbell-press", "name": "Incline dumbbell press", "aliases": [],
+    "muscles": "Upper chest and front of the shoulders", "kit": "Two dumbbells and an adjustable bench",
+    "setup": ["Set the bench to a low incline, about 30 degrees.", "Lie back with the dumbbells over your upper chest.", "Shoulder blades squeezed together."],
+    "steps": ["Lower for 2–3 seconds until the dumbbells are beside your upper chest.", "Press back up until your arms are straight."],
+    "tips": ["A steeper bench turns it into a shoulder press. Low is better for chest."],
+    "mistakes": ["Bench set too steep.", "Arching your lower back off the pad."]
+  },
+  {
+    "slug": "incline-machine-press", "name": "Incline machine press", "aliases": ["Incline chest press machine"],
+    "muscles": "Upper chest and front of the shoulders", "kit": "Incline press machine",
+    "setup": ["Set the seat so the handles start level with your upper chest.", "Back flat on the pad."],
+    "steps": ["Press the handles up and away until your arms are nearly straight.", "Lower for 2–3 seconds until you feel a stretch across your chest.", "Press again."],
+    "tips": ["Keep your shoulder blades pinned back against the pad."],
+    "mistakes": ["Shoulders rolling forward at the top.", "Seat too low, so it feels like a shoulder press."]
+  },
+  {
+    "slug": "machine-chest-press", "name": "Machine chest press", "aliases": ["Chest press"],
+    "muscles": "Chest, front of the shoulders and triceps", "kit": "Chest press machine",
+    "setup": ["Set the seat so the handles are level with the middle of your chest.", "Back flat on the pad, feet flat."],
+    "steps": ["Press the handles forward until your arms are nearly straight.", "Let them come back for 2–3 seconds until you feel a stretch across your chest.", "Press again."],
+    "tips": ["Don't let the weight stack touch down between reps."],
+    "mistakes": ["Shoulders rolling forward off the pad.", "Short reps that skip the stretch."]
+  },
+  {
+    "slug": "cable-fly", "name": "Cable fly", "aliases": ["Cable crossover", "Cable chest fly"],
+    "muscles": "Chest", "kit": "Cable machine with two handles",
+    "setup": ["Set both pulleys high and take a handle in each hand.", "Step forward into a short stride, slight bend in your elbows."],
+    "steps": ["Bring your hands down and together in front of you in a hugging arc.", "Squeeze your chest when they meet.", "Let your arms open for 2–3 seconds until you feel a stretch across your chest."],
+    "tips": ["Keep the same small bend in your elbows the whole time."],
+    "mistakes": ["Bending and straightening your elbows, which turns it into a press.", "Letting your arms go so far back your shoulders ache."]
+  },
+  {
+    "slug": "lat-pulldown", "name": "Lat pulldown", "aliases": ["Wide grip lat pulldown", "Pulldown"],
+    "muscles": "Back (lats) and biceps", "kit": "Lat pulldown machine",
+    "setup": ["Thighs snug under the pad.", "Hands a bit wider than your shoulders.", "Lean back slightly."],
+    "steps": ["Pull your elbows down towards your back pockets.", "Bring the bar to your upper chest.", "Let it rise for 2–3 seconds until your arms are straight and you feel the stretch."],
+    "tips": ["Think of your hands as hooks. Pull with your elbows."],
+    "mistakes": ["Leaning right back and swinging.", "Stopping short of straight arms at the top."]
+  },
+  {
+    "slug": "pull-up", "name": "Pull-up", "aliases": ["Pull up", "Chin-up", "Chin up"],
+    "muscles": "Back (lats) and biceps", "kit": "Pull-up bar",
+    "setup": ["Hang with your hands just wider than your shoulders.", "Arms straight, feet crossed behind you."],
+    "steps": ["Pull your chest towards the bar, leading with your elbows.", "Get your chin over the bar.", "Lower for 2–3 seconds back to a full hang."],
+    "tips": ["Can't do one yet? Use a band or the assisted machine, or just do slow lowers."],
+    "mistakes": ["Kicking your legs to get up.", "Half reps that never reach straight arms."]
+  },
+  {
+    "slug": "seated-cable-row", "name": "Seated cable row", "aliases": ["Cable row", "Seated row"],
+    "muscles": "Middle back, lats and biceps", "kit": "Cable row machine",
+    "setup": ["Sit with your feet on the plate and knees slightly bent.", "Hold the handle with straight arms, chest up."],
+    "steps": ["Pull the handle to your stomach, elbows close to your body.", "Squeeze your shoulder blades together.", "Let your arms go forward for 2–3 seconds until you feel the stretch in your back."],
+    "tips": ["A little lean forward at the stretch is fine. Don't rock back past upright."],
+    "mistakes": ["Swinging your whole body to move the weight.", "Shrugging your shoulders up to your ears."]
+  },
+  {
+    "slug": "chest-supported-row", "name": "Chest-supported row", "aliases": ["Chest supported row", "Incline dumbbell row"],
+    "muscles": "Middle back, lats and rear shoulders", "kit": "Two dumbbells and an incline bench, or a row machine",
+    "setup": ["Lie face down on an incline bench, chest on the pad.", "Let the dumbbells hang straight down."],
+    "steps": ["Pull your elbows back and up past your body.", "Squeeze your shoulder blades together.", "Lower for 2–3 seconds until your arms are straight."],
+    "tips": ["Keep your chest on the pad the whole time. That's the point of it."],
+    "mistakes": ["Lifting your chest off the pad to heave the weight.", "Only bending your arms without moving your shoulder blades."]
+  },
+  {
+    "slug": "straight-arm-pulldown", "name": "Straight-arm cable pulldown", "aliases": ["Straight-arm pulldown", "Straight arm pulldown"],
+    "muscles": "Back (lats)", "kit": "Cable machine with a bar or rope",
+    "setup": ["Set the pulley high and stand a step back.", "Hinge forward a little, arms out in front, elbows soft."],
+    "steps": ["Sweep the bar down in an arc to your thighs, arms staying almost straight.", "Squeeze your back at the bottom.", "Let it rise for 2–3 seconds until your arms are overhead."],
+    "tips": ["The bend in your elbows never changes."],
+    "mistakes": ["Bending your elbows, which turns it into a triceps exercise.", "Bobbing your body up and down."]
+  },
+  {
+    "slug": "face-pull", "name": "Face pull", "aliases": ["Cable face pull"],
+    "muscles": "Rear shoulders and upper back", "kit": "Cable machine with a rope",
+    "setup": ["Set the pulley at face height.", "Hold the rope with thumbs pointing back at you, step back until your arms are straight."],
+    "steps": ["Pull the rope towards your face, hands going either side of your head.", "Elbows high, squeeze your shoulder blades.", "Let your arms straighten for 2–3 seconds."],
+    "tips": ["Light weight and a hard squeeze beat heavy weight here."],
+    "mistakes": ["Leaning back to move the weight.", "Elbows dropping down by your sides."]
+  },
+  {
+    "slug": "overhead-press", "name": "Overhead press", "aliases": ["Standing overhead press", "Military press", "Barbell overhead press"],
+    "muscles": "Shoulders and triceps", "kit": "Barbell and a rack",
+    "setup": ["Take the bar from the rack at collarbone height.", "Hands just outside your shoulders, elbows slightly in front of the bar.", "Squeeze your glutes and brace."],
+    "steps": ["Press the bar straight up, moving your head back out of the way.", "Push your head through once the bar passes it.", "Lower for 2–3 seconds back to your collarbones."],
+    "tips": ["The bar travels in a straight line over the middle of your foot."],
+    "mistakes": ["Leaning back a lot, which turns it into an incline press.", "Pressing the bar out in front instead of straight up."]
+  },
+  {
+    "slug": "seated-dumbbell-press", "name": "Seated dumbbell press", "aliases": ["Seated shoulder press", "Dumbbell shoulder press"],
+    "muscles": "Shoulders and triceps", "kit": "Two dumbbells and an upright bench",
+    "setup": ["Set the bench upright or one notch back.", "Sit with the dumbbells at shoulder height, palms facing forward."],
+    "steps": ["Press the dumbbells up until your arms are straight.", "Lower for 2–3 seconds back to shoulder height."],
+    "tips": ["Keep your back against the pad."],
+    "mistakes": ["Arching your lower back off the pad.", "Stopping the dumbbells high above your shoulders."]
+  },
+  {
+    "slug": "lateral-raise", "name": "Lateral raise", "aliases": ["Dumbbell lateral raise", "Side raise", "Cable lateral raise"],
+    "muscles": "Side of the shoulders", "kit": "Two dumbbells",
+    "setup": ["Stand tall, dumbbells by your sides.", "Slight bend in your elbows."],
+    "steps": ["Raise your arms out to the sides up to shoulder height.", "Lead with your elbows, not your hands.", "Lower for 2–3 seconds."],
+    "tips": ["Imagine pushing your hands out to the walls, not up to the ceiling."],
+    "mistakes": ["Swinging with your body.", "Shrugging your shoulders up as you lift."]
+  },
+  {
+    "slug": "rear-delt-fly", "name": "Rear delt fly", "aliases": ["Reverse fly", "Reverse pec deck", "Rear delt cable fly"],
+    "muscles": "Rear shoulders and upper back", "kit": "Cable machine, rear delt machine, or dumbbells",
+    "setup": ["Cable version shown: set both pulleys at shoulder height.", "Take the left cable in your right hand and the right cable in your left, arms crossed in front."],
+    "steps": ["Pull your arms out and back to the sides, elbows soft.", "Stop when your arms are in line with your body.", "Let them cross back for 2–3 seconds."],
+    "tips": ["On the machine or with dumbbells bent over, the arm path is the same."],
+    "mistakes": ["Squeezing your shoulder blades so hard your back takes over.", "Using too much weight and swinging."]
+  },
+  {
+    "slug": "dumbbell-curl", "name": "Dumbbell curl", "aliases": ["Biceps curl", "Bicep curl"],
+    "muscles": "Biceps", "kit": "Two dumbbells",
+    "setup": ["Stand tall, dumbbells by your sides, palms forward.", "Elbows tucked in at your sides."],
+    "steps": ["Curl the dumbbells up towards your shoulders.", "Squeeze at the top.", "Lower for 2–3 seconds until your arms are straight."],
+    "tips": ["Your elbows stay put. Only your forearms move."],
+    "mistakes": ["Swinging your body to get the weight up.", "Elbows drifting forward at the top."]
+  },
+  {
+    "slug": "ez-bar-curl", "name": "EZ-bar curl", "aliases": ["EZ bar curl", "Barbell curl"],
+    "muscles": "Biceps", "kit": "EZ bar",
+    "setup": ["Hold the bar on the angled grips, shoulder width.", "Stand tall, elbows at your sides."],
+    "steps": ["Curl the bar up towards your shoulders.", "Squeeze at the top.", "Lower for 2–3 seconds until your arms are straight."],
+    "tips": ["The angled grip is easier on the wrists than a straight bar."],
+    "mistakes": ["Leaning back to lift it.", "Stopping short of straight arms at the bottom."]
+  },
+  {
+    "slug": "incline-dumbbell-curl", "name": "Incline dumbbell curl", "aliases": ["Incline curl"],
+    "muscles": "Biceps, the long head", "kit": "Two dumbbells and an incline bench",
+    "setup": ["Set the bench to about 45 degrees and lie back.", "Let your arms hang straight down behind your body."],
+    "steps": ["Curl the dumbbells up without moving your upper arms.", "Squeeze at the top.", "Lower for 2–3 seconds into the full stretch."],
+    "tips": ["Lighter than your normal curl. The stretch makes it harder."],
+    "mistakes": ["Bringing your elbows forward as you curl.", "Lifting your head and shoulders off the bench."]
+  },
+  {
+    "slug": "triceps-pushdown", "name": "Triceps pushdown", "aliases": ["Tricep pushdown", "Rope pushdown", "Cable pushdown"],
+    "muscles": "Triceps", "kit": "Cable machine with a rope or bar",
+    "setup": ["Set the pulley high.", "Stand close, lean forward a little, elbows pinned to your sides."],
+    "steps": ["Push the handle down until your arms are straight.", "Squeeze the backs of your arms.", "Let it rise for 2–3 seconds until your forearms are just past level."],
+    "tips": ["Only your forearms move. Your elbows stay glued to your sides."],
+    "mistakes": ["Elbows flaring out or moving forward.", "Leaning your bodyweight onto the handle."]
+  },
+  {
+    "slug": "overhead-cable-triceps-extension", "name": "Overhead cable triceps extension", "aliases": ["Overhead triceps extension", "Overhead tricep extension", "Overhead rope extension"],
+    "muscles": "Triceps, the long head", "kit": "Cable machine with a rope, or one dumbbell",
+    "setup": ["Face away from the cable with the rope behind your head.", "Step forward into a split stance and lean forward a little.", "Elbows pointing forward and up."],
+    "steps": ["Straighten your arms forward and up.", "Squeeze the backs of your arms.", "Let your hands come back behind your head for 2–3 seconds into the stretch."],
+    "tips": ["With a dumbbell, hold it in both hands above your head. Same movement."],
+    "mistakes": ["Elbows flaring wide.", "Moving your upper arms instead of just your forearms."]
+  },
+  {
+    "slug": "cable-crunch", "name": "Cable crunch", "aliases": [],
+    "muscles": "Stomach (abs)", "kit": "Cable machine with a rope",
+    "setup": ["Kneel facing the cable with the pulley high.", "Hold the rope by the sides of your head."],
+    "steps": ["Curl your ribs down towards your hips, rounding your back.", "Squeeze your stomach hard at the bottom.", "Come back up for 2–3 seconds."],
+    "tips": ["Your hips stay still. Only your spine curls."],
+    "mistakes": ["Sitting back onto your heels as you crunch.", "Pulling with your arms instead of your stomach."]
+  },
+  {
+    "slug": "plank", "name": "Plank", "aliases": ["Front plank", "Forearm plank"],
+    "muscles": "Stomach and core", "kit": "None",
+    "setup": ["Forearms on the floor, elbows under your shoulders.", "Legs straight behind you, up on your toes."],
+    "steps": ["Squeeze your glutes and brace your stomach.", "Keep a straight line from your head to your heels.", "Hold for the time on your plan, breathing normally."],
+    "tips": ["Better a shorter, perfect hold than a long, saggy one."],
+    "mistakes": ["Hips sagging towards the floor.", "Bum pushed up in the air."]
+  }
+]

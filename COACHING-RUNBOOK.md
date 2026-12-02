@@ -22,6 +22,8 @@ Payments are **real** since 29 Nov 2026 (live Stripe account **Simon Hanus Coach
 1. Open `https://dashboard.stripe.com/acct_1UegDPB01btJOCnt/search?query=<stripe_session_id>` (a `cs_live_...` id). If the client has no session id, search their email instead.
 2. Open the result. It counts as paid only if the payment shows **Succeeded** (or the checkout session is **Complete**), the amount matches their plan (One-off £80, Monthly £60/month, Premium £100/month), and the session's `client_reference_id` is the client's id.
 3. Paid → `await SHC.confirmPayment(id, sessionId)`. Not found, failed or a different amount → don't confirm; put it in the report for Simon.
+   - **Discount codes (since 2 Dec 2026):** a payment can be lower than the plan price if the Stripe payment shows one of our codes: `GIFT-…` (coupon "Gift from a friend", 30% off the first payment: £56, £42 or £70) or a family code (coupon "Family and friends", 100% off: £0). Until Simon updates the daily run's instructions, don't confirm these yourself: put them in the report as "paid with code X, please press Mark as paid".
+4. **Gifts:** `todo().giftsDue` lists clients who've been on Monthly or Premium for 3 months and haven't had their gift code. Put them in the report ("Jamie has earned a gift code: press Give gift code in Approvals"). Never give it yourself. If `giftCodesLeft` is under 2, tell Simon to make more one-use codes in Stripe (Coupons, "Gift from a friend", +, first-time orders only, 1 use) and add them in Approvals.
 A `cs_test_...` session id means someone paid in test mode (no real money): don't confirm it, tell Simon.
 Never refund, cancel or change anything in Stripe.
 
@@ -53,6 +55,7 @@ Only look: never retry, refund, cancel or change a subscription yourself.
 - **Also read:** `normal_day` (build the food plan from what they already eat where you can; small swaps beat a whole new diet), `coached_before` ("didn't work out" → keep the first plan simple and explain the why), `anything_else` (holidays, questions: answer questions in the plan's message to Simon for him to pass on). `found_us` is for Simon only.
 - **One-off plans:** the client area shows a fixed "Adjust it yourself" guide on their Check-ins page. Keep the plan's own notes in line with it.
 - Every plan gets 2–5 short `why` notes: `{ point, why, effect }`, in plain words.
+- **Exercise names (added 2 Dec):** name each exercise exactly as it's called in `src/data/exercises.json` (or one of its `aliases`) so the client gets the How to picture and steps. If the plan needs an exercise that isn't in the library, use it anyway and list it in the report as "needs a how-to: <name>". Making the picture and text is a separate job (`EXERCISE-LIBRARY.md`), done by hand, not by the daily run.
 - Save: `await SHC.draftPlan(id, "training" | "nutrition", content, why)`.
 
 Content shapes are in `src/lib/seed.js` (`TRAINING_JAMIE`, `FOOD_JAMIE`).

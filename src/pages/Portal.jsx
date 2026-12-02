@@ -3,9 +3,11 @@ import { api } from "../lib/api";
 import { go } from "../lib/router";
 import { planById, STRIPE_CUSTOMER_PORTAL } from "../config";
 import { minutesFor } from "../lib/tiers";
+import { GIFT_MONTHS, earnsGift, giftLink, monthsWithUs } from "../lib/gifts";
 import { Brand, Choices, Empty, Field, Icon, Loading, Modal, Plate, useToast } from "../components/ui";
 import { LineChart, Bars } from "../components/Chart";
 import { PhotoCompare } from "../components/PhotoCompare";
+import { HowToButton, HowToFold } from "../components/HowTo";
 import { adherence, bodySummary, checkinState, lastTimeFor, lifts, nextDay, strengthSeries, weeklySessions } from "../lib/insights";
 import { bestSet, cx, fmtDate, fmtDay, kg, relDay, today, wt } from "../lib/util";
 
@@ -21,13 +23,14 @@ const NAV = [
 function useData() {
   const [d, setD] = useState(null);
   const load = useCallback(async () => {
-    const [client, plans, workouts, body, photos, checkins, messages, answers] = await Promise.all([
+    const [client, plans, workouts, body, photos, checkins, messages, answers, gift] = await Promise.all([
       api.myClient(), api.myPlans(), api.workouts(), api.bodyLogs(), api.photos(), api.checkins(), api.messages(),
       api.myAnswers().catch(() => null),
+      api.myGift().catch(() => null),
     ]);
     // Under-18s don't use progress photos.
     const minor = answers?.age !== undefined && answers?.age !== "" && +answers.age < 18;
-    setD({ client, plans, workouts, body, photos, checkins, messages, minor });
+    setD({ client, plans, workouts, body, photos, checkins, messages, minor, gift });
   }, []);
   useEffect(() => { load(); }, [load]);
   return [d, load];
@@ -196,6 +199,48 @@ function TodayView({ d, onLog, reload, waiting }) {
           <button className="link" style={{ marginTop: 12 }} onClick={() => go("app-checkins")}>All check-ins</button>
         </div>
       )}
+      {!waiting && <GiftCard client={d.client} gift={d.gift} />}
+    </div>
+  );
+}
+
+// After 3 months on Monthly or Premium, a code to give one friend (Simon, 2 Dec 2026).
+function GiftCard({ client, gift }) {
+  const toast = useToast();
+  if (!earnsGift(client) || client.status !== "active") return null;
+  const months = monthsWithUs(client);
+  const copy = async (text, what) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(`${what} copied`);
+    } catch {
+      toast("Couldn't copy. Press and hold the code to copy it instead.");
+    }
+  };
+  return (
+    <div className="panel gift">
+      <div className="panel-head">
+        <h2 data-h="3">A gift for a friend</h2>
+        {!gift && <span className="small muted">{Math.min(months, GIFT_MONTHS)} of {GIFT_MONTHS} months</span>}
+      </div>
+      {gift ? (
+        <>
+          <p>Thanks for sticking with it. Give this code to one friend who's new here: they get 30% off their first payment, on any plan.</p>
+          <div className="gift-code">
+            <b>{gift.code}</b>
+            <button className="btn sm" onClick={() => copy(giftLink(gift.code), "Link")}>Copy link</button>
+            <button className="btn sm ghost" onClick={() => copy(gift.code, "Code")}>Copy code</button>
+          </div>
+          <p className="small muted">The link puts the code on their payment page for them. It works once.</p>
+        </>
+      ) : months >= GIFT_MONTHS ? (
+        <p>You've been with us {GIFT_MONTHS} months. Your coach is getting your gift code ready: it will show here soon.</p>
+      ) : (
+        <>
+          <div className="gift-bar" aria-hidden="true">{[1, 2, 3].map((i) => <i key={i} className={i <= months ? "on" : ""} />)}</div>
+          <p className="small muted">Stay {GIFT_MONTHS} months and you get a code to give one friend: 30% off their first payment.</p>
+        </>
+      )}
     </div>
   );
 }
@@ -260,7 +305,7 @@ function TrainingView({ plan, workouts, onLog }) {
               return (
                 <tr key={e.name}>
                   <td>
-                    {e.name}
+                    <span className="ex-name">{e.name} <HowToButton name={e.name} /></span>
                     {e.notes && <span className="note">{e.notes}</span>}
                     {last && <span className="note">Last: {last.sets.map((s) => `${wt(s.weight)}×${s.reps}`).join(", ")}</span>}
                   </td>
@@ -365,6 +410,7 @@ function Logger({ day, workouts, onClose, onSaved }) {
               <span className="chip">{e.target}</span>
             </div>
             {e.last && <div className="last">Last time ({fmtDate(e.last.date)}): {e.last.sets.map((s) => `${wt(s.weight)}×${s.reps}`).join(", ")}</div>}
+            <HowToFold name={e.exercise} />
             <div className="sets">
               <div className="set-head"><span>Set</span><span>kg</span><span>Reps</span><span>Done</span></div>
               {e.sets.map((s, k) => (

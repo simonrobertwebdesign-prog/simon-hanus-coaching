@@ -6,6 +6,8 @@ import { planById } from "../config";
 
 const KEY = "shc-demo-v4";
 let db = store(KEY) || buildSeed();
+// Made-up gift codes for the demo (real ones live in Stripe and the gift_codes table).
+db.giftCodes ||= ["GIFT-DEMO1", "GIFT-DEMO2", "GIFT-DEMO3"].map((code) => ({ code, client_id: null, given_at: null }));
 const save = () => store(KEY, db);
 const wait = (v) => new Promise((r) => setTimeout(() => r(structuredClone(v)), 120));
 
@@ -260,6 +262,28 @@ export const demoApi = {
   },
   async coachMessage(clientId, body) {
     db.messages.push({ id: uid(), client_id: clientId, from: "coach", body, created_at: today() });
+    save();
+  },
+
+  // ---------- gift codes ----------
+  async myGift() {
+    const g = db.giftCodes.find((x) => x.client_id === myId());
+    return wait(g ? { code: g.code, given_at: g.given_at } : null);
+  },
+  async giftCodes() {
+    return wait(db.giftCodes);
+  },
+  async giveGift(clientId) {
+    const mine = db.giftCodes.find((x) => x.client_id === clientId);
+    if (mine) return mine.code;
+    const free = db.giftCodes.find((x) => !x.client_id && !x.given_at);
+    if (!free) throw new Error("No gift codes left. Make more in Stripe, then add them in the coach area.");
+    Object.assign(free, { client_id: clientId, given_at: today() });
+    save();
+    return free.code;
+  },
+  async addGiftCodes(codes) {
+    for (const code of codes) if (!db.giftCodes.some((x) => x.code === code)) db.giftCodes.push({ code, client_id: null, given_at: null });
     save();
   },
 };

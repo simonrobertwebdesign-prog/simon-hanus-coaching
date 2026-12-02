@@ -196,6 +196,7 @@ const FAQ = [
   ["What do I need to start?", "Somewhere to train (a gym, or home with the kit you have), your phone to log sessions, and bathroom scales for morning weigh-ins. Kitchen scales help with the food plan but aren't a must."],
   ["How fast do I get my plans?", "Within 48 hours of paying. Your coach checks every plan before it reaches you."],
   ["What happens at a check-in?", "You send your weight, how training went and how you feel. Your coach looks at everything you've logged and sends back what's working, what changes, and why."],
+  ["Do you do discounts?", "Clients on Monthly or Premium get a gift after 3 months: a code to give one friend, for 30% off their first payment. If someone gave you a code, open the link they sent and it's added for you, or type it on the payment page."],
   ["Can I cancel?", "Yes. Monthly and Premium have no minimum term. Cancel any time with \"Manage payments\" in your client area and you won't be charged again; your coaching carries on to the end of the month you've paid for."],
   ["Do I need to count calories?", "Your food plan gives you meals and amounts, so you don't have to track every bite. If you like tracking, the targets are there too."],
   ["Will the food be in my supermarket?", "On Premium, yes: you tell us where you shop, your budget and what's in your kitchen, and your plan only uses things those shops sell, with a weekly shopping list and rough prices. On One-off and Monthly, your plan uses everyday foods any big supermarket sells, with easy swaps."],

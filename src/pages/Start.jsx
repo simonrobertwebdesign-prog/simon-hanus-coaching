@@ -4,6 +4,7 @@ import { api } from "../lib/api";
 import { go } from "../lib/router";
 import { store, cx } from "../lib/util";
 import { asks, forPlan, questionCount, minutesFor } from "../lib/tiers";
+import { forgetCode, savedCode } from "../lib/gifts";
 import { Brand, Choices, Field, Plate, Seg } from "../components/ui";
 
 const HEALTH = [
@@ -233,12 +234,14 @@ export function Start({ route, session }) {
     }
   }, [step, loggedIn]);
 
+  const code = savedCode();
   async function pay() {
     const user = session?.user;
     if (p.paymentLink && !api.demo) {
       const url = new URL(p.paymentLink);
       url.searchParams.set("client_reference_id", user.id);
       url.searchParams.set("prefilled_email", user.email);
+      if (code) url.searchParams.set("prefilled_promo_code", code); // Stripe applies it if it's valid
       location.href = url.toString();
       return;
     }
@@ -810,9 +813,14 @@ export function Start({ route, session }) {
                     <b>Test mode.</b> Real payments aren't switched on yet, so this button pretends you've paid.
                   </div>
                 )}
+                {code ? (
+                  <div className="notice">Your code <b>{code}</b> goes onto the payment page, which shows the price after the discount.</div>
+                ) : (
+                  <p className="small muted">Got a discount code? Add it on the payment page.</p>
+                )}
                 {note && <div className={"notice " + note.kind}>{note.text}</div>}
                 <button className="btn block" onClick={pay} disabled={busy}>
-                  {p.period === "month" ? `Pay £${p.price} and start` : `Pay £${p.price}`}
+                  {code ? "Go to payment" : p.period === "month" ? `Pay £${p.price} and start` : `Pay £${p.price}`}
                 </button>
               </div>
             </>
@@ -843,6 +851,7 @@ export function Paid({ session }) {
     const sid = new URLSearchParams(location.search).get("session_id");
     if (sid && session) api.reportPayment(sid).catch(() => {});
     store("shc-q", null);
+    forgetCode();
   }, [session]);
   return (
     <main className="wrap auth" style={{ maxWidth: 620 }}>

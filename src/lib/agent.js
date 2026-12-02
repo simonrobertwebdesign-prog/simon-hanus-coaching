@@ -2,6 +2,7 @@
 // logged in as Simon, so the database rules still apply.
 // In the browser console: await SHC.todo()
 import { api } from "./api";
+import { giftsWaiting, monthsWithUs } from "./gifts";
 import { checkinState, checkinSummary, startingCalories } from "./insights";
 import { planById } from "../config";
 import { today } from "./util";
@@ -12,7 +13,7 @@ export function installAgent() {
     version: 1,
     help() {
       return {
-        "todo()": "Everything that needs doing today, grouped. payingMonthly lists Monthly/Premium clients whose Stripe subscription should still be active.",
+        "todo()": "Everything that needs doing today, grouped. payingMonthly lists Monthly/Premium clients whose Stripe subscription should still be active. giftsDue lists clients who have earned a gift code (Simon gives it in Approvals); giftCodesLeft is how many unused codes are left.",
         "client(id)": "All data for one client, plus a summary for check-ins and a starting point (maintenance guess, tracked numbers, protein) for new plans.",
         "confirmPayment(id, stripeSessionId)": "After checking the payment in Stripe.",
         "draftPlan(clientId, 'training'|'nutrition', content, why[])": "New plan draft for Simon to approve.",
@@ -21,8 +22,15 @@ export function installAgent() {
       };
     },
     async todo() {
-      const [clients, appr] = await Promise.all([api.clients(), api.approvals()]);
-      const out = { date: today(), checkPayments: [], plansToMake: [], plansToRedo: [], checkinsDue: [], checkinsToRedo: [], payingMonthly: [], waitingForSimon: appr.plans.length + appr.checkins.length };
+      const [clients, appr, codes] = await Promise.all([api.clients(), api.approvals(), api.giftCodes().catch(() => [])]);
+      const gifts = giftsWaiting(clients, codes);
+      const out = {
+        date: today(), checkPayments: [], plansToMake: [], plansToRedo: [], checkinsDue: [], checkinsToRedo: [], payingMonthly: [],
+        // Clients who've earned a gift code: Simon presses "Give gift code" in Approvals.
+        giftsDue: gifts.due.map((c) => ({ id: c.id, name: c.full_name, plan: c.plan, months: monthsWithUs(c) })),
+        giftCodesLeft: gifts.left,
+        waitingForSimon: appr.plans.length + appr.checkins.length + gifts.due.length,
+      };
       for (const c of clients) {
         const short = { id: c.id, name: c.full_name, email: c.email, plan: c.plan, flags: c.flags };
         // Monthly and Premium clients pay every month: the daily run checks their Stripe subscription is still going.

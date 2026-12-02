@@ -269,8 +269,8 @@ export function Story() {
         <div className="story-ch ch-hero">
           <div className="wrap">
             <h1 className="story-h1">
-              <span className="l">Lift</span>{" "}
-              <span className="l hollow">with a plan.</span>
+              <span className="l">Stronger</span>{" "}
+              <span className="l hollow">by design.</span>
             </h1>
             <div className="hero-rest">
               <p className="lead">Online coaching with training and food plans built for you, checked before they reach you, and changed as you get stronger.</p>

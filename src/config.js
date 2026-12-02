@@ -111,7 +111,7 @@ export const STRIPE_CUSTOMER_PORTAL = "https://billing.stripe.com/p/login/14A9AS
 // Advert test (30 Nov 2026): each advert's link ends in ?utm_source=meta&utm_campaign=test1&utm_content=adN.
 // The questionnaire keeps which advert someone came from, and the coach area shows it as "Came from".
 export const ADS = {
-  ad1: "Advert 1: Lift with a plan",
+  ad1: "Advert 1: Stronger by design",
   ad2: "Advert 2: Your shopping list",
   ad3: "Advert 3: Checked by your coach",
 };

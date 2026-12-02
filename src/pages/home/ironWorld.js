@@ -1,16 +1,16 @@
 // The 3D world behind the home page story (test 2: dark gym under one spotlight).
 // Plain Three.js so it loads on its own after the page shows.
-// Scroll progress 0 → 1 drives the camera, the plates sliding on and the bar lifting.
+// Scroll progress 0 → 1 drives the camera, the plates sliding on, and the bar being set down on a platform.
 
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, CylinderGeometry, LatheGeometry, PlaneGeometry, RingGeometry,
+  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BoxGeometry, CylinderGeometry, LatheGeometry, PlaneGeometry, RingGeometry,
   ConeGeometry, ExtrudeGeometry, Shape, Path, BufferGeometry, Float32BufferAttribute, Points, ShaderMaterial,
   MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, CanvasTexture, PMREMGenerator, DirectionalLight,
   SpotLight, HemisphereLight, Vector2, Vector3, Color, Fog, SRGBColorSpace, ACESFilmicToneMapping, RepeatWrapping,
   AdditiveBlending, DoubleSide, MathUtils,
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { T, weekAt, kgAt, CLIMB } from "./storyTiming.js";
+import { T } from "./storyTiming.js";
 
 // Urethane plates in the style of commercial gym plates (12 sides, two handles, steel hub, white numbers).
 // The coloured ring shows the coaching level. Loaded heaviest first, nearest the collar.
@@ -21,8 +21,10 @@ export const PLATES = [
   { plan: "oneoff", kg: 15, accent: "#d8dadd", R: 0.186, t: 0.037, from: T.plates.oneoff[0], to: T.plates.oneoff[1] },
 ];
 const CLIP = { from: T.clip[0], to: T.clip[1] };
-const LIFT_HEIGHT = 0.62;
-const KG0 = CLIMB[0].kg, KG1 = CLIMB[CLIMB.length - 1].kg;
+// Once the plates are on, the bar is set down on a lifting platform (behind the progress chart).
+const PLATFORM_H = 0.05;
+const REST_Y = PLATFORM_H + 0.222; // biggest plate's radius, resting on a flat side
+const SET_DOWN = { from: T.platesOut[0], to: T.climbIn[1] };
 const BAR_Y = 1.0;
 const COLLAR_X = 0.685;
 const SLEEVE_END = 1.1;
@@ -32,23 +34,24 @@ const SHOTS = [
   { p: 0.08, pos: [1.95, 1.4, 1.35], tgt: [0.25, 1.08, -0.1] },
   { p: 0.14, pos: [1.78, 1.13, 1.12], tgt: [0.6, 1.0, 0] },
   { p: 0.47, pos: [1.62, 1.24, 0.98], tgt: [0.62, 1.0, 0] },
-  { p: 0.545, pos: [-0.85, 0.3, 6.4], tgt: [-1.45, 0.42, 0] },
-  { p: 0.86, pos: [-0.9, 0.42, 6.3], tgt: [-1.45, 0.55, 0] },
-  { p: 1.0, pos: [-0.15, 0.9, 3.95], tgt: [-0.64, 1.3, 0] },
+  { p: 0.545, pos: [1.5, 1.9, 6.5], tgt: [1.02, 0.86, 0] },
+  { p: 0.86, pos: [1.4, 1.75, 6.3], tgt: [1.0, 0.84, 0] },
+  { p: 1.0, pos: [-0.35, 1.25, 4.6], tgt: [-1.0, 0.55, 0] },
 ];
 const SHOTS_TALL = [
   { p: 0.0, pos: [1.6, 1.75, 1.7], tgt: [0.15, 1.32, -0.1] },
   { p: 0.08, pos: [1.9, 1.55, 2.1], tgt: [0.42, 1.48, 0] },
   { p: 0.14, pos: [1.95, 1.55, 1.6], tgt: [0.72, 1.45, 0] },
   { p: 0.47, pos: [1.85, 1.6, 1.5], tgt: [0.74, 1.47, 0] },
-  { p: 0.545, pos: [0.0, 1.85, 6.6], tgt: [0.0, 2.55, 0] },
-  { p: 0.86, pos: [0.0, 1.75, 6.4], tgt: [0.0, 2.5, 0] },
-  { p: 1.0, pos: [0.0, 1.7, 6.2], tgt: [0.0, 2.4, 0] },
+  { p: 0.545, pos: [0.0, 2.6, 8.4], tgt: [0.0, 1.55, 0] },
+  { p: 0.86, pos: [0.0, 2.5, 8.2], tgt: [0.0, 1.5, 0] },
+  { p: 1.0, pos: [0.0, 2.2, 7.6], tgt: [0.0, 1.45, 0] },
 ];
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const smooth = (v) => v * v * (3 - 2 * v);
 const easeOut = (v) => 1 - Math.pow(1 - v, 3);
+const easeInOut = (v) => v * v * (3 - 2 * v);
 const span = (p, a, b) => clamp01((p - a) / (b - a));
 
 function canvasTexture(w, h, draw, colour = true) {
@@ -356,8 +359,24 @@ export function createIronWorld(host, { phone = false, still = false } = {}) {
   }));
   const shadow = new Mesh(keep(new PlaneGeometry(1, 1)), keep(new MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, toneMapped: false })));
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = 0.002;
+  shadow.position.y = PLATFORM_H + 0.002;
   scene.add(shadow);
+
+  // ---------- lifting platform: wood in the middle, rubber where the plates land ----------
+  const wood = keep(new MeshStandardMaterial({ color: "#6b4a2b", roughness: 0.62, metalness: 0, transparent: true, opacity: 0 }));
+  const rubber = keep(new MeshStandardMaterial({ color: "#111113", roughness: 0.95, metalness: 0, transparent: true, opacity: 0 }));
+  const edge = keep(new MeshStandardMaterial({ color: "#2a2a30", roughness: 0.4, metalness: 0.8, transparent: true, opacity: 0 }));
+  const platform = new Group();
+  for (const [w, x, mat] of [[1.1, 0, wood], [0.66, -0.88, rubber], [0.66, 0.88, rubber]]) {
+    const m = new Mesh(keep(new BoxGeometry(w, PLATFORM_H, 2.0)), mat);
+    m.position.set(x, PLATFORM_H / 2, 0);
+    platform.add(m);
+  }
+  const rim = new Mesh(keep(new BoxGeometry(2.46, PLATFORM_H * 0.8, 2.06)), edge);
+  rim.position.y = PLATFORM_H * 0.4;
+  platform.add(rim);
+  platform.visible = false;
+  scene.add(platform);
 
   // ---------- dust in the light ----------
   const count = still ? 0 : phone ? 320 : 800;
@@ -422,12 +441,17 @@ export function createIronWorld(host, { phone = false, still = false } = {}) {
       c.position.x = MathUtils.lerp(SLEEVE_END + 0.25, clipX, ck);
       c.visible = ck > 0.001;
     }
-    const lift = ((kgAt(weekAt(p)) - KG0) / (KG1 - KG0)) * LIFT_HEIGHT;
-    bar.position.y = BAR_Y + lift + Math.sin(t * 0.9) * 0.008;
-    bar.rotation.z = Math.sin(t * 0.5) * 0.004;
-    for (const s of sides) s.rotation.x = t * 0.1;
+    const down = easeInOut(span(p, SET_DOWN.from, SET_DOWN.to));
+    const sway = 1 - down; // no drifting once it's on the floor
+    bar.position.y = MathUtils.lerp(BAR_Y, REST_Y, down) + Math.sin(t * 0.9) * 0.008 * sway;
+    bar.rotation.z = Math.sin(t * 0.5) * 0.004 * sway;
+    for (const s of sides) s.rotation.x = t * 0.1 * sway;
+    const show = span(p, SET_DOWN.from, SET_DOWN.from + (SET_DOWN.to - SET_DOWN.from) * 0.5);
+    platform.visible = show > 0.001;
+    wood.opacity = rubber.opacity = edge.opacity = show;
+    const lift = bar.position.y - REST_Y;
     const loaded = span(p, T.plates.premium[0], T.plates.oneoff[1]);
-    shadow.material.opacity = (0.5 + loaded * 0.5) * (1 - (lift / LIFT_HEIGHT) * 0.5);
+    shadow.material.opacity = (0.5 + loaded * 0.5) * (1 - Math.min(1, lift / (BAR_Y - REST_Y)) * 0.5);
     const sc = 1 + lift * 0.6;
     shadow.scale.set(2.8 * sc, (0.55 + loaded * 0.35) * sc, 1);
   }

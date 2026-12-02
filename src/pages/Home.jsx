@@ -313,7 +313,7 @@ export function Footer() {
             )}
           </nav>
         </div>
-        <div className="f-word" aria-hidden="true">Lift with a plan.</div>
+        <div className="f-word" aria-hidden="true">Stronger by design.</div>
         <div className="f-bottom">
           <span>© {new Date().getFullYear()} {BRAND.name}</span>
           <span>Payments taken securely by Stripe. Prices in pounds, everything included.</span>

@@ -1,4 +1,5 @@
-import { useEffect, useState, createContext, useContext, useCallback } from "react";
+import { useEffect, useRef, useState, createContext, useContext, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { planById } from "../config";
 import { cx } from "../lib/util";
 
@@ -96,18 +97,39 @@ export function ToastHost({ children }) {
 }
 export const useToast = () => useContext(ToastCtx);
 
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+
 export function Modal({ onClose, children, label }) {
+  const box = useRef(null);
+  const opener = useRef(document.activeElement); // where focus goes back to on close
+  const close = useRef(onClose);
+  close.current = onClose;
   useEffect(() => {
-    const k = (e) => e.key === "Escape" && onClose();
+    if (!box.current.contains(document.activeElement)) box.current.focus();
+    const k = (e) => {
+      if (e.key === "Escape") return close.current();
+      if (e.key !== "Tab") return;
+      const f = [...box.current.querySelectorAll(FOCUSABLE)]; // keep Tab inside the pop-up
+      if (!f.length) return e.preventDefault();
+      const [first, last] = [f[0], f[f.length - 1]];
+      const at = document.activeElement;
+      if (e.shiftKey && (at === first || at === box.current)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+    };
     window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
-  }, [onClose]);
-  return (
+    return () => {
+      window.removeEventListener("keydown", k);
+      if (opener.current?.isConnected) opener.current.focus();
+    };
+  }, []);
+  // Drawn straight onto the page so it can't get trapped inside a panel's own layer.
+  return createPortal(
     <div className="modal-bg" onClick={onClose}>
-      <div className="modal" role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()}>
+      <div className="modal" ref={box} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()}>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

@@ -155,8 +155,10 @@ export const supabaseApi = {
     return must(await sb.from("clients").select("*").order("created_at", { ascending: false }));
   },
   async bundle(id) {
-    const [client, q, plans, workouts, body, photos, checkins, drafts, messages] = await Promise.all([
+    const [client, notes, q, plans, workouts, body, photos, checkins, drafts, messages] = await Promise.all([
       sb.from("clients").select("*").eq("id", id).single().then(must),
+      // Private notes live in their own coach-only table (clients can read their own clients row).
+      sb.from("client_notes").select("notes").eq("client_id", id).maybeSingle().then(must),
       sb.from("questionnaires").select("*").eq("client_id", id).order("created_at", { ascending: false }).limit(1).then(must),
       sb.from("plans").select("*").eq("client_id", id).order("created_at", { ascending: false }).then(must),
       supabaseApi.workouts(id),
@@ -168,7 +170,7 @@ export const supabaseApi = {
     ]);
     const byId = Object.fromEntries(drafts.map((d) => [d.checkin_id, d]));
     return {
-      client,
+      client: { ...client, coach_notes: notes?.notes || "" },
       answers: q[0]?.answers || null,
       plans,
       workouts,
@@ -240,14 +242,32 @@ export const supabaseApi = {
     must(await sb.from("checkins").update({ status: "changes_requested" }).eq("id", id));
     must(await sb.from("checkin_drafts").update({ feedback }).eq("checkin_id", id));
   },
-  async updateClient(id, patch) {
-    must(await sb.from("clients").update(patch).eq("id", id));
+  async updateClient(id, { coach_notes, ...patch }) {
+    if (coach_notes !== undefined)
+      must(await sb.from("client_notes").upsert({ client_id: id, notes: coach_notes, updated_at: new Date().toISOString() }));
+    if (Object.keys(patch).length) must(await sb.from("clients").update(patch).eq("id", id));
   },
   async confirmPayment(id, sessionId) {
     must(await sb.from("clients").update({ payment_confirmed: true, status: "paid", ...(sessionId ? { stripe_session_id: sessionId } : {}) }).eq("id", id));
   },
   async coachMessage(clientId, body) {
     must(await sb.from("messages").insert({ client_id: clientId, sender: "coach", body }));
+  },
+
+  // ---------- gift codes ----------
+  async myGift() {
+    if (!me) return null;
+    const { data } = await sb.from("gift_codes").select("code, given_at").eq("client_id", me.id).maybeSingle();
+    return data || null;
+  },
+  async giftCodes() {
+    return must(await sb.from("gift_codes").select("*").order("created_at"));
+  },
+  async giveGift(clientId) {
+    return must(await sb.rpc("give_gift", { p_client: clientId }));
+  },
+  async addGiftCodes(codes) {
+    must(await sb.from("gift_codes").upsert(codes.map((code) => ({ code })), { onConflict: "code", ignoreDuplicates: true }));
   },
 };
 

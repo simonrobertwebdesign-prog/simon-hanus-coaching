@@ -8,12 +8,14 @@ import { PhotoCompare } from "../components/PhotoCompare";
 import { adherence, bodySummary, checkinState, checkinSummary, lastLogged, lifts, sheetRow, startingCalories, strengthSeries, weeklySessions } from "../lib/insights";
 import { cx, fmtDate, fmtDay, initials, kg, relDay, today, wt } from "../lib/util";
 import { installAgent } from "../lib/agent";
+import { giftsWaiting, monthsWithUs } from "../lib/gifts";
+import { LIBRARY, findExercise } from "../lib/exercises";
 
 export function Coach({ route }) {
   const [counts, setCounts] = useState({ approvals: 0 });
   const refreshCounts = useCallback(async () => {
-    const a = await api.approvals();
-    setCounts({ approvals: a.plans.length + a.checkins.length });
+    const [a, clients, codes] = await Promise.all([api.approvals(), api.clients(), api.giftCodes().catch(() => [])]);
+    setCounts({ approvals: a.plans.length + a.checkins.length + giftsWaiting(clients, codes).due.length });
   }, []);
   useEffect(() => {
     refreshCounts();
@@ -173,7 +175,75 @@ function Approvals({ onChange }) {
       {total === 0 && <div className="panel"><Empty title="All done">No plans or check-ins waiting for you.</Empty></div>}
       {a.checkins.map((k) => <CheckinApproval key={k.id} k={k} onDone={load} />)}
       {a.plans.map((p) => <PlanApproval key={p.id} p={p} onDone={load} />)}
+      <Gifts onChange={onChange} />
     </>
+  );
+}
+
+// Clients on Monthly or Premium get one code for a friend after 3 months (30% off a new person's first payment).
+function Gifts({ onChange }) {
+  const toast = useToast();
+  const [g, setG] = useState(null);
+  const [adding, setAdding] = useState("");
+  const [busy, setBusy] = useState(false);
+  const load = useCallback(async () => {
+    const [clients, codes] = await Promise.all([api.clients(), api.giftCodes().catch(() => null)]);
+    setG(codes ? giftsWaiting(clients, codes) : null);
+  }, []);
+  useEffect(() => { load(); }, [load]);
+  if (!g) return null;
+  const give = async (c) => {
+    setBusy(true);
+    try {
+      const code = await api.giveGift(c.id);
+      toast(`${code} given to ${c.full_name}. They see it on their Today page.`);
+      await load();
+      onChange?.();
+    } catch (e) {
+      toast(e.message);
+    }
+    setBusy(false);
+  };
+  const add = async () => {
+    const codes = adding.toUpperCase().split(/[\s,]+/).filter((x) => /^[A-Z0-9-]{3,30}$/.test(x));
+    if (!codes.length) return toast("Paste codes like GIFT-AB12C, with spaces between them.");
+    setBusy(true);
+    try {
+      await api.addGiftCodes(codes);
+      setAdding("");
+      toast(`${codes.length} code${codes.length === 1 ? "" : "s"} added`);
+      await load();
+    } catch (e) {
+      toast(e.message);
+    }
+    setBusy(false);
+  };
+  return (
+    <div className="panel">
+      <div className="panel-head">
+        <h2 data-h="3">Gifts for a friend</h2>
+        <span className="small muted">{g.left} code{g.left === 1 ? "" : "s"} left</span>
+      </div>
+      {g.due.length ? (
+        g.due.map((c) => (
+          <div className="row between gift-row" key={c.id}>
+            <span><b>{c.full_name}</b> <span className="small muted">{planById(c.plan).name}, {monthsWithUs(c)} months with you</span></span>
+            <button className="btn sm" onClick={() => give(c)} disabled={busy || !g.left}>Give gift code</button>
+          </div>
+        ))
+      ) : (
+        <p className="small muted">Nobody waiting. Clients on Monthly or Premium earn one code after 3 months with you.</p>
+      )}
+      {g.left < 2 && (
+        <div className="small muted" style={{ marginTop: 12 }}>
+          Running low. In Stripe, open Coupons, then "Gift from a friend", then + to make one-use codes (tick first-time orders only and limit it to 1 use). Then add them here:
+          <div className="row" style={{ gap: 8, marginTop: 8 }}>
+            <input className="input" value={adding} onChange={(e) => setAdding(e.target.value)} placeholder="GIFT-AB12C GIFT-XY34Z" aria-label="New gift codes" />
+            <button className="btn sm ghost" onClick={add} disabled={busy}>Add codes</button>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -693,6 +763,7 @@ function PlanEditor({ plan, tier, onClose, onSaved }) {
             </div>
             <Field label="How hard"><input className="input" value={c.effort} onChange={(e) => set("effort", e.target.value)} /></Field>
             <Field label="Getting stronger"><input className="input" value={c.progression} onChange={(e) => set("progression", e.target.value)} /></Field>
+            <datalist id="ex-library">{LIBRARY.map((x) => <option key={x.slug} value={x.name} />)}</datalist>
             {c.days.map((d, di) => (
               <div key={di} className="panel" style={{ padding: 14 }}>
                 <div className="row">
@@ -707,7 +778,10 @@ function PlanEditor({ plan, tier, onClose, onSaved }) {
                       const up = (k, v) => set("days", c.days.map((x, i) => (i !== di ? x : { ...x, exercises: x.exercises.map((y, j) => (j === ei ? { ...y, [k]: v } : y)) })));
                       return (
                         <tr key={ei}>
-                          <td><input className="input" value={e.name} onChange={(ev) => up("name", ev.target.value)} aria-label="Exercise" /></td>
+                          <td>
+                            <input className="input" list="ex-library" value={e.name} onChange={(ev) => up("name", ev.target.value)} aria-label="Exercise" />
+                            {e.name.trim() && !findExercise(e.name) && <div className="small muted" style={{ marginTop: 2 }}>No how-to picture yet</div>}
+                          </td>
                           <td><input className="input" type="number" value={e.sets} onChange={(ev) => up("sets", +ev.target.value)} aria-label="Sets" /></td>
                           <td><input className="input" value={e.reps} onChange={(ev) => up("reps", ev.target.value)} aria-label="Reps" /></td>
                           <td><input className="input" value={e.rest} onChange={(ev) => up("rest", ev.target.value)} aria-label="Rest" /></td>

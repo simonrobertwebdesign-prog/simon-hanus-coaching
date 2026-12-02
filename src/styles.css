@@ -1222,3 +1222,29 @@ h3[data-h="4"] { margin: 0; font-size: 1rem; line-height: 1.2; font-weight: 700;
 }
 .f-bottom { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: 0.84rem; color: var(--muted); padding-top: 22px; border-top: 1px solid var(--rule-soft); }
 @media (max-width: 900px) { .f-top { grid-template-columns: minmax(0, 1fr); } .f-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .f-cols > div:last-child { grid-column: 1 / -1; } }
+
+/* Gift for a friend (client area) */
+.gift-code { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px 0 8px; }
+.gift-code b { font-size: 1.35rem; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; padding: 6px 12px; border: 1px dashed var(--rule); border-radius: 10px; user-select: all; }
+.gift-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 10px; }
+.gift-bar i { height: 8px; border-radius: 99px; background: var(--rule); }
+.gift-bar i.on { background: var(--red-hot); }
+.gift-row { padding: 10px 0; border-top: 1px solid var(--rule-soft); gap: 12px; flex-wrap: wrap; }
+
+/* ---------- exercise how-to ---------- */
+.ex-name { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.howto-btn { position: relative; font: inherit; font-size: 0.82rem; font-weight: 700; color: var(--red-ink); background: none; border: 1px solid currentColor; border-radius: 99px; padding: 2px 10px; cursor: pointer; min-height: 28px; }
+.howto-btn::after { content: ""; position: absolute; inset: -8px -4px; } /* 44px tap area */
+.howto-btn:hover { background: rgba(255, 255, 255, 0.06); }
+.howto-pic-wrap { position: relative; max-width: 420px; margin: 12px auto 8px; }
+.howto-pic { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #1b1b21; border-radius: 14px; }
+.howto-play { position: absolute; right: 8px; bottom: 8px; min-height: 36px; min-width: 64px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--rule); background: rgba(20, 20, 22, 0.85); color: var(--ink); font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+.modal:focus { outline: none; }
+.howto-meta { margin: 4px 0 6px; }
+.howto-h { font-size: 0.95rem; margin: 14px 0 4px; }
+.howto-list { margin: 0; padding-left: 1.3em; line-height: 1.5; }
+.howto-list li + li { margin-top: 3px; }
+.howto-fold { margin: 8px 0 10px; }
+.howto-fold > summary { cursor: pointer; font-weight: 700; font-size: 0.9rem; color: var(--red-ink); min-height: 44px; display: inline-flex; align-items: center; }
+.howto-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.howto-head > .x { flex: none; }

@@ -192,10 +192,15 @@ export function startingCalories(a) {
   const r10 = (x) => Math.round(x / 10) * 10;
   const formula = [r10(a.weight_kg * lo), r10(a.weight_kg * hi)];
   const tracked = +a.maintenance_known || (a.weight_trend === "About the same" && +a.calories_now) || null;
-  const base = tracked || (formula[0] + formula[1]) / 2;
+  // Tracking within about 15% of the formula: start from tracking. Far off: start between the two (Coaching Rules, section 3).
+  const mid = (formula[0] + formula[1]) / 2;
+  const farOff = !!tracked && Math.abs(tracked - mid) / mid > 0.15;
+  const base = tracked ? (farOff ? (tracked + mid) / 2 : tracked) : mid;
+  const suggest = suggestCalories(a, base);
+  if (suggest && farOff) suggest.why += "; their tracking is far from the formula, so this starts between the two";
   return {
     formula,
-    suggest: suggestCalories(a, base),
+    suggest,
     multiplier: `× ${lo}–${hi}`,
     tracked,
     trackedFrom: +a.maintenance_known ? "their own maintenance number" : tracked ? "what they eat now, weight steady" : null,

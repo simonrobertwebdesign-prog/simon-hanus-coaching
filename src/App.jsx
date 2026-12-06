@@ -1,8 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useState } from "react";
 import { api } from "./lib/api";
 import { go, useRoute } from "./lib/router";
 import { store } from "./lib/util";
-import { ToastHost, Loading } from "./components/ui";
+import { ToastHost, Loading, useOnline } from "./components/ui";
 import { startGlow, countUp } from "./lib/fx";
 import { Home } from "./pages/Home";
 import { Login, ResetPassword } from "./pages/Auth";
@@ -15,6 +15,36 @@ const Start = lazy(() => loadStart().then((m) => ({ default: m.Start })));
 const Paid = lazy(() => loadStart().then((m) => ({ default: m.Paid })));
 const Portal = lazy(() => import("./pages/Portal").then((m) => ({ default: m.Portal })));
 const Coach = lazy(() => import("./pages/Coach").then((m) => ({ default: m.Coach })));
+
+// If a page's code can't load (usually no internet), say so instead of showing a blank page.
+class PageError extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidUpdate(prev) {
+    // Moving to another page clears the message (that page may load fine).
+    if (this.state.failed && prev.route !== this.props.route) this.setState({ failed: false });
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div className="page-error" role="alert">
+        <h1>This page didn't load</h1>
+        <p>Check your internet, then try again. If you downloaded your plans as PDFs, they still work without internet.</p>
+        <button className="btn" onClick={() => location.reload()}>Try again</button>
+      </div>
+    );
+  }
+}
+
+function OfflineBar({ inApp }) {
+  const online = useOnline();
+  if (online) return null;
+  return (
+    <div className="offline-bar" role="status">
+      {inApp ? "You're offline. Your downloaded PDF plans still work. Logging and saving need internet." : "You're offline. Some things won't load until you're back online."}
+    </div>
+  );
+}
 
 export default function App() {
   const route = useRoute();
@@ -82,7 +112,10 @@ export default function App() {
           <button onClick={() => { api.resetDemo(); location.hash = "home"; location.reload(); }}>Reset</button>
         </div>
       )}
-      <Suspense fallback={<Loading />}>{page}</Suspense>
+      <OfflineBar inApp={route.startsWith("app") || route.startsWith("coach")} />
+      <PageError route={route}>
+        <Suspense fallback={<Loading />}>{page}</Suspense>
+      </PageError>
     </ToastHost>
   );
 }

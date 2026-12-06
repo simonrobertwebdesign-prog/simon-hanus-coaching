@@ -76,9 +76,31 @@ export function Seg({ options, value, onChange }) {
 }
 
 const ToastCtx = createContext(() => {});
+// Is the phone or computer online right now?
+export function useOnline() {
+  const [online, setOnline] = useState(() => (typeof navigator === "undefined" ? true : navigator.onLine !== false));
+  useEffect(() => {
+    const on = () => setOnline(true);
+    const off = () => setOnline(false);
+    window.addEventListener("online", on);
+    window.addEventListener("offline", off);
+    return () => { window.removeEventListener("online", on); window.removeEventListener("offline", off); };
+  }, []);
+  return online;
+}
+
+const looksLikeNoInternet = (reason) =>
+  !navigator.onLine || /failed to fetch|networkerror|load failed|network request failed/i.test(String(reason?.message || reason || ""));
+
 export function ToastHost({ children }) {
   const [msg, setMsg] = useState(null);
   const show = useCallback((m) => setMsg(m), []);
+  // Anything that fails to save because there's no internet says so, instead of failing silently.
+  useEffect(() => {
+    const onFail = (e) => { if (looksLikeNoInternet(e.reason)) show("No internet, so that didn't save. Try again when you're back online."); };
+    window.addEventListener("unhandledrejection", onFail);
+    return () => window.removeEventListener("unhandledrejection", onFail);
+  }, [show]);
   useEffect(() => {
     if (!msg) return;
     const t = setTimeout(() => setMsg(null), 2600);
@@ -170,6 +192,7 @@ const paths = {
   clients: "M4 5h16v14H4zM4 10h16M10 5v14",
   approvals: "M5 12.5l4 4 10-10",
   logout: "M10 5H5v14h5M14 8l4 4-4 4M18 12H9",
+  download: "M12 4v11M7 10.5l5 5 5-5M5 20h14",
 };
 export function Icon({ name }) {
   return (

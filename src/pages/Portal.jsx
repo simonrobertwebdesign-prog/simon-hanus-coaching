@@ -4,7 +4,7 @@ import { go } from "../lib/router";
 import { planById, STRIPE_CUSTOMER_PORTAL } from "../config";
 import { minutesFor } from "../lib/tiers";
 import { FRIEND_OFF, GIFT_MONTHS, MAX_FRIENDS, REWARD_OFF, earnsGift, giftLink, monthsWithUs } from "../lib/gifts";
-import { Brand, Choices, Empty, Field, Icon, Loading, Modal, Plate, useToast } from "../components/ui";
+import { Brand, Choices, Empty, Field, Icon, Loading, Modal, Plate, useOnline, useToast } from "../components/ui";
 import { LineChart, Bars } from "../components/Chart";
 import { PhotoCompare } from "../components/PhotoCompare";
 import { HowToButton, HowToFold } from "../components/HowTo";
@@ -23,16 +23,30 @@ const NAV = [
 function useData() {
   const [d, setD] = useState(null);
   const load = useCallback(async () => {
-    const [client, plans, workouts, body, photos, checkins, messages, answers, gift] = await Promise.all([
-      api.myClient(), api.myPlans(), api.workouts(), api.bodyLogs(), api.photos(), api.checkins(), api.messages(),
-      api.myAnswers().catch(() => null),
-      api.myGift().catch(() => null),
-    ]);
-    // Under-18s don't use progress photos.
-    const minor = answers?.age !== undefined && answers?.age !== "" && +answers.age < 18;
-    setD({ client, plans, workouts, body, photos, checkins, messages, minor, gift });
+    // Already offline? Say so straight away (the database library otherwise retries for a few seconds).
+    if (navigator.onLine === false) { setD((old) => old || { failed: true }); return; }
+    try {
+      const [client, plans, workouts, body, photos, checkins, messages, answers, gift] = await Promise.all([
+        api.myClient(), api.myPlans(), api.workouts(), api.bodyLogs(), api.photos(), api.checkins(), api.messages(),
+        api.myAnswers().catch(() => null),
+        api.myGift().catch(() => null),
+      ]);
+      // Under-18s don't use progress photos.
+      const minor = answers?.age !== undefined && answers?.age !== "" && +answers.age < 18;
+      setD({ client, plans, workouts, body, photos, checkins, messages, minor, gift });
+    } catch {
+      // No internet (or the server didn't answer): say so instead of loading forever.
+      setD((old) => old || { failed: true });
+    }
   }, []);
   useEffect(() => { load(); }, [load]);
+  // Back online after a failed load? Try again by itself.
+  useEffect(() => {
+    if (!d?.failed) return;
+    const again = () => { setD(null); load(); };
+    window.addEventListener("online", again);
+    return () => window.removeEventListener("online", again);
+  }, [d, load]);
   return [d, load];
 }
 
@@ -102,6 +116,16 @@ export function Portal({ route, session }) {
 
   if (!d) return shell("Loading", null, <Loading />);
 
+  if (d.failed)
+    return shell("No connection", null, (
+      <div className="panel">
+        <Empty title="Your plans didn't load">
+          <p>Check your internet, then try again. If you downloaded your plans as PDFs, they still work without internet.</p>
+          <button className="btn" style={{ marginTop: 18 }} onClick={() => location.reload()}>Try again</button>
+        </Empty>
+      </div>
+    ));
+
   if (!d.client)
     return shell(`Hi ${name}`, null, (
       <div className="panel">
@@ -116,8 +140,9 @@ export function Portal({ route, session }) {
   const food = d.plans.nutrition;
   const waiting = !training || !food;
 
-  if (route === "app-training") return shell("Training", training?.content?.title, waiting ? <Waiting d={d} /> : <TrainingView plan={training} workouts={d.workouts} onLog={setLogDay} reload={reload} />);
-  if (route === "app-food") return shell("Food", food?.content?.title, waiting ? <Waiting d={d} /> : <FoodView plan={food} tier={d.client.plan} />);
+  const pdfWho = { firstName: (d.client.full_name || "").split(" ")[0], planName: planById(d.client.plan).name };
+  if (route === "app-training") return shell("Training", training?.content?.title, waiting ? <Waiting d={d} /> : <TrainingView plan={training} workouts={d.workouts} onLog={setLogDay} reload={reload} />, !waiting && <DownloadPdf kind="training" plan={training} who={pdfWho} />);
+  if (route === "app-food") return shell("Food", food?.content?.title, waiting ? <Waiting d={d} /> : <FoodView plan={food} tier={d.client.plan} />, !waiting && <DownloadPdf kind="food" plan={food} who={pdfWho} />);
   if (route === "app-progress") return shell("Progress", "Everything you log, as charts.", <ProgressView d={d} reload={reload} />);
   if (route === "app-photos")
     return d.minor
@@ -125,6 +150,33 @@ export function Portal({ route, session }) {
       : shell("Photos", "Private: only you and your coach can see these.", <PhotosView d={d} reload={reload} />);
   if (route === "app-checkins") return shell("Check-ins", null, <CheckinsView d={d} reload={reload} />);
   return shell(`Hi ${name}`, fmtDate(today(), { weekday: "long", day: "numeric", month: "long" }), <TodayView d={d} onLog={setLogDay} reload={reload} waiting={waiting} />);
+}
+
+// Saves the plan as a PDF so it works with no internet (Simon, 6 Dec 2026).
+function DownloadPdf({ kind, plan, who }) {
+  const toast = useToast();
+  const online = useOnline();
+  const [busy, setBusy] = useState(false);
+  async function run() {
+    setBusy(true);
+    try {
+      const { downloadPlanPdf } = await import("../lib/planPdf");
+      await downloadPlanPdf(kind, plan, who);
+      toast("PDF downloaded. It works without internet.");
+    } catch {
+      toast(navigator.onLine ? "The PDF didn't download. Try again." : "You're offline. Connect to the internet to download your plan.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="pdf-dl">
+      <button className="btn ghost sm" onClick={run} disabled={busy || !online}>
+        <Icon name="download" /> {busy ? "Making your PDF…" : "Download PDF"}
+      </button>
+      <small>{online ? "Keep a copy that works offline" : "Needs internet to download"}</small>
+    </div>
+  );
 }
 
 function Waiting({ d }) {
@@ -388,7 +440,23 @@ function Logger({ day, workouts, onClose, onSaved }) {
   const addSet = (i) => setEntries((es) => es.map((e, a) => (a !== i ? e : { ...e, sets: [...e.sets, { ...e.sets[e.sets.length - 1], reps: "", done: false }] })));
   const doneCount = entries.reduce((n, e) => n + e.sets.filter((s) => s.done).length, 0);
 
+  const [saving, setSaving] = useState(false);
+  const [saveErr, setSaveErr] = useState("");
   async function finish() {
+    setSaving(true);
+    setSaveErr("");
+    try {
+      await saveIt();
+      toast("Workout saved");
+      onSaved();
+    } catch {
+      // Keep everything they typed: the window stays open so they can press Finish again.
+      setSaveErr(navigator.onLine ? "That didn't save. Press Finish again." : "No internet, so it didn't save. Keep this open and press Finish when you're back online.");
+    } finally {
+      setSaving(false);
+    }
+  }
+  async function saveIt() {
     await api.saveWorkout({
       date,
       day_name: day.name,
@@ -399,8 +467,6 @@ function Logger({ day, workouts, onClose, onSaved }) {
         sets: e.sets.map((s) => ({ weight: +s.weight || 0, reps: +s.reps || 0, done: !!s.done && +s.reps > 0 })),
       })),
     });
-    toast("Workout saved");
-    onSaved();
   }
 
   return (
@@ -439,9 +505,12 @@ function Logger({ day, workouts, onClose, onSaved }) {
       <Field label="Notes for your coach (optional)">
         <textarea className="textarea" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="How did it feel? Any pain?" />
       </Field>
-      <div className="row between" style={{ marginTop: 20, position: "sticky", bottom: -26, background: "var(--surface)", padding: "14px 0" }}>
-        <button className="textbtn" onClick={onClose}>Cancel</button>
-        <button className="btn" onClick={finish} disabled={!doneCount}>Finish workout ({doneCount} sets)</button>
+      <div style={{ marginTop: 20, position: "sticky", bottom: -26, background: "var(--surface)", padding: "14px 0" }}>
+        {saveErr && <div className="err-text" role="alert" style={{ marginBottom: 10 }}>{saveErr}</div>}
+        <div className="row between">
+          <button className="textbtn" onClick={onClose}>Cancel</button>
+          <button className="btn" onClick={finish} disabled={!doneCount || saving}>{saving ? "Saving…" : `Finish workout (${doneCount} ${doneCount === 1 ? "set" : "sets"})`}</button>
+        </div>
       </div>
     </Modal>
   );
@@ -762,7 +831,7 @@ const ADJUST = [
   ]],
   ["Your lifts", [
     "Hit the top of the rep range on every set? Add the smallest weight jump next time.",
-    "Stuck for 2–3 weeks while sleeping and eating well? Check you're 0–2 reps from failure, then change the rep range or swap the exercise.",
+    "Stuck for 2–3 weeks while sleeping and eating well? Check you're ending sets 0–2 reps from failure (1–3 on heavy barbell lifts), then change the rep range or swap the exercise.",
     "Lifts dropping 2 sessions in a row, joints aching, sleeping badly? Take an easy week: half the sets, 3–4 reps from failure.",
     "Pain, not just effort? Swap the exercise. If it lasts, see a GP or physio.",
   ]],

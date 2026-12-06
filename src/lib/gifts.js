@@ -8,7 +8,7 @@
 // - Family and friends: 100% off forever, one code per person, made in Stripe when Simon asks.
 // Any code arrives on the site as ?code=XXXX, is passed to Stripe's payment page, and is saved
 // with the new client's answers (gift_code) so the coach can see whose code it was.
-import { planById } from "../config";
+import { isOwnAccount, planById } from "../config";
 import { store } from "./util";
 
 export const GIFT_MONTHS = 2;
@@ -77,6 +77,7 @@ export function codeUsesToConfirm(clients = [], codes = [], uses = []) {
 // Everything the coach area and the daily run need in one go.
 // came: [{ client_id, gift_code }] from the questionnaires (codes that arrived through a link).
 export function giftWork(clients = [], codes = [], uses = [], came = [], now) {
+  clients = clients.filter((c) => !isOwnAccount(c)); // Simon's own account earns no codes
   const withCode = clients.map((c) => ({ ...c, gift_code: came.find((x) => x.client_id === c.id)?.gift_code }));
   return { ...giftsWaiting(clients, codes, now), rewards: rewardsDue(codes, uses, clients), confirm: codeUsesToConfirm(withCode, codes, uses) };
 }

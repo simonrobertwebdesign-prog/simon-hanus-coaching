@@ -105,6 +105,12 @@ export const COMPARE = [
   ["Client area, charts and photos", true, true, true],
 ];
 
+// Simon's own client account (6 Dec 2026: "i still also want to use my own website ... so i can be like my own client").
+// It's marked paid with this in place of a Stripe session, so the daily run never looks for a payment,
+// never drafts plans by itself and gives no friend codes. Check-ins still happen (Simon chose that).
+export const OWN_ACCOUNT = "own-account";
+export const isOwnAccount = (c) => c?.stripe_session_id === OWN_ACCOUNT;
+
 // Stripe's page where clients manage or cancel a subscription.
 export const STRIPE_CUSTOMER_PORTAL = "https://billing.stripe.com/p/login/14A9AS2LG9LS6Zk8I42B200";
 

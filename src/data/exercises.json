@@ -1,6 +1,6 @@
 [
   {
-    "slug": "back-squat", "name": "Back squat", "aliases": ["Barbell squat", "Squat"],
+    "slug": "back-squat", "name": "Back squat", "aliases": ["Barbell squat", "Squat", "Squats"],
     "muscles": "Thighs and glutes", "kit": "Barbell and a squat rack",
     "setup": ["Set the bar in the rack at chest height.", "Step under it and rest it across the top of your back, not your neck.", "Feet about shoulder width, toes turned out a little."],
     "steps": ["Brace your stomach as if you're about to be poked.", "Sit down and back between your heels, knees going the same way as your toes.", "Go as low as you can while your back stays flat, taking 2–3 seconds.", "Drive up through your whole foot."],
@@ -32,7 +32,7 @@
     "mistakes": ["Lower back rounding off the pad at the bottom.", "Locking your knees hard at the top."]
   },
   {
-    "slug": "leg-extension", "name": "Leg extension", "aliases": [],
+    "slug": "leg-extension", "name": "Leg extension", "aliases": ["Front leg extension"],
     "muscles": "Front of the thighs", "kit": "Leg extension machine",
     "setup": ["Line your knees up with the machine's pivot.", "Pad sitting just above your ankles.", "Hold the side handles."],
     "steps": ["Straighten your legs until they're nearly locked.", "Squeeze the front of your thighs for a moment.", "Lower for 2–3 seconds back to the start."],
@@ -48,7 +48,7 @@
     "mistakes": ["Hips lifting up as you curl.", "Letting the weight drop on the way down."]
   },
   {
-    "slug": "seated-leg-curl", "name": "Seated leg curl", "aliases": [],
+    "slug": "seated-leg-curl", "name": "Seated leg curl", "aliases": ["Seated hamstring curl"],
     "muscles": "Back of the thighs", "kit": "Seated leg curl machine",
     "setup": ["Line your knees up with the machine's pivot.", "Lower pad behind your ankles, top pad snug on your thighs.", "Sit back into the seat."],
     "steps": ["Pull your heels down and back as far as you can.", "Squeeze for a moment.", "Let your legs come back up for 2–3 seconds until nearly straight."],
@@ -104,7 +104,7 @@
     "mistakes": ["Bouncing at the bottom.", "Only going halfway."]
   },
   {
-    "slug": "seated-calf-raise", "name": "Seated calf raise", "aliases": [],
+    "slug": "seated-calf-raise", "name": "Seated calf raise", "aliases": ["Seated calf raises"],
     "muscles": "Calves, the lower part", "kit": "Seated calf machine",
     "setup": ["Sit with the pad snug on your thighs just above the knees.", "Balls of your feet on the edge of the foot plate."],
     "steps": ["Push up onto your toes as high as you can.", "Hold the top for a second.", "Lower for 2–3 seconds into a deep stretch.", "Pause before going again."],
@@ -136,7 +136,7 @@
     "mistakes": ["Bench set too steep.", "Arching your lower back off the pad."]
   },
   {
-    "slug": "incline-machine-press", "name": "Incline machine press", "aliases": ["Incline chest press machine"],
+    "slug": "incline-machine-press", "name": "Incline machine press", "aliases": ["Incline chest press machine", "Machine incline press"],
     "muscles": "Upper chest and front of the shoulders", "kit": "Incline press machine",
     "setup": ["Set the seat so the handles start level with your upper chest.", "Back flat on the pad."],
     "steps": ["Press the handles up and away until your arms are nearly straight.", "Lower for 2–3 seconds until you feel a stretch across your chest.", "Press again."],
@@ -144,7 +144,7 @@
     "mistakes": ["Shoulders rolling forward at the top.", "Seat too low, so it feels like a shoulder press."]
   },
   {
-    "slug": "machine-chest-press", "name": "Machine chest press", "aliases": ["Chest press"],
+    "slug": "machine-chest-press", "name": "Machine chest press", "aliases": ["Chest press", "Machine flat press"],
     "muscles": "Chest, front of the shoulders and triceps", "kit": "Chest press machine",
     "setup": ["Set the seat so the handles are level with the middle of your chest.", "Back flat on the pad, feet flat."],
     "steps": ["Press the handles forward until your arms are nearly straight.", "Let them come back for 2–3 seconds until you feel a stretch across your chest.", "Press again."],
@@ -160,7 +160,7 @@
     "mistakes": ["Bending and straightening your elbows, which turns it into a press.", "Letting your arms go so far back your shoulders ache."]
   },
   {
-    "slug": "lat-pulldown", "name": "Lat pulldown", "aliases": ["Wide grip lat pulldown", "Pulldown"],
+    "slug": "lat-pulldown", "name": "Lat pulldown", "aliases": ["Wide grip lat pulldown", "Pulldown", "Machine lat pulldown"],
     "muscles": "Back (lats) and biceps", "kit": "Lat pulldown machine",
     "setup": ["Thighs snug under the pad.", "Hands a bit wider than your shoulders.", "Lean back slightly."],
     "steps": ["Pull your elbows down towards your back pockets.", "Bring the bar to your upper chest.", "Let it rise for 2–3 seconds until your arms are straight and you feel the stretch."],
@@ -176,7 +176,7 @@
     "mistakes": ["Kicking your legs to get up.", "Half reps that never reach straight arms."]
   },
   {
-    "slug": "seated-cable-row", "name": "Seated cable row", "aliases": ["Cable row", "Seated row"],
+    "slug": "seated-cable-row", "name": "Seated cable row", "aliases": ["Cable row", "Seated row", "Close grip cable row"],
     "muscles": "Middle back, lats and biceps", "kit": "Cable row machine",
     "setup": ["Sit with your feet on the plate and knees slightly bent.", "Hold the handle with straight arms, chest up."],
     "steps": ["Pull the handle to your stomach, elbows close to your body.", "Squeeze your shoulder blades together.", "Let your arms go forward for 2–3 seconds until you feel the stretch in your back."],
@@ -224,7 +224,7 @@
     "mistakes": ["Arching your lower back off the pad.", "Stopping the dumbbells high above your shoulders."]
   },
   {
-    "slug": "lateral-raise", "name": "Lateral raise", "aliases": ["Dumbbell lateral raise", "Side raise", "Cable lateral raise"],
+    "slug": "lateral-raise", "name": "Lateral raise", "aliases": ["Dumbbell lateral raise", "Side raise", "Cable lateral raise", "Lateral raises"],
     "muscles": "Side of the shoulders", "kit": "Two dumbbells",
     "setup": ["Stand tall, dumbbells by your sides.", "Slight bend in your elbows."],
     "steps": ["Raise your arms out to the sides up to shoulder height.", "Lead with your elbows, not your hands.", "Lower for 2–3 seconds."],
@@ -232,7 +232,7 @@
     "mistakes": ["Swinging with your body.", "Shrugging your shoulders up as you lift."]
   },
   {
-    "slug": "rear-delt-fly", "name": "Rear delt fly", "aliases": ["Reverse fly", "Reverse pec deck", "Rear delt cable fly"],
+    "slug": "rear-delt-fly", "name": "Rear delt fly", "aliases": ["Reverse fly", "Reverse pec deck", "Rear delt cable fly", "Back shoulder flies"],
     "muscles": "Rear shoulders and upper back", "kit": "Cable machine, rear delt machine, or dumbbells",
     "setup": ["Cable version shown: set both pulleys at shoulder height.", "Take the left cable in your right hand and the right cable in your left, arms crossed in front."],
     "steps": ["Pull your arms out and back to the sides, elbows soft.", "Stop when your arms are in line with your body.", "Let them cross back for 2–3 seconds."],

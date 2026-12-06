@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "../lib/api";
 import { go } from "../lib/router";
-import { planById, STRIPE_CUSTOMER_PORTAL } from "../config";
+import { isOwnAccount, planById, STRIPE_CUSTOMER_PORTAL } from "../config";
 import { minutesFor } from "../lib/tiers";
 import { FRIEND_OFF, GIFT_MONTHS, MAX_FRIENDS, REWARD_OFF, earnsGift, giftLink, monthsWithUs } from "../lib/gifts";
 import { Brand, Choices, Empty, Field, Icon, Loading, Modal, Plate, useOnline, useToast } from "../components/ui";
@@ -138,18 +138,19 @@ export function Portal({ route, session }) {
 
   const training = d.plans.training;
   const food = d.plans.nutrition;
-  const waiting = !training || !food;
+  const waiting = !training && !food; // nothing ready yet
 
   const pdfWho = { firstName: (d.client.full_name || "").split(" ")[0], planName: planById(d.client.plan).name };
-  if (route === "app-training") return shell("Training", training?.content?.title, waiting ? <Waiting d={d} /> : <TrainingView plan={training} workouts={d.workouts} onLog={setLogDay} reload={reload} />, !waiting && <DownloadPdf kind="training" plan={training} who={pdfWho} />);
-  if (route === "app-food") return shell("Food", food?.content?.title, waiting ? <Waiting d={d} /> : <FoodView plan={food} tier={d.client.plan} />, !waiting && <DownloadPdf kind="food" plan={food} who={pdfWho} />);
+  // A plan shows as soon as it's approved, even if the other one is still being made.
+  if (route === "app-training") return shell("Training", training?.content?.title, !training ? (food ? <PlanSoon kind="training" /> : <Waiting d={d} />) : <TrainingView plan={training} workouts={d.workouts} onLog={setLogDay} reload={reload} />, training && <DownloadPdf kind="training" plan={training} who={pdfWho} />);
+  if (route === "app-food") return shell("Food", food?.content?.title, !food ? (training ? <PlanSoon kind="food" /> : <Waiting d={d} />) : <FoodView plan={food} tier={d.client.plan} />, food && <DownloadPdf kind="food" plan={food} who={pdfWho} />);
   if (route === "app-progress") return shell("Progress", "Everything you log, as charts.", <ProgressView d={d} reload={reload} />);
   if (route === "app-photos")
     return d.minor
       ? shell("Photos", null, <div className="panel"><Empty title="No photos needed">We track your progress with your lifts, weigh-ins and check-ins instead.</Empty></div>)
       : shell("Photos", "Private: only you and your coach can see these.", <PhotosView d={d} reload={reload} />);
   if (route === "app-checkins") return shell("Check-ins", null, <CheckinsView d={d} reload={reload} />);
-  return shell(`Hi ${name}`, fmtDate(today(), { weekday: "long", day: "numeric", month: "long" }), <TodayView d={d} onLog={setLogDay} reload={reload} waiting={waiting} />);
+  return shell(`Hi ${name}`, fmtDate(today(), { weekday: "long", day: "numeric", month: "long" }), <TodayView d={d} onLog={setLogDay} reload={reload} waiting={!training} />);
 }
 
 // Saves the plan as a PDF so it works with no internet (Simon, 6 Dec 2026).
@@ -175,6 +176,16 @@ function DownloadPdf({ kind, plan, who }) {
         <Icon name="download" /> {busy ? "Making your PDF…" : "Download PDF"}
       </button>
       <small>{online ? "Keep a copy that works offline" : "Needs internet to download"}</small>
+    </div>
+  );
+}
+
+function PlanSoon({ kind }) {
+  return (
+    <div className="panel">
+      <Empty title={kind === "food" ? "Your food plan is on its way" : "Your training plan is on its way"}>
+        <p>{kind === "food" ? "Your training plan is ready now. Your food plan will show here once your coach has finished it." : "Your food plan is ready now. Your training plan will show here once your coach has finished it."}</p>
+      </Empty>
     </div>
   );
 }
@@ -251,7 +262,7 @@ function TodayView({ d, onLog, reload, waiting }) {
           <button className="link" style={{ marginTop: 12 }} onClick={() => go("app-checkins")}>All check-ins</button>
         </div>
       )}
-      {!waiting && <GiftCard client={d.client} gift={d.gift} />}
+      {!waiting && !isOwnAccount(d.client) && <GiftCard client={d.client} gift={d.gift} />}
     </div>
   );
 }

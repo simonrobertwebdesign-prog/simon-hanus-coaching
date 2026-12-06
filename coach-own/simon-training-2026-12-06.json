@@ -1,0 +1,373 @@
+{
+  "title": "New gym: every muscle twice a week, chest and calves first",
+  "summary": "Your own plan, from your Word file (5 Dec 2026). Five days a week, 2 hard sets for most exercises, with chest and calves getting the most work. The notes show the weights you last lifted.",
+  "schedule": "Mon shoulders and back, Tue chest, arms and legs, Thu chest and shoulders, Fri back and arms, Sat legs and chest. Wed and Sun off.",
+  "effort": "Most sets 0 to 2 reps from failure. Squats and stiff-leg deadlifts: 1 to 3 reps left, never to failure.",
+  "progression": "When you hit the top of the rep range on both sets, add the smallest weight jump next time.",
+  "days": [
+    {
+      "name": "Monday: Shoulders and back",
+      "focus": "Shoulders 8 sets, back 8 sets, abs",
+      "exercises": [
+        {
+          "name": "Shoulder press",
+          "sets": 2,
+          "reps": "6-10",
+          "rest": "2-3 min",
+          "notes": "Last: 95×8, 95×9"
+        },
+        {
+          "name": "Machine lat pulldown",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "2 min",
+          "notes": "Last: 150×12, 160×10"
+        },
+        {
+          "name": "Bench wide grip row",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "2 min",
+          "notes": "Last: 95×12, 95×12"
+        },
+        {
+          "name": "Back shoulder flies",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "1-2 min",
+          "notes": "Last: 115×12, 115×10"
+        },
+        {
+          "name": "Close grip cable row",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "2 min",
+          "notes": "Last: 118×12, 118×10"
+        },
+        {
+          "name": "Pullover machine",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 140×12, 150×10"
+        },
+        {
+          "name": "Lateral raises",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "1-2 min",
+          "notes": "Last: 26×12, 24×10"
+        },
+        {
+          "name": "Back lateral raises",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "1-2 min",
+          "notes": "Last: 24×12, 24×10"
+        },
+        {
+          "name": "Abs",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 30×10, 30×8"
+        }
+      ]
+    },
+    {
+      "name": "Tuesday: Chest, arms and legs",
+      "focus": "Chest 6 sets, biceps 4, triceps 4, legs 4",
+      "exercises": [
+        {
+          "name": "Machine flat press",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "2 min",
+          "notes": "Last: 130×12, 130×12"
+        },
+        {
+          "name": "Incline dumbbell press",
+          "sets": 2,
+          "reps": "6-10",
+          "rest": "2-3 min",
+          "notes": "Last: 50×9, 50×9"
+        },
+        {
+          "name": "Flies",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 137×8, 137×8"
+        },
+        {
+          "name": "JDM press",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "2 min",
+          "notes": "Last: 50×10, 40×12"
+        },
+        {
+          "name": "Tricep push down",
+          "sets": 1,
+          "reps": "10-15",
+          "rest": "1-2 min",
+          "notes": "Last: 200×13"
+        },
+        {
+          "name": "Overhead tricep extension",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 145×12, 145×10"
+        },
+        {
+          "name": "Dumbbell curl",
+          "sets": 2,
+          "reps": "6-10",
+          "rest": "1-2 min",
+          "notes": "Last: 32×9, 32×9"
+        },
+        {
+          "name": "Behind body drag curl",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 85×10, 85×10"
+        },
+        {
+          "name": "Front leg extension",
+          "sets": 1,
+          "reps": "10-15",
+          "rest": "1-2 min",
+          "notes": "Last: 160×13"
+        },
+        {
+          "name": "Seated calf raises",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "1-2 min",
+          "notes": "Last: 80×12, 80×12, then a drop set 50×8"
+        },
+        {
+          "name": "Seated hamstring curl",
+          "sets": 1,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 103×12, then a drop set 60×8"
+        }
+      ]
+    },
+    {
+      "name": "Thursday: Chest and shoulders",
+      "focus": "Chest 6 sets, shoulders 8 sets, abs",
+      "exercises": [
+        {
+          "name": "Shoulder press",
+          "sets": 2,
+          "reps": "6-10",
+          "rest": "2-3 min",
+          "notes": "Last: 95×9, 95×8"
+        },
+        {
+          "name": "Machine incline press",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "2 min",
+          "notes": "Last: 130×12, 140×10"
+        },
+        {
+          "name": "Dips",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "2 min",
+          "notes": "Last: +25×12, +25×12 (25 added)"
+        },
+        {
+          "name": "Flies",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 137×10, 137×9"
+        },
+        {
+          "name": "Back shoulder flies",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "1-2 min",
+          "notes": "Last: 115×12, 115×10"
+        },
+        {
+          "name": "Lateral raises",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "1-2 min",
+          "notes": "Last: 26×12, 26×10"
+        },
+        {
+          "name": "Upright row",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 50×12, 50×12"
+        },
+        {
+          "name": "Abs",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 30×10, 30×9"
+        }
+      ]
+    },
+    {
+      "name": "Friday: Back and arms",
+      "focus": "Back 8 sets, biceps 4, triceps 4",
+      "exercises": [
+        {
+          "name": "Machine lat pulldown",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "2 min",
+          "notes": "Last: 150×12, 160×10"
+        },
+        {
+          "name": "Bench wide grip row",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "2 min",
+          "notes": "Last: 95×12, 100×12"
+        },
+        {
+          "name": "Close grip cable row",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "2 min",
+          "notes": "Last: 118×12, 118×12"
+        },
+        {
+          "name": "Dumbbell curl",
+          "sets": 2,
+          "reps": "6-10",
+          "rest": "1-2 min",
+          "notes": "Last: 34×8, 32×7"
+        },
+        {
+          "name": "Hammer curl",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 30×12, 30×12"
+        },
+        {
+          "name": "JDM press",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "2 min",
+          "notes": "Last: 50×12, 55×10"
+        },
+        {
+          "name": "Tricep push down",
+          "sets": 1,
+          "reps": "10-15",
+          "rest": "1-2 min",
+          "notes": "Last: 200×15"
+        },
+        {
+          "name": "Overhead tricep extension",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 150×12, 150×10"
+        },
+        {
+          "name": "Pullover machine",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 140×12, 150×10"
+        }
+      ]
+    },
+    {
+      "name": "Saturday: Legs and chest",
+      "focus": "Legs 13 sets, chest 4 sets, abs",
+      "exercises": [
+        {
+          "name": "Squats",
+          "sets": 1,
+          "reps": "6-10",
+          "rest": "3 min",
+          "notes": "Last: 170×8. Keep 1 to 3 reps in the tank."
+        },
+        {
+          "name": "Leg press",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "2-3 min",
+          "notes": "Last: 260×12, 280×15"
+        },
+        {
+          "name": "Stiff leg deadlift",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "2-3 min",
+          "notes": "Last: 100×12, 110×10. Keep 1 to 3 reps in the tank."
+        },
+        {
+          "name": "Front leg extension",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "1-2 min",
+          "notes": "Last: 160×13, 160×10"
+        },
+        {
+          "name": "Seated calf raises",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "1-2 min",
+          "notes": "Last: 50×12 warm-up, 80×12, 80×12, then a drop set 50×10"
+        },
+        {
+          "name": "Seated hamstring curl",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 105×12, 105×10"
+        },
+        {
+          "name": "Adductor machine",
+          "sets": 2,
+          "reps": "10-15",
+          "rest": "1-2 min",
+          "notes": "Last: 68×12, 73×10"
+        },
+        {
+          "name": "Smith incline press",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "2 min",
+          "notes": "Last: 80×12, 80×10"
+        },
+        {
+          "name": "Flies",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 137×8, 137×8"
+        },
+        {
+          "name": "Abs",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1-2 min",
+          "notes": "Last: 15×10 warm-up, 30×10, 30×9"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Weights are in kg, as you wrote them.",
+    "Rep ranges were worked out from the reps you did. Rest times follow the Coaching Rules (big lifts 2 to 3 min, others 1 to 2 min). Change any of them in the coach area.",
+    "Drop sets and warm-ups from your Word plan are in each exercise's notes."
+  ]
+}

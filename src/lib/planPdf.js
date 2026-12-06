@@ -78,7 +78,11 @@ function writer(doc) {
     set y(v) { y = v; },
     room(h) { if (y + h > BOTTOM) { doc.addPage(); y = TOP; } },
     // Start a block on a new page if only a sliver of it would fit here.
-    keep(h) { if (y + h > BOTTOM && BOTTOM - y < Math.min(h, 70)) { doc.addPage(); y = TOP; } },
+    // Also when only a small tail (a row or two) would spill onto the next page.
+    keep(h) {
+      const over = y + h - BOTTOM;
+      if (over > 0 && (BOTTOM - y < Math.min(h, 70) || (over < 28 && h <= BOTTOM - TOP))) { doc.addPage(); y = TOP; }
+    },
     text(str, { size = 10, style = "normal", font = "Body", color = INK, gap = 1.5, indent = 0, lead = 1.38 } = {}) {
       const t = clean(str, font === "Head" ? headSet : bodySet);
       if (!t) return;

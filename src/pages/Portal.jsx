@@ -3,7 +3,7 @@ import { api } from "../lib/api";
 import { go } from "../lib/router";
 import { planById, STRIPE_CUSTOMER_PORTAL } from "../config";
 import { minutesFor } from "../lib/tiers";
-import { GIFT_MONTHS, earnsGift, giftLink, monthsWithUs } from "../lib/gifts";
+import { FRIEND_OFF, GIFT_MONTHS, MAX_FRIENDS, REWARD_OFF, earnsGift, giftLink, monthsWithUs } from "../lib/gifts";
 import { Brand, Choices, Empty, Field, Icon, Loading, Modal, Plate, useToast } from "../components/ui";
 import { LineChart, Bars } from "../components/Chart";
 import { PhotoCompare } from "../components/PhotoCompare";
@@ -209,6 +209,8 @@ function GiftCard({ client, gift }) {
   const toast = useToast();
   if (!earnsGift(client) || client.status !== "active") return null;
   const months = monthsWithUs(client);
+  const uses = gift?.uses || [];
+  const waiting = uses.filter((u) => !u.reward_given_at).length;
   const copy = async (text, what) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -220,25 +222,33 @@ function GiftCard({ client, gift }) {
   return (
     <div className="panel gift">
       <div className="panel-head">
-        <h2 data-h="3">A gift for a friend</h2>
-        {!gift && <span className="small muted">{Math.min(months, GIFT_MONTHS)} of {GIFT_MONTHS} months</span>}
+        <h2 data-h="3">Bring a friend</h2>
+        <span className="small muted">{gift ? `${uses.length} of ${MAX_FRIENDS} friends joined` : `${Math.min(months, GIFT_MONTHS)} of ${GIFT_MONTHS} months`}</span>
       </div>
       {gift ? (
         <>
-          <p>Thanks for sticking with it. Give this code to one friend who's new here: they get 30% off their first payment, on any plan.</p>
-          <div className="gift-code">
-            <b>{gift.code}</b>
-            <button className="btn sm" onClick={() => copy(giftLink(gift.code), "Link")}>Copy link</button>
-            <button className="btn sm ghost" onClick={() => copy(gift.code, "Code")}>Copy code</button>
-          </div>
-          <p className="small muted">The link puts the code on their payment page for them. It works once.</p>
+          {uses.length >= MAX_FRIENDS ? (
+            <p>All {MAX_FRIENDS} friends have joined with your code {gift.code}. Thank you for bringing them.</p>
+          ) : (
+            <>
+              <p>Give this code to up to {MAX_FRIENDS} friends who are new here. They get {FRIEND_OFF}% off their first payment, on any plan. For each one who joins, you get {REWARD_OFF}% off your next month, up to {MAX_FRIENDS * REWARD_OFF}%.</p>
+              <div className="gift-code">
+                <b>{gift.code}</b>
+                <button className="btn sm" onClick={() => copy(giftLink(gift.code), "Link")}>Copy link</button>
+                <button className="btn sm ghost" onClick={() => copy(gift.code, "Code")}>Copy code</button>
+              </div>
+            </>
+          )}
+          <div className="gift-bar" aria-hidden="true">{Array.from({ length: MAX_FRIENDS }, (_, i) => <i key={i} className={i < uses.length ? "on" : ""} />)}</div>
+          {waiting > 0 && <p className="notice green" style={{ marginTop: 10 }}>{waiting} friend{waiting === 1 ? "" : "s"} joined with your code. Your coach is adding {Math.min(waiting * REWARD_OFF, MAX_FRIENDS * REWARD_OFF)}% off your next payment.</p>}
+          {uses.length < MAX_FRIENDS && <p className="small muted">The link puts the code on their payment page for them. If they type it in themselves, that works too.</p>}
         </>
       ) : months >= GIFT_MONTHS ? (
-        <p>You've been with us {GIFT_MONTHS} months. Your coach is getting your gift code ready: it will show here soon.</p>
+        <p>You've been with us {GIFT_MONTHS} months. Your coach is getting your friend code ready: it will show here soon.</p>
       ) : (
         <>
-          <div className="gift-bar" aria-hidden="true">{[1, 2, 3].map((i) => <i key={i} className={i <= months ? "on" : ""} />)}</div>
-          <p className="small muted">Stay {GIFT_MONTHS} months and you get a code to give one friend: 30% off their first payment.</p>
+          <div className="gift-bar" aria-hidden="true">{Array.from({ length: GIFT_MONTHS }, (_, i) => <i key={i} className={i < months ? "on" : ""} />)}</div>
+          <p className="small muted">Stay {GIFT_MONTHS} months and you get a code for up to {MAX_FRIENDS} friends: {FRIEND_OFF}% off their first payment, and {REWARD_OFF}% off your next month for each one who joins.</p>
         </>
       )}
     </div>

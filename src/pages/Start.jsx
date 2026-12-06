@@ -158,7 +158,8 @@ export function Start({ route, session }) {
     if (minor) extra.push(`Under 18 (age ${a.age}). Parent/guardian ${a.guardian_name.trim()} (${a.guardian_email.trim()}) agreed.`);
     if (a.peds === "Yes, now") extra.push("Using steroids or other PEDs now" + (a.peds_details.trim() ? ": " + a.peds_details.trim() : ""));
     const clean = minor ? { ...a, agree_results: false } : { ...a, guardian_name: "", guardian_email: "", guardian_agree: false };
-    const answers = { ...forPlan(clean, plan), height_cm, weight_kg, _flags: [...flags, ...extra], submitted_at: new Date().toISOString() };
+    // A friend's code that came through a link is kept with the answers, so the coach can see whose it was.
+    const answers = { ...forPlan(clean, plan), height_cm, weight_kg, gift_code: savedCode() || undefined, _flags: [...flags, ...extra], submitted_at: new Date().toISOString() };
     await api.startClient({ plan, full_name: `${a.first_name} ${a.last_name}`.trim(), answers });
   }
 

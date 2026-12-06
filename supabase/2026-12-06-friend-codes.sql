@@ -1,4 +1,4 @@
--- Friend codes, version 2 (Simon, 6 Dec 2026). Not applied yet: run only after Simon's yes.
+-- Friend codes, version 2 (Simon, 6 Dec 2026). Stripe side done 6 Dec 19:35 (coupon OZOl4b3w + 10 codes, rewards uo3HWcup/cFNNEk9q/Wc4Lhbi4, old GIFT codes archived).
 -- After 2 months on Monthly or Premium a client gets one code. A new person gets 15% off their first
 -- payment; each code works for 3 friends at most; for every friend who pays with it, the client gets
 -- 10% off their next month (up to 30%). Safe to run twice.

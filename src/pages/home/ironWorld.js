@@ -36,7 +36,7 @@ const SHOTS = [
   { p: 0.47, pos: [1.62, 1.24, 0.98], tgt: [0.62, 1.0, 0] },
   { p: 0.545, pos: [1.5, 1.9, 6.5], tgt: [1.02, 0.86, 0] },
   { p: 0.86, pos: [1.4, 1.75, 6.3], tgt: [1.0, 0.84, 0] },
-  { p: 1.0, pos: [-0.35, 1.25, 4.6], tgt: [-1.0, 0.55, 0] },
+  { p: 1.0, pos: [-0.3, 0.78, 4.5], tgt: [-1.0, 0.42, 0] },
 ];
 const SHOTS_TALL = [
   { p: 0.0, pos: [1.6, 1.75, 1.7], tgt: [0.15, 1.32, -0.1] },
@@ -363,8 +363,24 @@ export function createIronWorld(host, { phone = false, still = false } = {}) {
   scene.add(shadow);
 
   // ---------- lifting platform: wood in the middle, rubber where the plates land ----------
-  const wood = keep(new MeshStandardMaterial({ color: "#6b4a2b", roughness: 0.62, metalness: 0, transparent: true, opacity: 0 }));
-  const rubber = keep(new MeshStandardMaterial({ color: "#111113", roughness: 0.95, metalness: 0, transparent: true, opacity: 0 }));
+  // planks run front to back, like a real deadlift platform
+  const planks = keep(canvasTexture(512, 256, (ctx, w, h) => {
+    const n = 5;
+    for (let i = 0; i < n; i++) {
+      const shade = [0, -10, 6, -4, 10][i];
+      ctx.fillStyle = `rgb(${128 + shade},${90 + shade},${56 + shade * 0.6})`;
+      ctx.fillRect((i * w) / n, 0, w / n, h);
+      ctx.fillStyle = "rgba(40,22,10,0.55)";
+      ctx.fillRect((i * w) / n, 0, 3, h);
+      ctx.strokeStyle = "rgba(60,35,15,0.18)";
+      for (let k = 0; k < 6; k++) { // grain
+        const x = (i * w) / n + 12 + k * 15;
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.bezierCurveTo(x + 6, h * 0.3, x - 6, h * 0.7, x + 3, h); ctx.stroke();
+      }
+    }
+  }));
+  const wood = keep(new MeshStandardMaterial({ map: planks, roughness: 0.55, metalness: 0, transparent: true, opacity: 0 }));
+  const rubber = keep(new MeshStandardMaterial({ color: "#3a3a43", roughness: 0.74, metalness: 0, transparent: true, opacity: 0 }));
   const edge = keep(new MeshStandardMaterial({ color: "#2a2a30", roughness: 0.4, metalness: 0.8, transparent: true, opacity: 0 }));
   const platform = new Group();
   for (const [w, x, mat] of [[1.1, 0, wood], [0.66, -0.88, rubber], [0.66, 0.88, rubber]]) {
@@ -377,6 +393,16 @@ export function createIronWorld(host, { phone = false, still = false } = {}) {
   platform.add(rim);
   platform.visible = false;
   scene.add(platform);
+
+  // dark contact shadows where the big plates touch the rubber, so the bar reads as resting, not floating
+  const contact = [-1, 1].flatMap((side) => [[0.4, 0.95], [0.16, 0.34]].map(([w, d], k) => {
+    const m = new Mesh(keep(new PlaneGeometry(1, 1)), keep(new MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })));
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(side * (COLLAR_X + 0.05), PLATFORM_H + 0.003 + k * 0.001, 0);
+    m.scale.set(w, d, 1); // a wide soft shadow plus a tight dark core right under the plates
+    scene.add(m);
+    return m;
+  }));
 
   // ---------- dust in the light ----------
   const count = still ? 0 : phone ? 320 : 800;
@@ -449,9 +475,10 @@ export function createIronWorld(host, { phone = false, still = false } = {}) {
     const show = span(p, SET_DOWN.from, SET_DOWN.from + (SET_DOWN.to - SET_DOWN.from) * 0.5);
     platform.visible = show > 0.001;
     wood.opacity = rubber.opacity = edge.opacity = show;
+    for (const c of contact) c.material.opacity = down * down * 0.95;
     const lift = bar.position.y - REST_Y;
     const loaded = span(p, T.plates.premium[0], T.plates.oneoff[1]);
-    shadow.material.opacity = (0.5 + loaded * 0.5) * (1 - Math.min(1, lift / (BAR_Y - REST_Y)) * 0.5);
+    shadow.material.opacity = (0.5 + loaded * 0.5) * (1 - Math.min(1, lift / (BAR_Y - REST_Y)) * 0.5) * (1 - down * 0.35);
     const sc = 1 + lift * 0.6;
     shadow.scale.set(2.8 * sc, (0.55 + loaded * 0.35) * sc, 1);
   }

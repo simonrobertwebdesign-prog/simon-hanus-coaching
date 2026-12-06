@@ -325,6 +325,9 @@ export async function planPdf(kind, plan, { firstName, planName } = {}) {
 
 export async function downloadPlanPdf(kind, plan, who) {
   const { doc, file } = await planPdf(kind, plan, who);
-  doc.save(file);
+  // Inside the clickable preview on claude.ai, files go through the viewer's own save. The live site saves normally.
+  const host = typeof window !== "undefined" && typeof window.claude?.use === "function" ? await window.claude.use("downloads") : null;
+  if (host) await host.save({ filename: file, data: doc.output("blob") });
+  else doc.save(file);
   return file;
 }

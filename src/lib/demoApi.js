@@ -7,7 +7,8 @@ import { planById } from "../config";
 const KEY = "shc-demo-v5";
 let db = store(KEY) || buildSeed();
 // Made-up gift codes for the demo (real ones live in Stripe and the gift_codes table).
-db.giftCodes ||= ["GIFT-DEMO1", "GIFT-DEMO2", "GIFT-DEMO3"].map((code) => ({ code, client_id: null, given_at: null }));
+db.giftCodes ||= ["FRIEND-DEMO1", "FRIEND-DEMO2", "FRIEND-DEMO3"].map((code) => ({ code, client_id: null, given_at: null }));
+db.giftUses ||= [];
 const save = () => store(KEY, db);
 const wait = (v) => new Promise((r) => setTimeout(() => r(structuredClone(v)), 120));
 
@@ -268,19 +269,40 @@ export const demoApi = {
   // ---------- gift codes ----------
   async myGift() {
     const g = db.giftCodes.find((x) => x.client_id === myId());
-    return wait(g ? { code: g.code, given_at: g.given_at } : null);
+    return wait(g ? { code: g.code, given_at: g.given_at, uses: db.giftUses.filter((u) => u.code === g.code) } : null);
   },
   async giftCodes() {
     return wait(db.giftCodes);
+  },
+  async giftUses() {
+    return wait(db.giftUses);
+  },
+  async codesCameWith() {
+    return wait(Object.entries(db.answers).filter(([, a]) => a?.gift_code).map(([client_id, a]) => ({ client_id, gift_code: a.gift_code })));
   },
   async giveGift(clientId) {
     const mine = db.giftCodes.find((x) => x.client_id === clientId);
     if (mine) return mine.code;
     const free = db.giftCodes.find((x) => !x.client_id && !x.given_at);
-    if (!free) throw new Error("No gift codes left. Make more in Stripe, then add them in the coach area.");
+    if (!free) throw new Error("No friend codes left. Make more in Stripe, then add them in the coach area.");
     Object.assign(free, { client_id: clientId, given_at: today() });
     save();
     return free.code;
+  },
+  async recordGiftUse(code, friendId) {
+    const g = db.giftCodes.find((x) => x.code === code);
+    if (!g?.client_id) throw new Error("That code has not been given to anyone.");
+    if (g.client_id === friendId) throw new Error("A client cannot use their own code.");
+    const n = db.giftUses.filter((u) => u.code === code).length;
+    if (db.giftUses.some((u) => u.friend_id === friendId)) return n;
+    if (n >= 3) throw new Error("This code has already been used by 3 friends.");
+    db.giftUses.push({ code, friend_id: friendId, used_at: new Date().toISOString(), reward_given_at: null });
+    save();
+    return n + 1;
+  },
+  async markRewardGiven(code) {
+    for (const u of db.giftUses) if (u.code === code && !u.reward_given_at) u.reward_given_at = new Date().toISOString();
+    save();
   },
   async addGiftCodes(codes) {
     for (const code of codes) if (!db.giftCodes.some((x) => x.code === code)) db.giftCodes.push({ code, client_id: null, given_at: null });

@@ -2,7 +2,7 @@
 // logged in as Simon, so the database rules still apply.
 // In the browser console: await SHC.todo()
 import { api } from "./api";
-import { giftsWaiting, monthsWithUs } from "./gifts";
+import { giftWork, giftCount, monthsWithUs } from "./gifts";
 import { checkinState, checkinSummary, startingCalories } from "./insights";
 import { planById } from "../config";
 import { today } from "./util";
@@ -13,7 +13,8 @@ export function installAgent() {
     version: 1,
     help() {
       return {
-        "todo()": "Everything that needs doing today, grouped. payingMonthly lists Monthly/Premium clients whose Stripe subscription should still be active. giftsDue lists clients who have earned a gift code (Simon gives it in Approvals); giftCodesLeft is how many unused codes are left.",
+        "todo()": "Everything that needs doing today, grouped. payingMonthly lists Monthly/Premium clients whose Stripe subscription should still be active. giftsDue lists clients who have earned a friend code (Simon gives it in Approvals); giftCodesLeft is how many unused codes are left. codeUsesToConfirm: new clients who came through a friend's link; check their Stripe payment shows the 15% off, then recordGiftUse. rewardsDue: clients whose friends joined; Simon adds that % off their next payment in Stripe himself.",
+        "recordGiftUse(code, friendClientId)": "After seeing in Stripe that a new client paid with a friend code (also when they typed the code in themselves). Max 3 friends per code.",
         "client(id)": "All data for one client, plus a summary for check-ins and a starting point (maintenance guess, tracked numbers, protein) for new plans.",
         "confirmPayment(id, stripeSessionId)": "After checking the payment in Stripe.",
         "draftPlan(clientId, 'training'|'nutrition', content, why[])": "New plan draft for Simon to approve.",
@@ -22,14 +23,16 @@ export function installAgent() {
       };
     },
     async todo() {
-      const [clients, appr, codes] = await Promise.all([api.clients(), api.approvals(), api.giftCodes().catch(() => [])]);
-      const gifts = giftsWaiting(clients, codes);
+      const [clients, appr, codes, uses, came] = await Promise.all([api.clients(), api.approvals(), api.giftCodes().catch(() => []), api.giftUses().catch(() => []), api.codesCameWith().catch(() => [])]);
+      const gifts = giftWork(clients, codes, uses, came);
       const out = {
         date: today(), checkPayments: [], plansToMake: [], plansToRedo: [], checkinsDue: [], checkinsToRedo: [], payingMonthly: [],
-        // Clients who've earned a gift code: Simon presses "Give gift code" in Approvals.
+        // Friend codes (6 Dec rules): Simon gives codes and adds rewards in Stripe; the run only reports and records uses.
         giftsDue: gifts.due.map((c) => ({ id: c.id, name: c.full_name, plan: c.plan, months: monthsWithUs(c) })),
         giftCodesLeft: gifts.left,
-        waitingForSimon: appr.plans.length + appr.checkins.length + gifts.due.length,
+        codeUsesToConfirm: gifts.confirm.map((u) => ({ friendId: u.friend.id, friend: u.friend.full_name, email: u.friend.email, code: u.code })),
+        rewardsDue: gifts.rewards.map((r) => ({ id: r.clientId, name: r.client?.full_name, code: r.code, friendsWaiting: r.waiting, percentOff: r.percent })),
+        waitingForSimon: appr.plans.length + appr.checkins.length + giftCount(gifts),
       };
       for (const c of clients) {
         const short = { id: c.id, name: c.full_name, email: c.email, plan: c.plan, flags: c.flags };
@@ -65,6 +68,9 @@ export function installAgent() {
     async client(id) {
       const b = await api.bundle(id);
       return { ...b, photos: b.photos.map((p) => ({ date: p.date, angle: p.angle, url: p.url })), summary: checkinSummary(b), start: startingCalories(b.answers) };
+    },
+    async recordGiftUse(code, friendId) {
+      return api.recordGiftUse(code, friendId);
     },
     async confirmPayment(id, sessionId) {
       await api.confirmPayment(id, sessionId);

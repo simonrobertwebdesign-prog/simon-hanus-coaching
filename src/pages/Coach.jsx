@@ -8,14 +8,14 @@ import { PhotoCompare } from "../components/PhotoCompare";
 import { adherence, bodySummary, checkinState, checkinSummary, lastLogged, lifts, sheetRow, startingCalories, strengthSeries, weeklySessions } from "../lib/insights";
 import { cx, fmtDate, fmtDay, initials, kg, relDay, today, wt } from "../lib/util";
 import { installAgent } from "../lib/agent";
-import { giftsWaiting, monthsWithUs } from "../lib/gifts";
+import { giftWork, giftCount, monthsWithUs, MAX_FRIENDS } from "../lib/gifts";
 import { LIBRARY, findExercise } from "../lib/exercises";
 
 export function Coach({ route }) {
   const [counts, setCounts] = useState({ approvals: 0 });
   const refreshCounts = useCallback(async () => {
-    const [a, clients, codes] = await Promise.all([api.approvals(), api.clients(), api.giftCodes().catch(() => [])]);
-    setCounts({ approvals: a.plans.length + a.checkins.length + giftsWaiting(clients, codes).due.length });
+    const [a, clients, codes, uses, came] = await Promise.all([api.approvals(), api.clients(), api.giftCodes().catch(() => []), api.giftUses().catch(() => []), api.codesCameWith().catch(() => [])]);
+    setCounts({ approvals: a.plans.length + a.checkins.length + giftCount(giftWork(clients, codes, uses, came)) });
   }, []);
   useEffect(() => {
     refreshCounts();
@@ -187,16 +187,16 @@ function Gifts({ onChange }) {
   const [adding, setAdding] = useState("");
   const [busy, setBusy] = useState(false);
   const load = useCallback(async () => {
-    const [clients, codes] = await Promise.all([api.clients(), api.giftCodes().catch(() => null)]);
-    setG(codes ? giftsWaiting(clients, codes) : null);
+    const [clients, codes, uses, came] = await Promise.all([api.clients(), api.giftCodes().catch(() => null), api.giftUses().catch(() => []), api.codesCameWith().catch(() => [])]);
+    setG(codes ? { ...giftWork(clients, codes, uses, came), names: new Map(clients.map((c) => [c.id, c.full_name])) } : null);
   }, []);
   useEffect(() => { load(); }, [load]);
   if (!g) return null;
-  const give = async (c) => {
+  const run = async (fn, done) => {
     setBusy(true);
     try {
-      const code = await api.giveGift(c.id);
-      toast(`${code} given to ${c.full_name}. They see it on their Today page.`);
+      const r = await fn();
+      toast(done(r));
       await load();
       onChange?.();
     } catch (e) {
@@ -204,41 +204,48 @@ function Gifts({ onChange }) {
     }
     setBusy(false);
   };
-  const add = async () => {
+  const add = () => {
     const codes = adding.toUpperCase().split(/[\s,]+/).filter((x) => /^[A-Z0-9-]{3,30}$/.test(x));
-    if (!codes.length) return toast("Paste codes like GIFT-AB12C, with spaces between them.");
-    setBusy(true);
-    try {
-      await api.addGiftCodes(codes);
-      setAdding("");
-      toast(`${codes.length} code${codes.length === 1 ? "" : "s"} added`);
-      await load();
-    } catch (e) {
-      toast(e.message);
-    }
-    setBusy(false);
+    if (!codes.length) return toast("Paste codes like FRIEND-AB12C, with spaces between them.");
+    run(() => api.addGiftCodes(codes), () => { setAdding(""); return `${codes.length} code${codes.length === 1 ? "" : "s"} added`; });
   };
+  const nothing = !g.due.length && !g.confirm.length && !g.rewards.length;
   return (
     <div className="panel">
       <div className="panel-head">
-        <h2 data-h="3">Gifts for a friend</h2>
+        <h2 data-h="3">Friend codes</h2>
         <span className="small muted">{g.left} code{g.left === 1 ? "" : "s"} left</span>
       </div>
-      {g.due.length ? (
-        g.due.map((c) => (
-          <div className="row between gift-row" key={c.id}>
-            <span><b>{c.full_name}</b> <span className="small muted">{planById(c.plan).name}, {monthsWithUs(c)} months with you</span></span>
-            <button className="btn sm" onClick={() => give(c)} disabled={busy || !g.left}>Give gift code</button>
-          </div>
-        ))
-      ) : (
-        <p className="small muted">Nobody waiting. Clients on Monthly or Premium earn one code after 3 months with you.</p>
-      )}
+      {g.due.map((c) => (
+        <div className="row between gift-row" key={c.id}>
+          <span><b>{c.full_name}</b> <span className="small muted">{planById(c.plan).name}, {monthsWithUs(c)} months with you</span></span>
+          <button className="btn sm" onClick={() => run(() => api.giveGift(c.id), (code) => `${code} given to ${c.full_name}. They see it on their Today page.`)} disabled={busy || !g.left}>Give code</button>
+        </div>
+      ))}
+      {g.confirm.map((u) => (
+        <div className="row between gift-row" key={u.friend.id}>
+          <span>
+            <b>{u.friend.full_name}</b> came with {g.names.get(u.giverId)}'s code {u.code}.
+            <span className="small muted"> Check their payment in Stripe shows the 15% off, then confirm.</span>
+          </span>
+          <button className="btn sm" onClick={() => run(() => api.recordGiftUse(u.code, u.friend.id), (n) => `Counted: ${n} of ${MAX_FRIENDS} friends on ${u.code}.`)} disabled={busy}>They used it</button>
+        </div>
+      ))}
+      {g.rewards.map((r) => (
+        <div className="row between gift-row" key={r.code}>
+          <span>
+            <b>{r.client?.full_name || "A client"}</b>: {r.waiting} friend{r.waiting === 1 ? "" : "s"} joined. Add <b>{r.percent}% off</b> their next payment.
+            <span className="small muted"> In Stripe: Customers, {r.client?.full_name || "the client"}, their subscription, Actions, Apply coupon, "Friend reward {r.percent}%".</span>
+          </span>
+          <button className="btn sm" onClick={() => run(() => api.markRewardGiven(r.code), () => `Marked as done. ${r.client?.full_name || "They"} will see it's been added.`)} disabled={busy}>Done in Stripe</button>
+        </div>
+      ))}
+      {nothing && <p className="small muted">Nothing waiting. Clients on Monthly or Premium get a code after 2 months with you. Up to 3 friends get 15% off their first payment, and the client gets 10% off a month for each one.</p>}
       {g.left < 2 && (
         <div className="small muted" style={{ marginTop: 12 }}>
-          Running low. In Stripe, open Coupons, then "Gift from a friend", then + to make one-use codes (tick first-time orders only and limit it to 1 use). Then add them here:
+          Running low. In Stripe, open Coupons, then "Friend's code 15%", then + to make codes (tick first-time orders only and limit each to 3 uses). Then add them here:
           <div className="row" style={{ gap: 8, marginTop: 8 }}>
-            <input className="input" value={adding} onChange={(e) => setAdding(e.target.value)} placeholder="GIFT-AB12C GIFT-XY34Z" aria-label="New gift codes" />
+            <input className="input" value={adding} onChange={(e) => setAdding(e.target.value)} placeholder="FRIEND-AB12C FRIEND-XY34Z" aria-label="New friend codes" />
             <button className="btn sm ghost" onClick={add} disabled={busy}>Add codes</button>
           </div>
         </div>
@@ -601,7 +608,7 @@ function Overview({ b, reload }) {
 
 const LABELS = {
   age: "Age", sex: "Sex", height_cm: "Height (cm)", weight_kg: "Weight (kg)",
-  goal: "Goal", cut_pace: "Cut pace", target: "Specific goal", event: "Date to aim for", compete: "Compete", goal_weight: "Goal weight", waist: "Waist", body_now: "Body now", why_now: "Why now", holding_back: "Held back by", coached_before: "Coached before",
+  goal: "Goal", cut_pace: "Cut pace", gift_code: "Friend's code", target: "Specific goal", event: "Date to aim for", compete: "Compete", goal_weight: "Goal weight", waist: "Waist", body_now: "Body now", why_now: "Why now", holding_back: "Held back by", coached_before: "Coached before",
   experience: "Training for", consistent: "Last 3 months", days: "Days a week", train_days: "Days that work", session: "Session length", where: "Trains at", gym_name: "Gym", equipment: "Kit", dumbbell_max: "Heaviest weights",
   routine: "Current training", lifts: "Best lifts", style_pref: "Likes to train", priority: "Priority muscles", likes_ex: "Loves", dislikes_ex: "Won't / can't do", cardio_likes: "Cardio they like", injuries: "Injuries",
   work: "Job / day", steps: "Steps", other_activity: "Other sport / cardio", sleep: "Sleep", stress: "Stress", train_time: "Trains at (time)",

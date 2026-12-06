@@ -3,7 +3,7 @@ import { Nav, Footer } from "./Home";
 
 // Written to UK rules (Consumer Contracts Regulations, UK GDPR) but not checked by a lawyer yet.
 const contact = BRAND.contactEmail ? `email ${BRAND.contactEmail}` : "send your coach a message from your client area";
-const UPDATED = "2 December 2026";
+const UPDATED = "6 December 2026";
 
 const pages = {
   terms: {
@@ -13,7 +13,7 @@ const pages = {
       ["What you're buying", "A training plan and a food plan built for you from your questionnaire, and access to your client area. Each plan has its own questionnaire: One-off asks the essentials, Monthly asks more, and Premium asks everything. On Monthly and Premium, check-ins every 2 weeks or every week, where your plans are reviewed and updated. Premium also includes a weekly shopping list for the shops you use. On the One-off plan, a guide to adjusting the plan yourself."],
       ["Who can join", "Anyone aged 14 or over can join. If you're under 18, a parent or guardian must agree in the questionnaire, and we may contact them about your coaching. Answer the questionnaire honestly, including the health questions. We may refuse or pause coaching if it isn't safe, and refund any unused payment."],
       ["Payments", "Payments are taken by Stripe. The prices shown are the full prices: we're not VAT-registered, so there's nothing extra to add. The One-off plan is a single payment. Monthly and Premium are charged every month on the day you joined until you cancel. Stripe emails you a receipt each time."],
-      ["Discount codes", "A discount code takes off what the payment page shows, and only one code works per payment. Gift codes are for new clients only, work once, and take 30% off the first payment (the first month on Monthly or Premium); after that the normal price applies. Clients on Monthly or Premium get one gift code after 3 months with us, to give to one friend. Codes have no cash value and can't be swapped or sold. Refunds are of what you actually paid."],
+      ["Discount codes", "A discount code takes off what the payment page shows, and only one code works per payment. Clients on Monthly or Premium get one friend code after 2 months with us. It works for up to 3 friends who are new to us, each getting 15% off their first payment (the first month on Monthly or Premium); after that the normal price applies. For each friend who pays with it, the client who gave it gets 10% off their next monthly payment, up to 30% in total for 3 friends. Several rewards due at once are added together on the next payment. You need to still be on Monthly or Premium when the reward is due, and you can't use your own code. Codes and rewards have no cash value and can't be swapped or sold. Refunds are of what you actually paid."],
       ["Cancelling", `Under UK consumer law you have 14 days after paying to change your mind and get a full refund. Before you pay, you ask us to start straight away, so once your plans are in your client area that right ends for that payment. To cancel in the first 14 days, ${contact}. Monthly and Premium: cancel any time with "Manage payments" in your client area, or ${contact}. You won't be charged again, and your coaching carries on to the end of the month you've paid for.`],
       ["Your part", "Follow the plan sensibly, use good technique, stop if something hurts, and tell us about any change in your health. Results depend on many things we don't control, so we can't promise a particular result."],
       ["Problems", `If something isn't right, ${contact} and we'll put it right.`],

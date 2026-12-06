@@ -257,14 +257,27 @@ export const supabaseApi = {
   // ---------- gift codes ----------
   async myGift() {
     if (!me) return null;
-    const { data } = await sb.from("gift_codes").select("code, given_at").eq("client_id", me.id).maybeSingle();
-    return data || null;
+    const { data } = await sb.from("gift_codes").select("code, given_at, gift_uses(used_at, reward_given_at)").eq("client_id", me.id).maybeSingle();
+    return data ? { code: data.code, given_at: data.given_at, uses: data.gift_uses || [] } : null;
   },
   async giftCodes() {
     return must(await sb.from("gift_codes").select("*").order("created_at"));
   },
+  async giftUses() {
+    return must(await sb.from("gift_uses").select("*").order("used_at"));
+  },
+  // New clients who arrived through a friend's link (the code is saved with their answers).
+  async codesCameWith() {
+    return must(await sb.from("questionnaires").select("client_id, gift_code:answers->>gift_code").not("answers->>gift_code", "is", null));
+  },
   async giveGift(clientId) {
     return must(await sb.rpc("give_gift", { p_client: clientId }));
+  },
+  async recordGiftUse(code, friendId) {
+    return must(await sb.rpc("record_gift_use", { p_code: code, p_friend: friendId }));
+  },
+  async markRewardGiven(code) {
+    must(await sb.from("gift_uses").update({ reward_given_at: new Date().toISOString() }).eq("code", code).is("reward_given_at", null));
   },
   async addGiftCodes(codes) {
     must(await sb.from("gift_codes").upsert(codes.map((code) => ({ code })), { onConflict: "code", ignoreDuplicates: true }));

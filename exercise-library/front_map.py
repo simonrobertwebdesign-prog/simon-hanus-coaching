@@ -67,35 +67,119 @@ GROUPS = {
     "traps": ["trap"], "lats": ["lat"],
 }
 
-BASE = "#454b58"
-BASE_SHADE = "#565e6d"  # shaded like the side figure
-BASE_LINE = "#16161b"
-UNDER = "#2a2e37"
+# Textbook look (Simon, 7 Dec: "a tiny bit more realistic and anatomy like a biology book would have it"):
+# muscle-coloured body, fine fibre lines in every muscle in the direction the fibres really run, pale tendons.
+BASE = "#7a5455"
+BASE_SHADE = "#7a5455"
+BASE_LINE = "#1a1214"
+UNDER = "#3a2a2b"
 SHORTS = "#101116"
+TENDON = "#d6c8b0"
+TENDON_LINE = "#b7a98f"
+FIBRE = "#2a1517"
+
+# Fibre direction for each muscle: ("fan", x, y) = fibres meet at that point (the tendon), ("lines", degrees) = parallel.
+FIBRES = {
+    "trap": ("fan", 31, 36), "lat": ("lines", 78), "side_delt": ("fan", 25.5, 58), "front_delt": ("fan", 27.8, 58.5),
+    "pec_upper": ("fan", 28.6, 48.6), "pec_lower": ("fan", 28.6, 48.6),
+    "serratus1": ("lines", 24), "serratus2": ("lines", 24), "serratus3": ("lines", 24), "oblique": ("lines", 50),
+    "abs1": ("lines", 90), "abs2": ("lines", 90), "abs3": ("lines", 90), "abs4": ("lines", 90),
+    "triceps": ("lines", 98), "biceps": ("lines", 98), "inner_arm": ("lines", 98),
+    "forearm_out": ("lines", 100), "forearm_in": ("lines", 100),
+    "quad_out": ("lines", 86), "quad_mid": ("fan", 39.5, 157), "adductor": ("lines", 107), "quad_in": ("fan", 41, 158),
+    "calf_out": ("lines", 92), "shin": ("lines", 89), "calf_in": ("lines", 88),
+}
+SPACING = 1.15
+
+# Tendons and other pale parts, drawn on the left half (mirrored like the muscles)
+TENDONS = [
+    ("pec_tendon", [(30.4, 46.8), (28.8, 47.6), (28.4, 50.2), (29.6, 50)]),
+    ("biceps_tendon", [(25.6, 80.4), (23.6, 81.8), (23.6, 85.2), (25.4, 85)]),
+    ("wrist", [(14.8, 108.6), (14.5, 112.6), (20.7, 112.8), (21.6, 108.4), (18, 109.6)]),
+    ("knee", [(35.6, 155.6), (35, 160.2), (37, 163.6), (41, 163.8), (43.2, 159.4), (42.2, 155.4)]),
+    ("patellar", [(37.6, 163.4), (38, 167.2), (40.2, 167.2), (40.6, 163.4)]),
+]
+
+
+def _fibres(name, pts):
+    """Fibre lines covering the shape's box (they are clipped to the shape)."""
+    spec = FIBRES.get(name)
+    if not spec:
+        return ""
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    x0, x1, y0, y1 = min(xs) - 2, max(xs) + 2, min(ys) - 2, max(ys) + 2
+    lines = []
+    if spec[0] == "fan":
+        fx, fy = spec[1], spec[2]
+        # end points round the far edge of the box, evenly by angle
+        import math
+        corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+        angs = [math.atan2(cy - fy, cx - fx) for cx, cy in corners]
+        far = max(math.hypot(cx - fx, cy - fy) for cx, cy in corners)
+        a0, a1 = min(angs), max(angs)
+        if a1 - a0 > math.pi:  # wrap round
+            angs = [a + 2 * math.pi if a < 0 else a for a in angs]
+            a0, a1 = min(angs), max(angs)
+        n = max(6, int((a1 - a0) * far / SPACING))
+        for i in range(n + 1):
+            a = a0 + (a1 - a0) * i / n
+            lines.append(f"M{fx:.1f} {fy:.1f}L{fx + far * math.cos(a):.1f} {fy + far * math.sin(a):.1f}")
+    else:
+        import math
+        a = math.radians(spec[1])
+        dx, dy = math.cos(a), math.sin(a)
+        nx, ny = -dy, dx
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        r = math.hypot(x1 - x0, y1 - y0) / 2
+        k = int(r / SPACING)
+        for i in range(-k, k + 1):
+            ox, oy = cx + nx * i * SPACING, cy + ny * i * SPACING
+            lines.append(f"M{ox - dx * r:.1f} {oy - dy * r:.1f}L{ox + dx * r:.1f} {oy + dy * r:.1f}")
+    return "".join(lines)
 
 
 def front_map(roles, colours, effort_anim, glow_id, fills=None, base_fill=BASE):
     """SVG for the front map, 100 x 200 units. roles: {shape name: 'work' | 'work2' | 'help'}.
     colours: {'work': ..., 'work2': ..., 'help': ...}. effort_anim(role) returns an <animate> for the glow opacity
-    (or "" for a still picture)."""
-    shapes, glows, under = [], [], []
+    (or "" for a still picture). Returns (defs, body)."""
+    defs, shapes, glows, under = [], [], [], []
     for name, pts in FRONT:
         role = roles.get(name)
-        if name == "shorts":
-            fill, stroke = SHORTS, "#2b2d35"
-        elif name == "shoe":
-            fill, stroke = "#0d0e12", "#2c2e36"
-        else:
-            fill, stroke = ((fills or colours)[role] if role else base_fill), BASE_LINE
         d = sm(pts)
         under.append(f'<path d="{d}" fill="{UNDER}" stroke="{UNDER}" stroke-width="3.2" stroke-linejoin="round"/>')
-        shapes.append(f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="0.7" stroke-linejoin="round"/>')
+        if name == "shorts":
+            shapes.append(f'<path d="{d}" fill="{SHORTS}" stroke="#2b2d35" stroke-width="0.7"/>')
+            continue
+        if name == "shoe":
+            shapes.append(f'<path d="{d}" fill="#0d0e12" stroke="#2c2e36" stroke-width="0.7"/>')
+            continue
+        if name == "hand":
+            shapes.append(f'<path d="{d}" fill="{base_fill}" stroke="{BASE_LINE}" stroke-width="0.7"/>')
+            continue
+        fill = (fills or colours)[role] if role else base_fill
+        shapes.append(f'<path d="{d}" fill="{fill}"/>')
+        fib = _fibres(name, pts)
+        if fib:
+            defs.append(f'<clipPath id="fc-{name}"><path d="{d}"/></clipPath>')
+            op = "0.42" if role else "0.5"
+            col = "#5a0d16" if role == "work" else ("#6b3d05" if role == "help" else FIBRE)
+            shapes.append(f'<path d="{fib}" clip-path="url(#fc-{name})" fill="none" stroke="{col}" stroke-width="0.32" opacity="{op}"/>')
+        shapes.append(f'<path d="{d}" fill="none" stroke="{BASE_LINE}" stroke-width="0.6" stroke-linejoin="round"/>')
         if role == "work":
             glows.append(f'<path d="{d}" fill="{colours[role]}" filter="url(#{glow_id})" opacity="0.6">{effort_anim(role)}</path>')
+    for name, pts in TENDONS:
+        shapes.append(f'<path d="{sm(pts)}" fill="{TENDON}" stroke="{TENDON_LINE}" stroke-width="0.4"/>')
+    # tendinous lines across the abs
+    for y in (68.3, 77.6, 87.0):
+        shapes.append(f'<path d="M44.1 {y}Q47 {y - 0.5} 50 {y - 0.2}" stroke="{TENDON}" stroke-width="0.8" fill="none" opacity="0.75"/>')
     half = "".join(under) + "".join(shapes)
     glow_half = "".join(glows)
+    centre = (f'<path d="M50 34.8 L50 59" stroke="{TENDON_LINE}" stroke-width="0.7" opacity="0.8"/>'
+              f'<path d="M50 60.2 L50 100" stroke="{TENDON}" stroke-width="1.1"/>')
     head = (f'<ellipse cx="50" cy="13.6" rx="10.4" ry="12.8" fill="{UNDER}"/>'
-            f'<ellipse cx="50" cy="13.6" rx="9.2" ry="11.6" fill="{BASE}" stroke="{BASE_LINE}" stroke-width="0.7"/>'
-            f'<path d="M44.8 22.4 L55.2 22.4 L56.6 31.4 L50 33.2 L43.4 31.4Z" fill="{BASE}" stroke="{BASE_LINE}" stroke-width="0.7"/>')
-    return (f'{head}<g id="fm-half">{half}</g><g transform="translate(100 0) scale(-1 1)">{half}</g>'
+            f'<ellipse cx="50" cy="13.6" rx="9.2" ry="11.6" fill="{base_fill}" stroke="{BASE_LINE}" stroke-width="0.7"/>'
+            f'<path d="M44.8 22.4 L55.2 22.4 L56.6 31.4 L50 33.2 L43.4 31.4Z" fill="{base_fill}" stroke="{BASE_LINE}" stroke-width="0.7"/>'
+            f'<path d="M46 23 L48.6 32.4 M54 23 L51.4 32.4" stroke="{FIBRE}" stroke-width="0.5" opacity="0.5"/>')
+    body = (f'{head}<g>{half}</g><g transform="translate(100 0) scale(-1 1)">{half}</g>{centre}'
             f'<g style="mix-blend-mode:screen">{glow_half}<g transform="translate(100 0) scale(-1 1)">{glow_half}</g></g>')
+    return "".join(defs), body

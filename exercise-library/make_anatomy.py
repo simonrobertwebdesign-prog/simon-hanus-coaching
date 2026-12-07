@@ -27,11 +27,13 @@ add, sub, mul, unit, length, rot, lerp, ease = mp.add, mp.sub, mp.mul, mp.unit, 
 
 # ---------- look ----------
 BG = "#16161b"
-BODY = "#5a6272"        # muscle, near side
-BODY_HI = "#8a93a5"     # light edge
-BODY_LINE = "#1c1f26"   # muscle borders and fibres
-FAR_BODY = "#363b46"    # far arm and leg
-TENDON = "#9aa0ab"
+BODY = "#7a5455"        # muscle, near side (textbook muscle colour)
+BODY_HI = "#a07a78"     # light edge
+BODY_LINE = "#1a1214"   # muscle borders and fibres
+FAR_BODY = "#4a3536"    # far arm and leg
+TENDON = "#d6c8b0"
+TENDON_LINE = "#b7a98f"
+FIBRE = "#2a1517"
 WORK = "#ff3045"        # main muscle
 WORK_HI = "#ff8a95"
 WORK_SOFT = "#9c3440"  # works, but less than the red part
@@ -76,7 +78,8 @@ def f1(v):
 
 
 # soft shading per shape (light from the top left)
-SHADE_STOPS = {"#5a6272": ("#737c8e", "#4a5160"), "#565e6d": ("#6d7688", "#464d5b"), "#363b46": ("#424854", "#2e323b"),
+SHADE_STOPS = {"#7a5455": ("#946a6a", "#5d3f40"), "#835b5b": ("#9d7271", "#634444"), "#4a3536": ("#57403f", "#382829"),
+               "#d6c8b0": ("#e6dac6", "#b9a98d"),
                "#ff3045": ("#ff6b79", "#d81f34"), "#f4a52a": ("#ffc163", "#d4870f"), "#9c3440": ("#b8404e", "#7e2934")}
 SHADE = {k: f"url(#sh{i})" for i, k in enumerate(SHADE_STOPS)}
 
@@ -198,11 +201,11 @@ def body_shapes(j, near=True):
     abs_ = tor([(1, 9.4), (10, 10.2), (20, 10.6), (31, 11.2), (32, 7.6), (21, 7.2), (11, 6.8), (2, 6.4)])
     out.append(("torso", "abs", "fill", smooth(abs_), "base_hi"))
     for a in (12.5, 19.5, 26.5):
-        out.append(("torso", "abs_line", "line", polyline(tor([(a, 7.2), (a + 0.4, 10.8)])), "detail"))
+        out.append(("torso", "abs_line", "line", polyline(tor([(a, 7.2), (a + 0.4, 10.8)])), "tendon_line"))
     obl = tor([(3, 5.6), (13, 6.0), (24, 6.6), (31, 6.8), (30, 0.5), (20, -2.5), (9, -3.0)])
     out.append(("torso", "oblique", "fill", smooth(obl), "base"))
-    for a in (11, 17, 23):
-        out.append(("torso", "obl_line", "line", polyline(tor([(a, 5.4), (a + 6, 0.2)])), "detail"))
+    for a in (8, 11, 14, 17, 20, 23, 26):
+        out.append(("torso", "obl_line", "line", polyline(tor([(a, 5.4), (a + 5, 0.4)])), "fibre"))
     for k, a in enumerate((31.5, 34.5, 37.5)):
         out.append(("torso", f"serratus{k}", "fill", smooth(tor([(a, 7.2), (a + 2.4, 8.4), (a + 2.0, 3.2 - k * 0.6), (a - 0.4, 3.6 - k * 0.6)])), "base_hi"))
 
@@ -256,16 +259,26 @@ def leg(j, k, fwd, far=False, shorts_only=False):
     out.append((lay, "thigh" + k, "fill", smooth(thigh), base))
     if not far:
         out.append((lay, "quad", "fill", smooth(spindle(Th, LT, 0.25, 0.97, -1, 3.4, 9.6, 0.55)), "base_hi"))
-        out += [(lay, "quad_line", "line", s, "detail") for s in fibres(Th, LT, 0.3, 0.95, -1, 3.4, 9.4, 2, 0.55)]
+        out += [(lay, "quad_line", "line", s, "fibre") for s in fibres(Th, LT, 0.3, 0.95, -1, 3.4, 9.4, 5, 0.55)]
         out.append((lay, "ham", "fill", smooth(spindle(Th, LT, 0.3, 0.95, 1, 2.6, 8.0, 0.4)), "base"))
-    back_shin = bend_side(kn, an, toe, back_thigh)
-    Sh, LS = limb_frame(kn, an, back_shin)
+        out += [(lay, "ham_line", "line", s_, "fibre") for s_ in fibres(Th, LT, 0.34, 0.92, 1, 2.6, 7.8, 4, 0.4)]
+        # kneecap
+        out.append((lay, "kneecap", "fill", smooth([Th.at(0.93 * LT, -4.8), Th.at(0.99 * LT, -5.9), Th.at(1.05 * LT, -5.3),
+                                                     Th.at(1.05 * LT, -4.0), Th.at(0.98 * LT, -3.8)]), "tendon"))
+    front_shin = bend_side(kn, an, toe, (-back_thigh[0], -back_thigh[1]))  # the ankle folds towards the front
+    back_shin = (-front_shin[0], -front_shin[1])
+    Sh, LS = limb_frame(kn, an, back_shin)  # +n = back of the lower leg (calf)
     shin = [Sh.at(0, 5.4), Sh.at(0.3 * LS, 6.8), Sh.at(0.7 * LS, 3.6), Sh.at(1.0 * LS, 2.8), Sh.at(1.05 * LS, 0),
             Sh.at(1.0 * LS, -2.6), Sh.at(0.5 * LS, -3.8), Sh.at(0.1 * LS, -4.6), Sh.at(-0.04 * LS, -2)]
     out.append((lay, "shin" + k, "fill", smooth(shin), base))
     if not far:
         out.append((lay, "calf", "fill", smooth(spindle(Sh, LS, 0.06, 0.62, 1, 2.0, 7.2, 0.4)), "base_hi"))
-        out += [(lay, "calf_line", "line", s, "detail") for s in fibres(Sh, LS, 0.1, 0.6, 1, 2.0, 7.0, 2, 0.4)]
+        out += [(lay, "calf_line", "line", s, "fibre") for s in fibres(Sh, LS, 0.1, 0.6, 1, 2.0, 7.0, 4, 0.4)]
+        out += [(lay, "shin_line", "line", polyline([Sh.at(t0 * LS, -3.2 + q), Sh.at(t1 * LS, -2.6 + q * 0.6)]), "fibre")
+                for q, t0, t1 in ((0.0, 0.14, 0.7), (1.1, 0.12, 0.68))]
+        # patellar tendon and Achilles tendon
+        out.append((lay, "patellar", "fill", smooth([Sh.at(0.0, -4.4), Sh.at(0.16 * LS, -4.0), Sh.at(0.17 * LS, -2.4), Sh.at(0.01 * LS, -2.6)]), "tendon"))
+        out.append((lay, "achilles", "fill", smooth([Sh.at(0.6 * LS, 3.4), Sh.at(0.98 * LS, 2.9), Sh.at(1.0 * LS, 1.5), Sh.at(0.62 * LS, 1.8)]), "tendon"))
     # trainer: heel to toe
     f_u = unit(sub(toe, heel))
     f_n = (-f_u[1], f_u[0])
@@ -292,7 +305,8 @@ def pec_shapes(j, fwd, A, LA):
     pec = [T.at(30.5, 11.6), T.at(35.5, 14.4), T.at(42, 15.2), T.at(48, 13.4), T.at(52.5, 9.6), T.at(53.5, 6.2), ins2, ins,
            T.at(33, 6.6)]
     out = [("arm", "pec", "fill", smooth(pec), "muscle:pec")]
-    for q in (0.12, 0.34, 0.56, 0.78, 0.94):
+    tend = [add(mul(ins, 0.7), mul(ins2, 0.3)), A.at(0.36 * LA, 2.2), A.at(0.3 * LA, 0.6), A.at(0.1 * LA, 3.0)]
+    for q in [i / 11 for i in range(1, 11)]:
         a0 = add(mul(T.at(32, 12.6), 1 - q), mul(T.at(52.5, 8.6), q))
         mid = add(mul(a0, 0.55), mul(ins, 0.45))
         out.append(("arm", "pec_line", "line", polyline([a0, mid, add(mul(ins, 0.8), mul(ins2, 0.2))]), "fibre:pec"))
@@ -311,8 +325,9 @@ def arm(j, k, fwd, far=False):
     out.append((lay, "upper" + k, "fill", smooth(upper), base))
     if not far:
         out.append((lay, "biceps", "fill", smooth(spindle(A, LA, 0.2, 0.88, 1, 1.8, 6.2, 0.55)), "base_hi"))
+        out += [(lay, "bi_line", "line", s_, "fibre") for s_ in fibres(A, LA, 0.24, 0.85, 1, 1.8, 6.0, 4, 0.55)]
         out.append((lay, "triceps", "fill", smooth(spindle(A, LA, 0.08, 0.92, -1, 1.6, 7.0, 0.38)), "muscle:triceps"))
-        out += [(lay, "tri_line", "line", s, "fibre:triceps") for s in fibres(A, LA, 0.12, 0.9, -1, 1.6, 6.8, 2, 0.38)]
+        out += [(lay, "tri_line", "line", s, "fibre:triceps") for s in fibres(A, LA, 0.12, 0.9, -1, 1.6, 6.8, 5, 0.38)]
     # forearm and fist
     front_fore = bend_side(el, ha, add(ha, mul(unit(sub(ha, el)), 5)), front_arm)
     Fo, LF = limb_frame(el, ha, front_arm)
@@ -321,6 +336,8 @@ def arm(j, k, fwd, far=False):
     out.append((lay, "fore" + k, "fill", smooth(fore), base))
     if not far:
         out.append((lay, "brachiorad", "fill", smooth(spindle(Fo, LF, 0.02, 0.6, 1, 1.4, 5.0, 0.3)), "base_hi"))
+        out += [(lay, "fore_line", "line", s_, "fibre") for s_ in fibres(Fo, LF, 0.06, 0.58, 1, 1.4, 4.8, 3, 0.3)]
+        out.append((lay, "wrist", "fill", smooth([Fo.at(0.76 * LF, 3.0), Fo.at(0.95 * LF, 2.8), Fo.at(0.95 * LF, -2.7), Fo.at(0.76 * LF, -3.4)]), "tendon"))
     fist = [Fo.at(0.92 * LF, 3.2), Fo.at(1.12 * LF, 3.8), Fo.at(1.22 * LF, 0.5), Fo.at(1.16 * LF, -3.0), Fo.at(0.95 * LF, -2.8)]
     out.append((lay, "fist" + k, "fill", smooth(fist), base))
     if not far:
@@ -332,7 +349,7 @@ def arm(j, k, fwd, far=False):
         out.append((lay, "back_delt", "fill", smooth(back_d), "base_hi"))
         out.append((lay, "front_delt", "fill", smooth(front_d), "muscle:front_delt"))
         out += [(lay, "delt_line", "line", polyline([A.at(-1.2, 1.8 + 1.4 * q), A.at(0.16 * LA, 2.4 + 2.2 * q), A.at(0.33 * LA, 1.2 + 1.0 * q)]), "fibre:front_delt")
-                for q in (0.25, 0.8)]
+                for q in (0.1, 0.3, 0.5, 0.7, 0.9)]
         # chest last, so it is never hidden under the shoulder
         out += pec_shapes(j, fwd, A, LA)
     return out
@@ -447,8 +464,8 @@ def build(slug, name):
             if m in info["help"]:
                 return ("help", HELP, HELP_HI)
             return ("base", BODY, BODY_HI)
-        return {"base": ("base", BODY, BODY_HI), "base_hi": ("base", "#565e6d", BODY_HI), "far": ("far", FAR_BODY, FAR_BODY),
-                "shorts": ("shorts", SHORTS, SHORTS_EDGE), "shoe": ("shoe", SHOE, "#2c2e36"), "detail": ("detail", BODY_LINE, BODY_LINE),
+        return {"base": ("base", BODY, BODY_HI), "base_hi": ("base", "#835b5b", BODY_HI), "tendon": ("tendon", TENDON, TENDON_LINE), "fibre": ("fibre", FIBRE, FIBRE), "far": ("far", FAR_BODY, FAR_BODY),
+                "shorts": ("shorts", SHORTS, SHORTS_EDGE), "shoe": ("shoe", SHOE, "#2c2e36"), "detail": ("detail", BODY_LINE, BODY_LINE), "tendon_line": ("tendon_line", TENDON, TENDON),
                 "sole": ("sole", SOLE, SOLE)}[role]
 
     def anim(attr, values):
@@ -470,12 +487,14 @@ def build(slug, name):
                 parts.append(f'<path d="{dpath}" fill="{fill}" opacity="{op[0]}" filter="url(#glow)">{a}{anim("opacity", op) if animate else ""}</path>')
                 continue
             if kind == "line":
-                col = {"work": WORK_HI, "help": HELP_HI}.get(kind_c, BODY_LINE if role != "sole" else SOLE)
-                wdt = 0.9 if role != "sole" else 1.3
-                opc = 0.55 if kind_c in ("work", "help") else 0.85
+                col = {"work": "#5a0d16", "help": "#6b3d05", "fibre": FIBRE, "tendon_line": TENDON, "sole": SOLE}.get(kind_c, BODY_LINE)
+                wdt = {"sole": 1.3, "tendon_line": 0.6, "detail": 0.7}.get(kind_c, 0.45)
+                opc = {"work": 0.45, "help": 0.45, "fibre": 0.55, "tendon_line": 0.5}.get(kind_c, 0.85)
                 parts.append(f'<path d="{dpath}" fill="none" stroke="{col}" stroke-width="{f1(wdt)}" stroke-linecap="round" opacity="{opc}">{a}</path>')
             else:
                 stroke = BODY_LINE if kind_c in ("base", "work", "help", "far") else hi
+                if kind_c == "tendon":
+                    stroke = TENDON_LINE
                 fill = SHADE.get(fill, fill)
                 parts.append(f'<path d="{dpath}" fill="{fill}" stroke="{stroke}" stroke-width="0.9" stroke-linejoin="round">{a}</path>')
         return parts
@@ -570,6 +589,10 @@ def build(slug, name):
     mx = (cx0 + cx1) / 2 - 50 * msc
     my = cy0 + 8 - crop0 * msc
 
+    def map_body(animate):
+        mdefs, mbody = fm.front_map(roles, map_cols, map_anim(animate), "mglow", map_fill, SHADE.get(fm.BASE_SHADE, fm.BASE))
+        return f"<defs>{mdefs}</defs>{mbody}"
+
     def card(animate):
         legend = []
         ly = cy0 + 8 + mh + 22
@@ -582,7 +605,7 @@ def build(slug, name):
         return (f'<rect x="{cx0}" y="{cy0}" width="{cx1 - cx0}" height="{cy1 - cy0}" rx="12" fill="#1f1f27" stroke="#2c2c36"/>'
                 f'<clipPath id="mclip"><rect x="{cx0 + 1}" y="{cy0 + 1}" width="{cx1 - cx0 - 2}" height="{f1(mh + 10)}" rx="11"/></clipPath>'
                 f'<g clip-path="url(#mclip)"><g transform="translate({f1(mx)} {f1(my)}) scale({round(msc, 4)})">'
-                f'{fm.front_map(roles, map_cols, map_anim(animate), "mglow", map_fill, SHADE[fm.BASE_SHADE])}</g>'
+                f'{map_body(animate)}</g>'
                 f'<rect x="{cx0}" y="{f1(cy0 + mh - 14)}" width="{cx1 - cx0}" height="26" fill="url(#fade)"/></g>' + "".join(legend))
 
     # ---- caption, bottom left: what to do in this part of the rep ----

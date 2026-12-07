@@ -22,7 +22,7 @@ export function HowTo({ ex, level = 3 }) {
   return (
     <div className="howto">
       <div className="howto-pic-wrap">
-        <img className="howto-pic" src={pictureFor(ex, !moving)} alt={`${ex.name}: the movement from start to finish`} width="400" height="300" loading="lazy" />
+        <img className="howto-pic" src={pictureFor(ex, !moving)} alt={`${ex.name}: how it moves, with the working muscles shown in red and the helping muscles in amber`} width="400" height="300" loading="lazy" />
         <button type="button" className="howto-play" onClick={() => setMoving(!moving)}>{moving ? "Pause" : "Play"}</button>
       </div>
       <p className="small muted howto-meta"><b>Works:</b> {ex.muscles}. <b>You need:</b> {ex.kit}.</p>

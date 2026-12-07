@@ -372,6 +372,7 @@ def build(spec):
 
 
 def main():
+    sys.exit("The pictures are made by make_anatomy.py now (version 2, 7 Dec 2026). This file only supplies the poses maths.")
     data = json.load(open(os.path.join(ROOT, "src", "data", "exercises.json"), encoding="utf-8"))
     names = {e["slug"]: e["name"] for e in data}
     no_pose, no_text = sorted(set(names) - set(POSES)), sorted(set(POSES) - set(names))

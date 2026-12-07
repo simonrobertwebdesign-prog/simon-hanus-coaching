@@ -540,7 +540,7 @@ function FoodView({ plan, tier }) {
           <div className="macro"><span>Protein</span><b>{c.protein_g} g</b><i style={{ "--c": "var(--red)" }} /></div>
           <div className="macro"><span>Carbs</span><b>{c.carbs_g} g</b><i style={{ "--c": "var(--blue)" }} /></div>
           <div className="macro"><span>Fat</span><b>{c.fat_g} g</b><i style={{ "--c": "var(--yellow)" }} /></div>
-          <div className="macro"><span>Water</span><b>{c.water_l} L</b><i style={{ "--c": "var(--rule)" }} /></div>
+          {c.water_l != null && <div className="macro"><span>Water</span><b>{c.water_l} L</b><i style={{ "--c": "var(--rule)" }} /></div>}
         </div>
       </div>
       <div className="panel">

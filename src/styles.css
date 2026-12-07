@@ -451,7 +451,7 @@ p { margin: 0; }
 .meal:last-child { border-bottom: 0; }
 .meal ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .meal li { display: flex; justify-content: space-between; gap: 10px; }
-.meal li span:last-child { color: var(--graphite); }
+.meal li span:last-child { color: var(--graphite); flex: 0 0 auto; max-width: 55%; text-align: right; }
 .meal .preview-list li { display: list-item; margin-left: 1.1em; list-style: disc; }
 .meal .preview-list { gap: 6px; }
 @media (max-width: 600px) { .meal { grid-template-columns: minmax(0, 1fr); } }

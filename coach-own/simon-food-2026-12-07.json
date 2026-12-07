@@ -1,0 +1,98 @@
+{
+  "title": "Your food: 400 g carbs, 180 g protein, 50 g fat",
+  "calories": 2770,
+  "protein_g": 180,
+  "carbs_g": 400,
+  "fat_g": 50,
+  "summary": "Your own food plan, from your tracking app (7 Dec 2026). Breakfast, lunch and snacks stay the same each day. Dinner is whatever your mum makes, so aim it at the numbers under Dinner.",
+  "meals": [
+    {
+      "name": "Breakfast (about 694 kcal)",
+      "items": [
+        {
+          "food": "Skyr Icelandic style yoghurt 0% fat (Danone)",
+          "amount": "300 g"
+        },
+        {
+          "food": "Summer fruits (Freshona)",
+          "amount": "300 g"
+        },
+        {
+          "food": "Runny honey (Rowse)",
+          "amount": "30 g"
+        },
+        {
+          "food": "Walnuts (Alesto)",
+          "amount": "20 g"
+        },
+        {
+          "food": "Scottish porridge oats (Crownfield)",
+          "amount": "50 g"
+        }
+      ]
+    },
+    {
+      "name": "Lunch (about 693 kcal)",
+      "items": [
+        {
+          "food": "Chicken breast",
+          "amount": "160 g"
+        },
+        {
+          "food": "Wholemeal tortilla wraps (Lidl)",
+          "amount": "2 wraps"
+        },
+        {
+          "food": "Mature cheddar (Cathedral City)",
+          "amount": "20 g"
+        }
+      ]
+    },
+    {
+      "name": "Dinner: whatever your mum makes (about 700 kcal)",
+      "items": [
+        {
+          "food": "Aim for",
+          "amount": "about 70 g protein, 75 g carbs, 10 g fat"
+        },
+        {
+          "food": "Your usual: chicken breast",
+          "amount": "200 g"
+        },
+        {
+          "food": "Your usual: cooked white rice",
+          "amount": "250 g"
+        }
+      ]
+    },
+    {
+      "name": "Snacks (about 675 kcal)",
+      "items": [
+        {
+          "food": "Unsalted rice cakes (Lidl)",
+          "amount": "6"
+        },
+        {
+          "food": "Runny honey (Rowse)",
+          "amount": "60 g"
+        },
+        {
+          "food": "Breakfast topper fruit (Freshona)",
+          "amount": "250 g"
+        },
+        {
+          "food": "Coco Pops",
+          "amount": "50 g"
+        }
+      ]
+    }
+  ],
+  "supplements": [],
+  "swaps": [],
+  "notes": [
+    "Breakfast, lunch and snacks come to about 2,060 kcal (about 110 g protein, 320 g carbs and 40 g fat). Dinner fills the rest.",
+    "Your usual chicken and rice dinner (655 kcal) takes the day to about 2,720 kcal: 180 g protein, 393 g carbs and 48 g fat.",
+    "If mum's dinner is low in protein, top it up with extra chicken or another Skyr.",
+    "Amounts are as you log them in your tracking app."
+  ]
+}

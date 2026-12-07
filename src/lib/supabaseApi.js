@@ -73,6 +73,10 @@ export const supabaseApi = {
         options: { data: { full_name: name }, emailRedirectTo: location.origin + import.meta.env.BASE_URL },
       })
     );
+    // With email confirmation on, Supabase answers "ok" for an email that already has an account but sends
+    // nothing (it hides whether the email exists). The empty identities list is the sign: say so plainly.
+    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0)
+      throw new Error("There's already an account with that email. Log in instead, or reset your password.");
     return { needsConfirm: !data.session };
   },
   async signIn({ email, password }) {

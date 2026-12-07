@@ -174,9 +174,9 @@ POSES = {
     },
     "incline-dumbbell-press": {
         "lower": "ab",
-        "a": {"hip": [0, 55], "trunk": -55, "foot": [42, 4], "hand": ["shoulder", 0, 57]},
+        "a": {"hip": [0, 55], "trunk": -60, "foot": [42, 4], "hand": ["shoulder", 0, 57]},
         "b": {"hand": ["shoulder", 13, 8]},
-        "kit": [back_pad((0, 55), -55, length=66), *seat((0, 55), x0=-10, w=34), post(-40, 62),
+        "kit": [back_pad((0, 55), -60, length=66), *seat((0, 55), x0=-10, w=34), post(-40, 66),
                 {"t": "dumbbell", "at": "hand"}],
     },
     "incline-machine-press": {

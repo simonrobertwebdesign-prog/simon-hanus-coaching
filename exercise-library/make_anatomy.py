@@ -22,6 +22,7 @@ sys.path.insert(0, HERE)
 from poses import POSES  # noqa: E402
 import make_pictures as mp  # noqa: E402
 import front_map as fm  # noqa: E402
+from muscles import MUSCLES  # noqa: E402
 
 add, sub, mul, unit, length, rot, lerp, ease = mp.add, mp.sub, mp.mul, mp.unit, mp.length, mp.rot, mp.lerp, mp.ease
 
@@ -53,22 +54,9 @@ FRAME = "#8d929c"
 TEXT = "#ecebef"
 MUTED = "#9a9aa6"
 
-# What works in each exercise (only the example for now). Names match the muscle shapes below.
-MUSCLES = {
-    "incline-dumbbell-press": {
-        "work": ["pec"], "help": ["front_delt", "triceps"],
-        "map": {"upper_chest": "work", "lower_chest": "work2", "front_delt": "help", "triceps": "help"}, "map_crop": (2, 118),
-        "angle": 30,
-        "legend": [("work", "Upper chest", True), ("help", "Front shoulders", False), ("help", "Triceps", False)],
-        "down": "Lower for 2 to 3 seconds", "down2": "Feel the stretch across your chest",
-        "bottom": "Dumbbells beside your upper chest", "up": "Press up and squeeze your chest",
-        "top": "Arms straight over your shoulders",
-    },
-}
-
 # Seconds, as in make_pictures.py (Coaching Rules: 2 to 3 seconds down).
 LOWER, LIFT, HOLD_A, HOLD_B = 2.5, 1.2, 0.5, 0.6
-STEPS_DOWN, STEPS_UP = 10, 6
+STEPS_DOWN, STEPS_UP = 8, 5
 
 
 def f1(v):
@@ -232,6 +220,22 @@ def body_shapes(j, near=True):
     # shorts over the hips and top of the thighs
     out += leg(j, "", fwd, far=False, shorts_only=False)
     out.append(("shorts", "shorts", "fill", smooth(shorts_shape(j, T, fwd)), "shorts"))
+    # glutes sit under the shorts; drawn over them (like an x-ray) only in exercises where they work
+    back_thigh = bend_side(hip, j["knee"], j["ankle"], (-fwd[0], -fwd[1]))
+    Th, LT = limb_frame(hip, j["knee"], back_thigh)
+    # a rounded muscle behind the hip joint, halfway between the back of the torso and the back of the thigh
+    bk = unit(add((-fwd[0], -fwd[1]), Th.n))
+    along = (-bk[1], bk[0])
+    c = add(hip, mul(bk, 7.0))
+    gl = []
+    for k in range(12):
+        t = 2 * math.pi * k / 12
+        gl.append(add(c, add(mul(along, 8.0 * math.cos(t)), mul(bk, (5.8 if math.sin(t) > 0 else 5.4) * math.sin(t)))))
+    out.append(("glute", "glute", "fill", smooth(gl), "muscle:glute"))
+    for q in (-0.6, -0.3, 0.0, 0.3, 0.6):
+        a0 = add(c, add(mul(along, 6.8 * q - 2.6), mul(bk, 4.2 * (1 - abs(q)) - 0.6)))
+        b0 = add(c, add(mul(along, 6.8 * q + 2.6), mul(bk, -2.8 - 1.2 * (1 - abs(q)))))
+        out.append(("glute", "glute_line", "line", polyline([a0, b0]), "fibre:glute"))
 
     # near arm on top
     out += arm(j, "", fwd, far=False)
@@ -356,135 +360,316 @@ def arm(j, k, fwd, far=False):
 
 
 # ---------- kit ----------
-def kit_svg(g, j, frames_j=None):
-    """Bench pads, posts and dumbbells, drawn with more detail than version 1."""
-    t = g["t"]
-    if t == "rect":
-        x, y = mp.place(g["at"], j)
-        w, h, r = g["w"], g["h"], g.get("rot", 0)
-        return (f'<g transform="translate({f1(x)} {f1(-y)}) rotate({f1(-r)})">'
-                f'<rect x="0" y="{f1(-h)}" width="{f1(w)}" height="{f1(h)}" rx="3.2" fill="{PAD}" stroke="{PAD_HI}" stroke-width="1"/>'
-                f'<line x1="2.5" y1="{f1(-h + 1.6)}" x2="{f1(w - 2.5)}" y2="{f1(-h + 1.6)}" stroke="{PAD_HI}" stroke-width="0.8" stroke-dasharray="2 1.6"/>'
-                f'</g>')
-    if t == "link":
-        a, b = mp.pt(g["from"], j), mp.pt(g["to"], j)
-        return (f'<line x1="{f1(a[0])}" y1="{f1(-a[1])}" x2="{f1(b[0])}" y2="{f1(-b[1])}" stroke="{FRAME}" '
-                f'stroke-width="{f1(g.get("w", 4))}" stroke-linecap="round"/>')
-    return ""
+GHOST = 0.72   # held weights are a little see-through so the working muscle shows behind them
 
 
-def dumbbell_parts(c, far=False):
-    """A hex dumbbell seen end-on, with the far head peeking out behind."""
-    x, y = c[0], -c[1]
-    sh = 0.5 if far else 0.72
-    parts = []
-    hexa = lambda cx, cy, r: "M" + " L".join(  # noqa: E731
-        f"{f1(cx + r * math.cos(math.radians(30 + 60 * i)))} {f1(cy + r * math.sin(math.radians(30 + 60 * i)))}" for i in range(6)) + "Z"
-    parts.append(f'<path d="{hexa(x - 4.2, y - 2.4, 9.6)}" fill="{PLATE}" stroke="{PLATE_EDGE}" stroke-width="1" opacity="{sh}"/>')
-    parts.append(f'<line x1="{f1(x - 4.2)}" y1="{f1(y - 2.4)}" x2="{f1(x)}" y2="{f1(y)}" stroke="{STEEL_DARK}" stroke-width="3.4" stroke-linecap="round"/>')
-    parts.append(f'<path d="{hexa(x, y, 9.6)}" fill="{PLATE}" stroke="{PLATE_EDGE}" stroke-width="1.2" opacity="{sh}"/>')
-    parts.append(f'<path d="{hexa(x, y, 6.2)}" fill="none" stroke="{PLATE_EDGE}" stroke-width="0.8" opacity="{sh}"/>')
-    parts.append(f'<circle cx="{f1(x)}" cy="{f1(y)}" r="2.2" fill="{STEEL}" opacity="{sh}"/>')
-    return parts
+def hexagon(cx, cy, r):
+    return "M" + " L".join(f"{f1(cx + r * math.cos(math.radians(30 + 60 * i)))} {f1(cy + r * math.sin(math.radians(30 + 60 * i)))}"
+                           for i in range(6)) + "Z"
+
+
+def round_kit(t, x, y, far=False, r=None):
+    """A piece of kit seen end-on, centred on (x, y) in SVG units (y already flipped)."""
+    if t == "dumbbell":
+        sh = 0.5 if far else GHOST
+        return (f'<path d="{hexagon(x - 4.2, y - 2.4, 9.6)}" fill="{PLATE}" stroke="{PLATE_EDGE}" stroke-width="1" opacity="{sh}"/>'
+                f'<line x1="{f1(x - 4.2)}" y1="{f1(y - 2.4)}" x2="{f1(x)}" y2="{f1(y)}" stroke="{STEEL_DARK}" stroke-width="3.4" stroke-linecap="round"/>'
+                f'<path d="{hexagon(x, y, 9.6)}" fill="{PLATE}" stroke="{PLATE_EDGE}" stroke-width="1.2" opacity="{sh}"/>'
+                f'<path d="{hexagon(x, y, 6.2)}" fill="none" stroke="{PLATE_EDGE}" stroke-width="0.8" opacity="{sh}"/>'
+                f'<circle cx="{f1(x)}" cy="{f1(y)}" r="2.2" fill="{STEEL}" opacity="{sh}"/>')
+    if t == "plate":  # barbell seen end-on: the plate, a collar and the bar end
+        R = r or 21
+        return (f'<g opacity="{GHOST}"><circle cx="{f1(x)}" cy="{f1(y)}" r="{f1(R)}" fill="{PLATE}" stroke="{PLATE_EDGE}" stroke-width="1.4"/>'
+                f'<circle cx="{f1(x)}" cy="{f1(y)}" r="{f1(R * 0.78)}" fill="none" stroke="{PLATE_EDGE}" stroke-width="0.8"/>'
+                f'<circle cx="{f1(x)}" cy="{f1(y)}" r="{f1(R * 0.3)}" fill="#1c1d22" stroke="{PLATE_EDGE}" stroke-width="0.8"/></g>'
+                f'<circle cx="{f1(x)}" cy="{f1(y)}" r="3.4" fill="{STEEL}" stroke="{STEEL_DARK}" stroke-width="0.8"/>')
+    if t == "handle":
+        return (f'<circle cx="{f1(x)}" cy="{f1(y)}" r="4.4" fill="none" stroke="{STEEL}" stroke-width="2.2"/>'
+                f'<circle cx="{f1(x)}" cy="{f1(y)}" r="1.6" fill="{STEEL_DARK}"/>')
+    if t == "bar":
+        return f'<circle cx="{f1(x)}" cy="{f1(y)}" r="3.6" fill="{STEEL}" stroke="{STEEL_DARK}" stroke-width="0.8"/>'
+    if t == "roller":
+        R = r or 7
+        return (f'<circle cx="{f1(x)}" cy="{f1(y)}" r="{f1(R)}" fill="{PAD}" stroke="{PAD_HI}" stroke-width="1.2"/>'
+                f'<circle cx="{f1(x)}" cy="{f1(y)}" r="{f1(R * 0.35)}" fill="{STEEL_DARK}"/>')
+    raise ValueError(t)
+
+
+def rect_svg(x, y, w, h, r):
+    return (f'<rect x="0" y="{f1(-h)}" width="{f1(w)}" height="{f1(h)}" rx="3.2" fill="{PAD}" stroke="{PAD_HI}" stroke-width="1" '
+            f'transform="rotate({f1(-r)})"/>'
+            f'<line x1="2.5" y1="{f1(-h + 1.6)}" x2="{f1(w - 2.5)}" y2="{f1(-h + 1.6)}" stroke="{PAD_HI}" stroke-width="0.8" '
+            f'stroke-dasharray="2 1.6" transform="rotate({f1(-r)})"/>')
+
+
+# ---------- text ----------
+_FONTS = {}
+
+
+def text_width(text, size, bold):
+    """Width in pixels, so captions can be checked to fit."""
+    from PIL import ImageFont
+    key = (size, bold)
+    if key not in _FONTS:
+        name = "InstrumentSans-Bold.ttf" if bold else "InstrumentSans-Regular.ttf"
+        _FONTS[key] = ImageFont.truetype(os.path.join(ROOT, "src", "assets", "pdf", name), size)
+    return _FONTS[key].getlength(text)
+
+
+def esc(t):
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+LINE_OF = {"quad_line": "quad", "ham_line": "ham", "calf_line": "calf", "bi_line": "biceps", "tri_line": "triceps",
+           "fore_line": "brachiorad", "pec_line": "pec", "delt_line": "front_delt", "obl_line": "oblique", "glute_line": "glute"}
 
 
 # ---------- building the picture ----------
-def build(slug, name):
-    spec = POSES[slug]
-    info = MUSCLES[slug]
-    A = spec["a"]
-    B = A if spec.get("hold") else spec["b"]
+W, H = 400, 300
+STAGE = (6, 8, 256, 252)        # x0, y0, x1, y1 for the moving figure
+CARD = (262, 10, 392, 250)      # muscle map card (kept clear of the Play button, bottom right)
+CAP_X, CAP_Y = 14, 284
+
+
+def timeline(spec):
+    """Samples (0 = pose a, 1 = pose b), their times and which part of the rep each is."""
+    if spec.get("hold"):
+        return [0.0, 0.0], [0.0, 3.0], ["hold", "hold"], "0;1", "3s"
     down_first = spec.get("lower", "ab") == "ab"
     t_ab, t_ba = (LOWER, LIFT) if down_first else (LIFT, LOWER)
     s_ab, s_ba = (STEPS_DOWN, STEPS_UP) if down_first else (STEPS_UP, STEPS_DOWN)
-
-    samples, times, phase = [0.0, 0.0], [0.0, HOLD_A], ["top", "top"]
+    samples, times, phase = [0.0, 0.0], [0.0, HOLD_A], ["a", "a"]
     t = HOLD_A
     for i in range(1, s_ab + 1):
         samples.append(ease(i / s_ab))
         times.append(t + t_ab * i / s_ab)
-        phase.append("down" if down_first else "up")
+        phase.append("lower" if down_first else "lift")
     t += t_ab + HOLD_B
     samples.append(1.0)
     times.append(t)
-    phase.append("bottom")
+    phase.append("b")
     for i in range(1, s_ba + 1):
         samples.append(ease(1 - i / s_ba))
         times.append(t + t_ba * i / s_ba)
-        phase.append("up" if down_first else "down")
+        phase.append("lift" if down_first else "lower")
     total = times[-1]
-    keys = ";".join(f1(x / total) if i < len(times) - 1 else "1" for i, x in enumerate(times))
     keys = ";".join(("%.4f" % (x / total)).rstrip("0").rstrip(".") if i < len(times) - 1 else "1" for i, x in enumerate(times))
-    dur = f"{round(total, 2)}s"
+    return samples, times, phase, keys, f"{round(total, 2)}s"
 
+
+EFFORT = {"a": 0.25, "lower": 0.55, "b": 0.75, "lift": 1.0, "hold": 0.85}
+
+
+class Pic:
+    """Shared parts of one picture: timing, colours, card and captions."""
+
+    def __init__(self, slug, name):
+        self.slug, self.name = slug, name
+        self.spec = POSES[slug]
+        self.info = MUSCLES[slug]
+        self.samples, self.times, self.phase, self.keys, self.dur = timeline(self.spec)
+
+    def anim(self, attr, values, extra=""):
+        if len(set(values)) == 1:
+            return ""
+        return (f'<animate attributeName="{attr}" values="{";".join(values)}" keyTimes="{self.keys}" dur="{self.dur}" '
+                f'repeatCount="indefinite"{extra}/>')
+
+    def glow_values(self, k_work=0.8, base=0.05):
+        if self.spec.get("hold"):
+            return None
+        return [f1(k_work * EFFORT[p] + base) for p in self.phase]
+
+    def map_anim(self, animate):
+        def f(role):
+            if not animate:
+                return ""
+            if self.spec.get("hold"):
+                return '<animate attributeName="opacity" values="0.45;0.9;0.45" dur="3s" repeatCount="indefinite"/>'
+            return self.anim("opacity", [f1(0.15 + 0.75 * EFFORT[p]) for p in self.phase])
+        return f
+
+    # ---- the card: muscle map(s) and legend ----
+    def card(self, animate, with_map=True):
+        info = self.info
+        cx0, cy0, cx1, cy1 = CARD
+        legend = []
+        n = len(info["legend"])
+        if with_map:
+            mh = 164
+            ly = cy0 + 8 + mh + 22
+            top = cy0
+        else:
+            mh = 0
+            top = cy0
+            ly = cy0 + 26
+            cy1 = cy0 + 18 + 17 * n
+        for k, (dot, label, bold) in enumerate(info["legend"]):
+            col = {"work": WORK, "work2": WORK_SOFT, "help": HELP}[dot]
+            yy = ly + k * 17
+            assert text_width(label, 12, bold) <= cx1 - cx0 - 26, (self.slug, label, text_width(label, 12, bold))
+            legend.append(f'<circle cx="{f1(cx0 + 12.5)}" cy="{f1(yy - 4)}" r="4.6" fill="{col}"/>'
+                          f'<text x="{f1(cx0 + 22)}" y="{f1(yy)}" font-size="12" fill="{TEXT if bold else MUTED}" '
+                          f'font-weight="{700 if bold else 400}">{esc(label)}</text>')
+        out = [f'<rect x="{cx0}" y="{top}" width="{cx1 - cx0}" height="{cy1 - top}" rx="12" fill="#1f1f27" stroke="#2c2c36"/>']
+        if with_map:
+            maps = info["maps"]
+            cols = {"work": WORK, "work2": WORK_SOFT, "help": HELP}
+            fills = {k: SHADE[v] for k, v in cols.items()}
+            gap = 4
+            slot = (cx1 - cx0 - 12 - gap * (len(maps) - 1)) / len(maps)
+            for i, (view, (c0, c1), groups) in enumerate(maps):
+                roles = {}
+                for grp, role in groups.items():
+                    for nm in fm.GROUPS[view][grp]:
+                        roles[nm] = role
+                # width of the body inside the crop, so the map fills its slot
+                legs_only = c0 > 85
+                pts = [p for nm_, ps in fm.SHAPES[view] if not (legs_only and nm_ in fm.ARM) for p in ps if c0 - 2 <= p[1] <= c1 + 2]
+                xs = [p[0] for p in pts] + [100 - p[0] for p in pts]
+                bw = max(xs) - min(xs) + 6
+                msc = min(mh / (c1 - c0), slot / bw)
+                sx0 = cx0 + 6 + i * (slot + gap)
+                mx = sx0 + slot / 2 - 50 * msc
+                my = cy0 + 8 + (mh - (c1 - c0) * msc) / 2 - c0 * msc
+                cid = f"mclip{i}"
+                mdefs, mbody = fm.body_map(view, roles, cols, self.map_anim(animate), "mglow", fills, SHADE.get(fm.BASE_SHADE, fm.BASE), crop=(c0, c1))
+                out.append(f'<defs>{mdefs}<clipPath id="{cid}"><rect x="{f1(sx0)}" y="{f1(max(cy0 + 1, my + c0 * msc))}" width="{f1(slot)}" height="{f1(min(mh + 10, (c1 - c0) * msc))}" rx="10"/></clipPath></defs>'
+                           f'<g clip-path="url(#{cid})"><g transform="translate({f1(mx)} {f1(my)}) scale({round(msc, 4)})">{mbody}</g>'
+                           + (f'<rect x="{f1(sx0)}" y="{f1(my + c1 * msc - 22)}" width="{f1(slot)}" height="23" fill="url(#fade)"/>' if c1 < 196 else "")
+                           + "</g>")
+        return "".join(out) + "".join(legend)
+
+    # ---- caption, bottom left: what to do in this part of the rep ----
+    def caption(self, animate):
+        info = self.info
+        if self.spec.get("hold"):
+            parts = [("hold", info["hold"], info.get("hold2", ""))]
+        else:
+            parts = [(ph, info[ph], info.get(ph + "2", "")) for ph in ("a", "lower", "b", "lift")]
+        out = []
+        for ph, text, text2 in parts:
+            assert text_width(text, 14, True) <= 244, (self.slug, text, text_width(text, 14, True))
+            assert not text2 or text_width(text2, 12, False) <= 244, (self.slug, text2)
+            vis = [("1" if p == ph else "0") for p in self.phase]
+            op_anim = (f'<animate attributeName="opacity" values="{";".join(vis)}" keyTimes="{self.keys}" dur="{self.dur}" '
+                       f'repeatCount="indefinite" calcMode="discrete"/>') if animate and len(set(vis)) > 1 else ""
+            start = vis[0] if animate else ("1" if ph in ("b", "hold") else "0")
+            out.append(f'<g opacity="{start}">{op_anim}<text x="{CAP_X}" y="{CAP_Y}" font-size="14" '
+                       f'font-weight="700" fill="{TEXT}">{esc(text)}</text>'
+                       + (f'<text x="{CAP_X}" y="{CAP_Y - 17}" font-size="12" fill="{MUTED}">{esc(text2)}</text>' if text2 else "")
+                       + "</g>")
+        return "".join(out)
+
+    def defs(self, U):
+        return (f'<defs>{shade_defs()}<filter id="glow" x="-50%" y="-50%" width="200%" height="200%">'
+                f'<feGaussianBlur stdDeviation="{f1(3.2 * U)}"/></filter>'
+                f'<filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>'
+                f'<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f1f27" stop-opacity="0"/>'
+                f'<stop offset="1" stop-color="#1f1f27"/></linearGradient>'
+                f'<radialGradient id="spot" cx="32%" cy="48%" r="62%"><stop offset="0" stop-color="#25252d"/>'
+                f'<stop offset="1" stop-color="{BG}"/></radialGradient></defs>')
+
+    def head(self, U, floor_y):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
+                f'aria-label="{esc(self.name)}: how it moves and which muscles work" font-family="Instrument Sans, Helvetica, Arial, sans-serif">'
+                f'<title>{esc(self.name)}</title>{self.defs(U)}<rect width="{W}" height="{H}" fill="url(#spot)"/>'
+                + (f'<line x1="0" y1="{f1(floor_y)}" x2="{STAGE[2]}" y2="{f1(floor_y)}" stroke="#2c2c34" stroke-width="2"/>'
+                   if floor_y is not None else ""))
+
+
+def fit(xs, ys, floor=True):
+    """Scale and offset that put world points (y up) into the stage, floor on the stage bottom."""
+    x0, x1, y0, y1 = min(xs) - 4, max(xs) + 4, min(ys), max(ys) + 4
+    s = min((STAGE[2] - STAGE[0]) / (x1 - x0), (STAGE[3] - STAGE[1]) / (y1 - y0))
+    tx = STAGE[0] + ((STAGE[2] - STAGE[0]) - s * (x1 - x0)) / 2 - s * x0
+    ty = STAGE[3] + s * y0 if floor else STAGE[1] + ((STAGE[3] - STAGE[1]) - s * (y1 - y0)) / 2 + s * y1
+    return s, tx, ty, (x0, x1)
+
+
+def build(slug, name):
+    if POSES[slug].get("view") == "front":
+        return build_flat(slug, name)
+    P = Pic(slug, name)
+    spec, info = P.spec, P.info
+    A = spec["a"]
+    B = A if spec.get("hold") else spec["b"]
+    samples, phase = P.samples, P.phase
     poses = [mp.solve({k: lerp(A[k], B.get(k, A[k]), s) for k in A}, "side") for s in samples]
     shapes = [body_shapes(j) for j in poses]
     kit = spec.get("kit", [])
+    work, help_, work2 = set(info["work"]), set(info.get("help", [])), set(info.get("work2", []))
 
-    # how hard each named muscle is working in each frame (0 to 1): most on the push, a little at the stretch
-    def effort(ph):
-        return {"top": 0.25, "down": 0.55, "bottom": 0.75, "up": 1.0}[ph]
-
-    # ---- layout, in picture pixels (400 x 300): movement on the left, muscle map card on the right ----
-    W, H = 400, 300
-    STAGE = (6, 8, 256, 252)        # x0, y0, x1, y1 for the moving figure
-    CARD = (262, 10, 392, 250)      # muscle map card (kept clear of the Play button, bottom right)
-
+    # ---- frame: everything that appears in any frame ----
     xs, ys = [], [0.0]
     for sh_list in shapes:
-        for _, _, kind, dpath, _ in sh_list:
-            if kind != "fill":
+        for _, nm, kind, dpath, _ in sh_list:
+            if kind != "fill" or (nm == "glute" and "glute" not in work | help_):
                 continue
             nums = [float(v) for v in dpath.replace("M", " ").replace("C", " ").replace("L", " ").replace("Z", " ").split()]
             xs += nums[0::2]
             ys += [-v for v in nums[1::2]]
     for j in poses:
         for g in kit:
-            if g["t"] == "dumbbell":
-                c = mp.pt(g["at"], j)
-                xs += [c[0] - 15, c[0] + 11]
-                ys += [c[1] - 11, c[1] + 13]
-            elif g["t"] == "rect":
-                x, y = mp.place(g["at"], j)
-                for p in [(0, 0), (g["w"], 0), (g["w"], g["h"]), (0, g["h"])]:
-                    q = add((x, y), rot(p, g.get("rot", 0)))
-                    xs.append(q[0])
-                    ys.append(q[1])
-    x0, x1, y0, y1 = min(xs) - 4, max(xs) + 4, min(ys), max(ys) + 4
-    s = min((STAGE[2] - STAGE[0]) / (x1 - x0), (STAGE[3] - STAGE[1]) / (y1 - y0))
-    tx = STAGE[0] + ((STAGE[2] - STAGE[0]) - s * (x1 - x0)) / 2 - s * x0
-    ty = STAGE[3] + s * y0          # floor (y = 0) sits on the bottom of the stage
-    U = 1 / s                       # one picture pixel, in world units
+            for tag, a in mp.kit_shapes(g, j):
+                if tag == "circle":
+                    r = a["r"] + (2 if g["t"] != "dumbbell" else 4)
+                    xs += [a["cx"] - r - 5, a["cx"] + r]
+                    ys += [a["cy"] - r, a["cy"] + r + 3]
+                elif tag == "line":
+                    xs += [a["x1"], a["x2"]]
+                    ys += [a["y1"], a["y2"]]
+                else:
+                    for p in [(0, 0), (a["w"], 0), (a["w"], a["h"]), (0, a["h"])]:
+                        q = add((a["x"], a["y"]), rot(p, a["rot"]))
+                        xs.append(q[0])
+                        ys.append(q[1])
+    floor = spec.get("floor", True)
+    if not floor:
+        ys.remove(0.0)
+    s, tx, ty, (x0, x1) = fit(xs, ys, floor)
+    U = 1 / s
 
-    def colours(role):
-        if role.startswith("muscle:") or role.startswith("fibre:"):
-            m = role.split(":")[1]
-            if m in info["work"]:
-                return ("work", WORK, WORK_HI)
-            if m in info["help"]:
-                return ("help", HELP, HELP_HI)
+    def colours(nm, role):
+        m = role.split(":")[1] if role.startswith(("muscle:", "fibre:")) else LINE_OF.get(nm, nm)
+        if m in work:
+            return ("work", WORK, WORK_HI)
+        if m in work2:
+            return ("work", WORK_SOFT, WORK_HI)
+        if m in help_:
+            return ("help", HELP, HELP_HI)
+        if role.startswith("muscle:"):
             return ("base", BODY, BODY_HI)
-        return {"base": ("base", BODY, BODY_HI), "base_hi": ("base", "#835b5b", BODY_HI), "tendon": ("tendon", TENDON, TENDON_LINE), "fibre": ("fibre", FIBRE, FIBRE), "far": ("far", FAR_BODY, FAR_BODY),
-                "shorts": ("shorts", SHORTS, SHORTS_EDGE), "shoe": ("shoe", SHOE, "#2c2e36"), "detail": ("detail", BODY_LINE, BODY_LINE), "tendon_line": ("tendon_line", TENDON, TENDON),
-                "sole": ("sole", SOLE, SOLE)}[role]
-
-    def anim(attr, values):
-        if len(set(values)) == 1:
-            return ""
-        return f'<animate attributeName="{attr}" values="{";".join(values)}" keyTimes="{keys}" dur="{dur}" repeatCount="indefinite"/>'
+        if role.startswith("fibre:"):
+            return ("fibre", FIBRE, FIBRE)
+        return {"base": ("base", BODY, BODY_HI), "base_hi": ("base", "#835b5b", BODY_HI), "far": ("far", FAR_BODY, FAR_BODY),
+                "tendon": ("tendon", TENDON, TENDON_LINE), "fibre": ("fibre", FIBRE, FIBRE),
+                "shorts": ("shorts", SHORTS, SHORTS_EDGE), "shoe": ("shoe", SHOE, "#2c2e36"), "detail": ("detail", BODY_LINE, BODY_LINE),
+                "tendon_line": ("tendon_line", TENDON, TENDON), "sole": ("sole", SOLE, SOLE)}[role]
 
     def shape_svg(idx, animate, glow_layer=False):
         parts = []
         base = shapes[idx[0]]
+        glow_vals = P.glow_values()
         for si, (layer, nm, kind, dpath, role) in enumerate(base):
-            kind_c, fill, hi = colours(role)
+            if nm in ("glute", "glute_line") and "glute" not in work | help_:
+                parts.append("")
+                continue
+            kind_c, fill, hi = colours(nm, role)
             series = [shapes[i][si][3] for i in idx] if animate else [dpath]
-            a = anim("d", series) if animate else ""
+            a = P.anim("d", series) if animate else ""
             if glow_layer:
                 if kind_c not in ("work", "help") or kind != "fill":
                     continue
-                op = [f1((0.3 if kind_c == "help" else 0.8) * effort(phase[i]) + 0.05) for i in idx] if animate else ["0.6"]
-                parts.append(f'<path d="{dpath}" fill="{fill}" opacity="{op[0]}" filter="url(#glow)">{a}{anim("opacity", op) if animate else ""}</path>')
+                k = 0.3 if kind_c == "help" else 0.8
+                if animate and glow_vals:
+                    op = [f1(k * EFFORT[phase[i]] + 0.05) for i in idx]
+                    oa = P.anim("opacity", op)
+                elif animate:
+                    op, oa = ["0.6"], '<animate attributeName="opacity" values="0.35;0.75;0.35" dur="3s" repeatCount="indefinite"/>'
+                else:
+                    op, oa = ["0.6"], ""
+                parts.append(f'<path d="{dpath}" fill="{fill}" opacity="{op[0]}" filter="url(#glow)">{a}{oa}</path>')
                 continue
             if kind == "line":
                 col = {"work": "#5a0d16", "help": "#6b3d05", "fibre": FIBRE, "tendon_line": TENDON, "sole": SOLE}.get(kind_c, BODY_LINE)
@@ -495,68 +680,89 @@ def build(slug, name):
                 stroke = BODY_LINE if kind_c in ("base", "work", "help", "far") else hi
                 if kind_c == "tendon":
                     stroke = TENDON_LINE
-                fill = SHADE.get(fill, fill)
-                parts.append(f'<path d="{dpath}" fill="{fill}" stroke="{stroke}" stroke-width="0.9" stroke-linejoin="round">{a}</path>')
+                parts.append(f'<path d="{dpath}" fill="{SHADE.get(fill, fill)}" stroke="{stroke}" stroke-width="0.9" stroke-linejoin="round">{a}</path>')
         return parts
+
+    def moving_group(inner, cs, animate):
+        """Wrap kit drawn at cs[0] so it follows cs in every frame."""
+        if not animate or max(abs(c[0] - cs[0][0]) + abs(c[1] - cs[0][1]) for c in cs) < 0.05:
+            return inner
+        moves = ";".join(f"{f1(c[0] - cs[0][0])} {f1(-(c[1] - cs[0][1]))}" for c in cs)
+        return (f'<g>{inner}<animateTransform attributeName="transform" type="translate" values="{moves}" '
+                f'keyTimes="{P.keys}" dur="{P.dur}" repeatCount="indefinite"/></g>')
 
     def kit_layer(idx, animate, front):
         parts = []
-        j0 = poses[idx[0]]
+        frames = [poses[i] for i in idx]
         for g in kit:
-            is_db = g["t"] == "dumbbell"
-            if is_db != front:
+            if mp.in_front(g) != front:
                 continue
-            if is_db:
+            t = g["t"]
+            if t in ("dumbbell", "plate", "handle", "bar", "roller"):
+                cs = [mp.pt(g["at"], j) for j in frames]
+                if t == "dumbbell" and g["at"] == "hand" and "hand2" in frames[0] and not front:
+                    pass
+                parts.append(moving_group(round_kit(t, cs[0][0], -cs[0][1], r=g.get("r")), cs, animate))
+            elif t in ("link", "cable"):
+                ends = [(mp.pt(g["from"], j), mp.pt(g["to"], j)) for j in frames]
+                (a0, b0) = ends[0]
+                anims = ""
                 if animate:
-                    cs = [mp.pt(g["at"], poses[i]) for i in idx]
-                    c0 = cs[0]
-                    moves = ";".join(f"{f1(c[0] - c0[0])} {f1(-(c[1] - c0[1]))}" for c in cs)
-                    inner = "".join(dumbbell_parts(c0))
-                    parts.append(f'<g>{inner}<animateTransform attributeName="transform" type="translate" values="{moves}" '
-                                 f'keyTimes="{keys}" dur="{dur}" repeatCount="indefinite"/></g>')
+                    for k, get in (("x1", lambda e: e[0][0]), ("y1", lambda e: -e[0][1]), ("x2", lambda e: e[1][0]), ("y2", lambda e: -e[1][1])):
+                        vals = [get(e) for e in ends]
+                        if max(vals) - min(vals) > 0.05:
+                            anims += P.anim(k, [f1(v) for v in vals])
+                if t == "cable":
+                    parts.append(f'<line x1="{f1(a0[0])}" y1="{f1(-a0[1])}" x2="{f1(b0[0])}" y2="{f1(-b0[1])}" stroke="{STEEL}" '
+                                 f'stroke-width="1.3" stroke-linecap="round">{anims}</line>'
+                                 f'<circle cx="{f1(b0[0])}" cy="{f1(-b0[1])}" r="4.6" fill="{PAD}" stroke="{STEEL}" stroke-width="1.6"/>')
                 else:
-                    parts.append("".join(dumbbell_parts(mp.pt(g["at"], j0))))
-            else:
-                parts.append(kit_svg(g, j0))
+                    parts.append(f'<line x1="{f1(a0[0])}" y1="{f1(-a0[1])}" x2="{f1(b0[0])}" y2="{f1(-b0[1])}" stroke="{FRAME}" '
+                                 f'stroke-width="{f1(g.get("w", 4))}" stroke-linecap="round">{anims}</line>')
+            elif t == "rect":
+                cs = [mp.place(g["at"], j) for j in frames]
+                inner = rect_svg(0, 0, g["w"], g["h"], g.get("rot", 0))
+                if animate and max(abs(c[0] - cs[0][0]) + abs(c[1] - cs[0][1]) for c in cs) > 0.05:
+                    moves = ";".join(f"{f1(c[0])} {f1(-c[1])}" for c in cs)
+                    parts.append(f'<g transform="translate({f1(cs[0][0])} {f1(-cs[0][1])})">{inner}<animateTransform attributeName="transform" '
+                                 f'type="translate" values="{moves}" keyTimes="{P.keys}" dur="{P.dur}" repeatCount="indefinite"/></g>')
+                else:
+                    parts.append(f'<g transform="translate({f1(cs[0][0])} {f1(-cs[0][1])})">{inner}</g>')
+        # far dumbbell in the far hand, behind the body
+        if not front and "hand2" in frames[0]:
+            for g in kit:
+                if g["t"] == "dumbbell" and g["at"] == "hand":
+                    cs = [j["hand2"] for j in frames]
+                    parts.append(f'<g opacity="0.7">{moving_group(round_kit("dumbbell", cs[0][0], -cs[0][1], far=True), cs, animate)}</g>')
         return parts
 
-    def far_dumbbell(idx, animate):
-        if "hand2" not in poses[0]:
-            return []
-        cs = [poses[i]["hand2"] for i in idx]
-        c0 = cs[0]
-        inner = "".join(dumbbell_parts(c0, far=True))
-        if not animate:
-            return [f'<g opacity="0.7">{inner}</g>']
-        moves = ";".join(f"{f1(c[0] - c0[0])} {f1(-(c[1] - c0[1]))}" for c in cs)
-        return [f'<g opacity="0.7">{inner}<animateTransform attributeName="transform" type="translate" values="{moves}" '
-                f'keyTimes="{keys}" dur="{dur}" repeatCount="indefinite"/></g>']
-
     def scene(idx, animate):
-        order = ["far", "torso", "head", "leg", "shorts", "arm"]
+        order = ["far", "torso", "head", "leg", "shorts", "glute", "arm"]
         body = shape_svg(idx, animate)
         by_layer = {k: [] for k in order}
-        for (layer, *_), svg in zip([s_ for s_ in shapes[idx[0]]], body):
+        for (layer, *_), svg in zip(shapes[idx[0]], body):
             by_layer[layer].append(svg)
         glow = shape_svg(idx, animate, glow_layer=True)
-        return ("".join(kit_layer(idx, animate, False)) + "".join(far_dumbbell(idx, animate)) + "".join(by_layer["far"]) +
-                "".join(by_layer["torso"]) + "".join(by_layer["head"]) + "".join(by_layer["leg"]) + "".join(by_layer["shorts"]) +
-                "".join(by_layer["arm"]) + f'<g style="mix-blend-mode:screen">{"".join(glow)}</g>' +
-                "".join(kit_layer(idx, animate, True)))
+        return ("".join(kit_layer(idx, animate, False)) + "".join("".join(by_layer[k]) for k in order) +
+                f'<g style="mix-blend-mode:screen">{"".join(glow)}</g>' + "".join(kit_layer(idx, animate, True)))
 
-    # dashed track of the dumbbell (where it should travel)
-    track_pts = [mp.pt("hand", j) for j in poses[2:2 + s_ab + 1]]
-    track = (f'<path d="{polyline(track_pts)}" fill="none" stroke="{MUTED}" stroke-width="{f1(1.1 * U)}" '
-             f'stroke-dasharray="{f1(3 * U)} {f1(3 * U)}" opacity="0.55"/>')
+    # dashed track of the hand (where the weight should travel)
+    track = ""
+    if not spec.get("hold") and info.get("track", True):
+        b_i = samples.index(1.0)
+        track_pts = [mp.pt("hand", j) for j in poses[1:b_i + 1]]
+        if length(sub(track_pts[0], track_pts[-1])) > 6:
+            track = (f'<path d="{polyline(track_pts)}" fill="none" stroke="{MUTED}" stroke-width="{f1(1.1 * U)}" '
+                     f'stroke-dasharray="{f1(3 * U)} {f1(3 * U)}" opacity="0.5"/>')
 
-    # bench angle: an arc from flat up to the back pad, so the most important setup point is visible
+    # setup angle marker (incline bench)
     angle_svg = ""
     if info.get("angle"):
         ang = info["angle"]
         pad = next(g for g in kit if g["t"] == "rect" and g.get("rot"))
         at = mp.place(pad["at"], poses[0])
         rr = math.radians(pad["rot"])
-        vx, vy = at[0] - pad["h"] * math.sin(rr), at[1] + pad["h"] * math.cos(rr)   # underside of the pad, seat end
+        vx, vy = at[0] - pad["h"] * math.sin(rr), at[1] + pad["h"] * math.cos(rr)
         r = 30
         p1 = (vx - r, vy)
         p2 = (vx - r * math.cos(math.radians(ang)), vy + r * math.sin(math.radians(ang)))
@@ -566,96 +772,167 @@ def build(slug, name):
                      f'<text x="{f1(lab[0])}" y="{f1(-lab[1] + 2 * U)}" font-size="{f1(11 * U)}" font-weight="700" fill="{TEXT}" '
                      f'text-anchor="middle">{ang}°</text>')
 
-    # ---- muscle map card ----
-    roles = {}
-    for grp, role in info["map"].items():
-        for nm in fm.GROUPS[grp]:
-            roles[nm] = role
-    map_cols = {"work": WORK, "work2": WORK_SOFT, "help": HELP}
-    map_fill = {k: SHADE[v] for k, v in map_cols.items()}
-
-    def map_anim(animate):
-        def f(role):
-            if not animate:
-                return ""
-            vals = [f1(0.15 + 0.75 * effort(phase[i])) for i in range(len(phase))]
-            return anim("opacity", vals)
-        return f
-
-    cx0, cy0, cx1, cy1 = CARD
-    crop0, crop1 = info.get("map_crop", (0, 205))   # which part of the 200-tall map to show
-    mh = 164                                    # map height in pixels
-    msc = min(mh / (crop1 - crop0), (cx1 - cx0 - 16) / 82)
-    mx = (cx0 + cx1) / 2 - 50 * msc
-    my = cy0 + 8 - crop0 * msc
-
-    def map_body(animate):
-        mdefs, mbody = fm.front_map(roles, map_cols, map_anim(animate), "mglow", map_fill, SHADE.get(fm.BASE_SHADE, fm.BASE))
-        return f"<defs>{mdefs}</defs>{mbody}"
-
-    def card(animate):
-        legend = []
-        ly = cy0 + 8 + mh + 22
-        for k, (dot, label, bold) in enumerate(info["legend"]):
-            col = {"work": WORK, "help": HELP}[dot]
-            yy = ly + k * 17
-            legend.append(f'<circle cx="{f1(cx0 + 14)}" cy="{f1(yy - 4)}" r="4.6" fill="{col}"/>'
-                          f'<text x="{f1(cx0 + 24)}" y="{f1(yy)}" font-size="12" fill="{TEXT if bold else MUTED}" '
-                          f'font-weight="{700 if bold else 400}">{label}</text>')
-        return (f'<rect x="{cx0}" y="{cy0}" width="{cx1 - cx0}" height="{cy1 - cy0}" rx="12" fill="#1f1f27" stroke="#2c2c36"/>'
-                f'<clipPath id="mclip"><rect x="{cx0 + 1}" y="{cy0 + 1}" width="{cx1 - cx0 - 2}" height="{f1(mh + 10)}" rx="11"/></clipPath>'
-                f'<g clip-path="url(#mclip)"><g transform="translate({f1(mx)} {f1(my)}) scale({round(msc, 4)})">'
-                f'{map_body(animate)}</g>'
-                f'<rect x="{cx0}" y="{f1(cy0 + mh - 14)}" width="{cx1 - cx0}" height="26" fill="url(#fade)"/></g>' + "".join(legend))
-
-    # ---- caption, bottom left: what to do in this part of the rep ----
-    cap_x, cap_y = 14, 284
-    cap_lines = [("down", info["down"], info["down2"]), ("bottom", info["bottom"], ""), ("up", info["up"], ""),
-                 ("top", info["top"], "")]
-
-    def caption(animate):
-        out = []
-        for ph, text, text2 in cap_lines:
-            vis = [("1" if phase[i] == ph else "0") for i in range(len(phase))]
-            op_anim = (f'<animate attributeName="opacity" values="{";".join(vis)}" keyTimes="{keys}" dur="{dur}" '
-                       f'repeatCount="indefinite" calcMode="discrete"/>') if animate else ""
-            start = vis[0] if animate else ("1" if ph == "bottom" else "0")
-            out.append(f'<g opacity="{start}">{op_anim}<text x="{cap_x}" y="{cap_y}" font-size="14" '
-                       f'font-weight="700" fill="{TEXT}">{text}</text>'
-                       + (f'<text x="{cap_x}" y="{cap_y - 17}" font-size="12" fill="{MUTED}">{text2}</text>' if text2 else "")
-                       + "</g>")
-        return "".join(out)
-
-    defs = (f'<defs>{shade_defs()}<filter id="glow" x="-50%" y="-50%" width="200%" height="200%">'
-            f'<feGaussianBlur stdDeviation="{f1(3.2 * U)}"/></filter>'
-            f'<filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>'
-            f'<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f1f27" stop-opacity="0"/>'
-            f'<stop offset="1" stop-color="#1f1f27"/></linearGradient>'
-            f'<radialGradient id="spot" cx="32%" cy="48%" r="62%"><stop offset="0" stop-color="#25252d"/>'
-            f'<stop offset="1" stop-color="{BG}"/></radialGradient></defs>')
-    floor_y = ty
-    bg = (f'<rect width="{W}" height="{H}" fill="url(#spot)"/>'
-          f'<line x1="0" y1="{f1(floor_y)}" x2="{STAGE[2]}" y2="{f1(floor_y)}" stroke="#2c2c34" stroke-width="2"/>')
+    floor_y = ty if floor else None
+    shadow = (f'<ellipse cx="{f1(tx + s * (x0 + x1) / 2)}" cy="{f1(ty + 1)}" rx="{f1(s * (x1 - x0) * 0.36)}" ry="3" fill="#000" opacity="0.35"/>'
+              if floor else "")
     world = lambda inner: f'<g transform="translate({f1(tx)} {f1(ty)}) scale({round(s, 4)})">{inner}</g>'  # noqa: E731
-    shadow = f'<ellipse cx="{f1(tx + s * (x0 + x1) / 2)}" cy="{f1(floor_y + 1)}" rx="{f1(s * (x1 - x0) * 0.36)}" ry="3" fill="#000" opacity="0.35"/>'
-    head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
-            f'aria-label="{name}: how it moves and which muscles work" font-family="Instrument Sans, Helvetica, Arial, sans-serif">'
-            f'<title>{name}</title>{defs}{bg}{shadow}')
+    head = P.head(U, floor_y) + shadow
     all_idx = list(range(len(samples)))
-    moving = head + world(track + scene(all_idx, True) + angle_svg) + card(True) + caption(True) + "</svg>"
-    bottom = samples.index(1.0)
-    still = head + world(track + scene([bottom], False) + angle_svg) + card(False) + caption(False) + "</svg>"
+    moving = head + world(track + scene(all_idx, True) + angle_svg) + P.card(True) + P.caption(True) + "</svg>"
+    show = samples.index(1.0) if not spec.get("hold") else 0
+    still = head + world(track + scene([show], False) + angle_svg) + P.card(False) + P.caption(False) + "</svg>"
     return moving, still
+
+
+def build_flat(slug, name):
+    """Front or back view (lateral raise, cable fly, rear delt fly): the muscle map figure itself moves its arms."""
+    P = Pic(slug, name)
+    spec, info = P.spec, P.info
+    view = info.get("view", "front")
+    A, B = spec["a"], spec["b"]
+    poses = [mp.solve({k: lerp(A[k], B.get(k, A[k]), s) for k in A}, "front") for s in P.samples]
+    rest = math.degrees(math.atan2(fm.HAND_REST[1] - fm.SHOULDER_PIVOT[1], fm.HAND_REST[0] - fm.SHOULDER_PIVOT[0]))
+
+    def arm_angle(j):
+        v = sub(j["ha-1"], j["sh-1"])
+        a = math.degrees(math.atan2(-v[1], v[0])) - rest
+        return (a + 180) % 360 - 180
+
+    # turn the arm smoothly from where it is in pose a to pose b (going via the hand positions makes it jump)
+    a_a = info.get("angle_a", arm_angle(poses[0]))
+    a_b = info.get("angle_b", arm_angle(poses[P.samples.index(1.0)]))
+    angles = [a_a + (a_b - a_a) * s for s in P.samples]
+    delt_k = info.get("delt_follow", 0.35)
+    px, py = fm.SHOULDER_PIVOT
+    arm_anim = (
+        f'<animateTransform attributeName="transform" type="rotate" values="{";".join(f"{f1(a)} {px} {py}" for a in angles)}" '
+        f'keyTimes="{P.keys}" dur="{P.dur}" repeatCount="indefinite"/>')
+    delt_anim = (f'<animateTransform attributeName="transform" type="rotate" '
+                 f'values="{";".join(f"{f1(a * delt_k)} {px} {py - 6}" for a in angles)}" '
+                 f'keyTimes="{P.keys}" dur="{P.dur}" repeatCount="indefinite"/>')
+    hx, hy = fm.HAND_REST
+    held = ""
+    if info.get("held") == "dumbbell":
+        held = round_kit("dumbbell", hx, hy + 3)
+    elif info.get("held") == "handle":
+        held = round_kit("handle", hx, hy + 2)
+
+    roles = {}
+    for grp, role in info["figure"].items():
+        for nm in fm.GROUPS[view][grp]:
+            roles[nm] = role
+    cols = {"work": WORK, "work2": WORK_SOFT, "help": HELP}
+    fills = {k: SHADE[v] for k, v in cols.items()}
+
+    # cables: from each hand to a pulley (map units). Hands per frame, both sides.
+    pulleys = info.get("pulleys")  # [(x, y) for the left-hand cable]; the right one is mirrored
+    hands = [fm.arm_hand(a) for a in angles]
+
+    def figure(idx, animate):
+        behind = view == "back"
+        if animate:
+            arm = {"anim": arm_anim, "delt": delt_anim, "held": held, "behind": behind}
+        else:  # still: the arm where it is in this frame
+            a0 = angles[idx[0]]
+            arm = {"held": held, "behind": behind, "attr": f' transform="rotate({f1(a0)} {px} {py})"',
+                   "delt_attr": f' transform="rotate({f1(a0 * delt_k)} {px} {py - 6})"'}
+        return fm.body_map(view, roles, cols, P.map_anim(animate), "glow2", fills, SHADE.get(fm.BASE_SHADE, fm.BASE), arm=arm)
+
+    def cables(idx, animate):
+        if not pulleys:
+            return ""
+        out = []
+        (qx, qy), cross = pulleys, info.get("cross", False)
+        for side in (1, -1):
+            pts = []
+            for i in idx:
+                h = hands[i]
+                hxx = h[0] if side == 1 else 100 - h[0]
+                pts.append((hxx, h[1]))
+            # pulley on the same side, or the other side when the cables cross (rear delt fly)
+            pxx = qx if (side == 1) != cross else 100 - qx
+            a0 = pts[0]
+            anims = ""
+            if animate:
+                anims = P.anim("x1", [f1(p[0]) for p in pts]) + P.anim("y1", [f1(p[1]) for p in pts])
+            out.append(f'<line x1="{f1(a0[0])}" y1="{f1(a0[1])}" x2="{f1(pxx)}" y2="{f1(qy)}" stroke="{STEEL}" stroke-width="1.1" '
+                       f'stroke-linecap="round">{anims}</line>'
+                       f'<circle cx="{f1(pxx)}" cy="{f1(qy)}" r="4.4" fill="{PAD}" stroke="{STEEL}" stroke-width="1.4"/>')
+        posts = "".join(f'<line x1="{f1(x)}" y1="{f1(qy - 10)}" x2="{f1(x)}" y2="200" stroke="{FRAME}" stroke-width="4" stroke-linecap="round"/>'
+                        for x in (qx - 6, 106 - qx))
+        return posts, "".join(out)
+
+    # how big: arms at their widest
+    xs, ys = [0, 100], [0, 200]
+    for h in hands:
+        xs += [h[0] - 12, 100 - h[0] + 12]
+        ys += [h[1] - 12, h[1] + 12]
+    if pulleys:
+        xs += [pulleys[0] - 10, 110 - pulleys[0]]
+        ys += [pulleys[1] - 14]
+    # map units are y down; fit() wants y up, so flip
+    s, tx, ty, (x0, x1) = fit(xs, [200 - y for y in ys], True)
+    U = 1 / s
+    world = lambda inner: f'<g transform="translate({f1(tx)} {f1(ty - 200 * s)}) scale({round(s, 4)})">{inner}</g>'  # noqa: E731
+    shadow = f'<ellipse cx="{f1(tx + 50 * s)}" cy="{f1(ty + 1)}" rx="{f1(30 * s)}" ry="3" fill="#000" opacity="0.35"/>'
+    head = P.head(U, ty) + shadow
+    all_idx = list(range(len(P.samples)))
+    show = P.samples.index(1.0)
+
+    def assemble(idx, animate):
+        mdefs, mbody = figure(idx, animate)
+        cab = cables(idx, animate)
+        posts, lines = cab if cab else ("", "")
+        behind = info.get("cables_behind", False)
+        inner = f"<defs>{mdefs}</defs>{posts}" + (lines + mbody if behind else mbody + lines)
+        return world(inner)
+
+    moving = head + assemble(all_idx, True) + P.card(True, with_map=False) + P.caption(True) + "</svg>"
+    still = head + assemble([show], False) + P.card(False, with_map=False) + P.caption(False) + "</svg>"
+    # the glow filter for the figure is in map units
+    moving = moving.replace("</defs>", '<filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>', 1)
+    still = still.replace("</defs>", '<filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>', 1)
+    return moving, still
+
+
+def embed_font(svg):
+    """Pictures load as <img>, which can't use the page's fonts, so each file carries a tiny Instrument Sans
+    (only the letters it uses). Same look on every phone. Font licence: src/assets/pdf/OFL.txt."""
+    import base64
+    import io
+    import re
+    from fontTools import subset
+    from fontTools.ttLib import TTFont
+    texts = re.findall(r"<text[^>]*>([^<]*)</text>", svg)
+    chars = set("".join(texts).replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")) | {" "}
+    faces = []
+    for weight, fname in ((400, "InstrumentSans-Regular.ttf"), (700, "InstrumentSans-Bold.ttf")):
+        f = TTFont(os.path.join(ROOT, "src", "assets", "pdf", fname))
+        opts = subset.Options()
+        opts.flavor = "woff2"
+        opts.layout_features = ["kern"]
+        opts.name_IDs = []
+        sub = subset.Subsetter(opts)
+        sub.populate(text="".join(sorted(chars)))
+        sub.subset(f)
+        buf = io.BytesIO()
+        f.flavor = "woff2"
+        f.save(buf)
+        faces.append(f"@font-face{{font-family:IS;font-weight:{weight};src:url(data:font/woff2;base64,"
+                     f"{base64.b64encode(buf.getvalue()).decode()}) format('woff2')}}")
+    svg = svg.replace('font-family="Instrument Sans, Helvetica, Arial, sans-serif">',
+                      'font-family="IS, Helvetica, Arial, sans-serif">', 1)
+    return svg.replace("<defs>", f"<style>{''.join(faces)}</style><defs>", 1)
 
 
 def main():
     data = json.load(open(os.path.join(ROOT, "src", "data", "exercises.json"), encoding="utf-8"))
     names = {e["slug"]: e["name"] for e in data}
     want = sys.argv[1:] or sorted(MUSCLES)
-    out_dir = os.path.join(ROOT, "public", "exercises", "v2")
+    out_dir = os.path.join(ROOT, "public", "exercises")
     os.makedirs(out_dir, exist_ok=True)
     for slug in want:
-        moving, still = build(slug, names[slug])
+        moving, still = (embed_font(x) for x in build(slug, names[slug]))
         for nm, svg in ((slug, moving), (slug + "-still", still)):
             with open(os.path.join(out_dir, nm + ".svg"), "w", encoding="utf-8") as f:
                 f.write(svg)

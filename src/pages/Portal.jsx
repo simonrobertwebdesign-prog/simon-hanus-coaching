@@ -143,7 +143,7 @@ export function Portal({ route, session }) {
   const pdfWho = { firstName: (d.client.full_name || "").split(" ")[0], planName: planById(d.client.plan).name };
   // A plan shows as soon as it's approved, even if the other one is still being made.
   if (route === "app-training") return shell("Training", training?.content?.title, !training ? (food ? <PlanSoon kind="training" /> : <Waiting d={d} />) : <TrainingView plan={training} workouts={d.workouts} onLog={setLogDay} reload={reload} />, training && <DownloadPdf kind="training" plan={training} who={pdfWho} />);
-  if (route === "app-food") return shell("Food", food?.content?.title, !food ? (training ? <PlanSoon kind="food" /> : <Waiting d={d} />) : <FoodView plan={food} tier={d.client.plan} />, food && <DownloadPdf kind="food" plan={food} who={pdfWho} />);
+  if (route === "app-food") return shell("Food", food?.content?.title, !food ? (training ? <PlanSoon kind="food" own={isOwnAccount(d.client)} /> : <Waiting d={d} />) : <FoodView plan={food} tier={d.client.plan} />, food && <DownloadPdf kind="food" plan={food} who={pdfWho} />);
   if (route === "app-progress") return shell("Progress", "Everything you log, as charts.", <ProgressView d={d} reload={reload} />);
   if (route === "app-photos")
     return d.minor
@@ -180,7 +180,15 @@ function DownloadPdf({ kind, plan, who }) {
   );
 }
 
-function PlanSoon({ kind }) {
+function PlanSoon({ kind, own }) {
+  if (own && kind === "food")
+    return (
+      <div className="panel">
+        <Empty title="No food plan for now">
+          <p>Your coach has set you up with training only for now. If a food plan is added, it will show here.</p>
+        </Empty>
+      </div>
+    );
   return (
     <div className="panel">
       <Empty title={kind === "food" ? "Your food plan is on its way" : "Your training plan is on its way"}>
@@ -250,7 +258,7 @@ function TodayView({ d, onLog, reload, waiting }) {
         </div>
       )}
       <div className="stats">
-        <div className="stat"><span>Next check-in</span><b>{ck ? relDay(ck.date) : "—"}</b><small>{ck ? fmtDate(ck.date) : planById(d.client.plan).checkinDays ? "Starts with your plans" : "Not on your plan"}</small></div>
+        <div className="stat"><span>Next check-in</span><b>{ck ? relDay(ck.date) : "—"}</b><small>{ck ? fmtDate(ck.date) : isOwnAccount(d.client) ? "None for now" : planById(d.client.plan).checkinDays ? "Starts with your plans" : "Not on your plan"}</small></div>
         <div className="stat"><span>{adh?.fresh ? "Since you started" : "Last 2 weeks"}</span><b>{adh ? (adh.planned ? `${adh.done}/${adh.planned}` : adh.done) : d.workouts.length}</b><small>sessions done</small></div>
         <div className="stat"><span>Bodyweight</span><b>{b ? kg(b.last.value) : "—"}</b><small>{b?.rate != null ? `${b.rate > 0 ? "+" : ""}${b.rate.toFixed(2)} kg a week` : "Add your first weigh-in"}</small></div>
       </div>
@@ -351,11 +359,14 @@ function TrainingView({ plan, workouts, onLog }) {
     <div className="stack" style={{ "--gap": "16px" }}>
       <div className="panel">
         <p>{c.summary}</p>
-        <div className="cols" style={{ "--n": 3, marginTop: 16 }}>
-          <div><div className="small muted">When</div><b>{c.schedule}</b></div>
-          <div><div className="small muted">How hard</div><b>{c.effort}</b></div>
-          <div><div className="small muted">Getting stronger</div><b>{c.progression}</b></div>
-        </div>
+        {(() => {
+          const facts = [["When", c.schedule], ["How hard", c.effort], ["Getting stronger", c.progression]].filter(([, v]) => v);
+          return (
+            <div className="cols" style={{ "--n": facts.length, marginTop: 16 }}>
+              {facts.map(([k, v]) => <div key={k}><div className="small muted">{k}</div><b>{v}</b></div>)}
+            </div>
+          );
+        })()}
       </div>
       <div className="days" role="group" aria-label="Training days">
         {c.days.map((d, k) => (
@@ -732,7 +743,13 @@ function CheckinsView({ d, reload }) {
 
   return (
     <div className="stack" style={{ "--gap": "16px" }}>
-      {!plan.checkinDays ? (
+      {isOwnAccount(d.client) && d.client.status !== "active" ? (
+        <div className="panel">
+          <Empty title="No check-ins for now">
+            <p>Your coach has set you up with training only for now. Log your workouts and they'll see how you're getting on.</p>
+          </Empty>
+        </div>
+      ) : !plan.checkinDays ? (
         <>
           <div className="notice">The one-off plan doesn't include check-ins. Move to monthly coaching any time to get a check-in every 2 weeks.</div>
           <SelfAdjust />

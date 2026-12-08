@@ -17,8 +17,9 @@ If it shows the log-in page, stop and message Simon: "Please log in to the coach
 In the page run `await SHC.todo()`. It returns:
 `checkPayments`, `plansToMake`, `plansToRedo`, `checkinsDue`, `checkinsToRedo`, `waitingForSimon`.
 
-### Simon's own account (`own: true`)
+### No-payment accounts (`own: true`)
 Simon also uses the site as his own client (6 Dec 2026, his words: "i still also want to use my own website ... so i can be like my own client"). His client account is marked `own-account` instead of a Stripe session. For it: **never** look in Stripe (no payment, Monday or before-check-in checks), never draft a plan unless he asks in chat, and give no friend codes. Do his check-ins like any Premium client's (he chose that), and redo anything he sends back. `SHC.todo()` already leaves him out of the payment and new-plan lists.
+
 
 ## 3. Payments
 Payments are **real** since 29 Nov 2026 (live Stripe account **Simon Hanus Coaching**, `acct_1UegDPB01btJOCnt`). The Stripe connector only reaches the test sandbox, so check real payments in the Claude app's built-in browser:

@@ -13,7 +13,7 @@ export function installAgent() {
     version: 1,
     help() {
       return {
-        "todo()": "Everything that needs doing today, grouped. payingMonthly lists Monthly/Premium clients whose Stripe subscription should still be active. giftsDue lists clients who have earned a friend code (Simon gives it in Approvals); giftCodesLeft is how many unused codes are left. codeUsesToConfirm: new clients who came through a friend's link; check their Stripe payment shows the 15% off, then recordGiftUse. rewardsDue: clients whose friends joined; Simon adds that % off their next payment in Stripe himself. Items marked own: true are Simon's own client account: no Stripe checks, no plans unless he asks (runbook section 2).",
+        "todo()": "Everything that needs doing today, grouped. payingMonthly lists Monthly/Premium clients whose Stripe subscription should still be active. giftsDue lists clients who have earned a friend code (Simon gives it in Approvals); giftCodesLeft is how many unused codes are left. codeUsesToConfirm: new clients who came through a friend's link; check their Stripe payment shows the 15% off, then recordGiftUse. rewardsDue: clients whose friends joined; Simon adds that % off their next payment in Stripe himself. Items marked own: true are no-payment accounts (Simon's own, his mum's and brother's): no Stripe checks, no plans unless he asks (runbook section 2).",
         "recordGiftUse(code, friendClientId)": "After seeing in Stripe that a new client paid with a friend code (also when they typed the code in themselves). Max 3 friends per code.",
         "client(id)": "All data for one client, plus a summary for check-ins and a starting point (maintenance guess, tracked numbers, protein) for new plans.",
         "confirmPayment(id, stripeSessionId)": "After checking the payment in Stripe.",
@@ -37,7 +37,8 @@ export function installAgent() {
       for (const c of clients) {
         const own = isOwnAccount(c);
         const short = { id: c.id, name: c.full_name, email: c.email, plan: c.plan, flags: c.flags, ...(own ? { own: true } : {}) };
-        // Simon's own account: no Stripe checks and no plans drafted unless he asks. Check-ins and sent-back plans still count.
+        // No-payment accounts (Simon's own, his mum's and brother's): no Stripe checks and no plans drafted unless he asks.
+        // Check-ins (once both plans are live) and sent-back plans still count.
         if (own) {
           const b = await api.bundle(c.id);
           if (c.status === "active" && planById(c.plan).checkinDays) {

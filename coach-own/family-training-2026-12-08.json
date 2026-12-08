@@ -1,0 +1,187 @@
+{
+  "title": "Home full body: 3 days a week",
+  "summary": "The same workout three times a week at home, with a pull-up bar and dumbbells. 2 sets of everything.",
+  "schedule": "Monday, Wednesday and Friday. Rest on the other days.",
+  "days": [
+    {
+      "name": "Monday",
+      "focus": "Full body",
+      "exercises": [
+        {
+          "name": "Goblet squat",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "2 min"
+        },
+        {
+          "name": "Pull-ups",
+          "sets": 2,
+          "reps": "4-10",
+          "rest": "2 min"
+        },
+        {
+          "name": "Dumbbell Romanian deadlift",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "2 min"
+        },
+        {
+          "name": "Push-ups",
+          "sets": 2,
+          "reps": "6-15",
+          "rest": "1.5 min"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 2,
+          "reps": "10-12 each arm",
+          "rest": "1.5 min"
+        },
+        {
+          "name": "Lateral raises",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "1 min"
+        },
+        {
+          "name": "Dumbbell curls",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1 min"
+        },
+        {
+          "name": "Overhead triceps extension",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1 min"
+        },
+        {
+          "name": "Plank",
+          "sets": 2,
+          "reps": "20-40 sec hold",
+          "rest": "1 min"
+        }
+      ]
+    },
+    {
+      "name": "Wednesday",
+      "focus": "Full body",
+      "exercises": [
+        {
+          "name": "Goblet squat",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "2 min"
+        },
+        {
+          "name": "Pull-ups",
+          "sets": 2,
+          "reps": "4-10",
+          "rest": "2 min"
+        },
+        {
+          "name": "Dumbbell Romanian deadlift",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "2 min"
+        },
+        {
+          "name": "Push-ups",
+          "sets": 2,
+          "reps": "6-15",
+          "rest": "1.5 min"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 2,
+          "reps": "10-12 each arm",
+          "rest": "1.5 min"
+        },
+        {
+          "name": "Lateral raises",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "1 min"
+        },
+        {
+          "name": "Dumbbell curls",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1 min"
+        },
+        {
+          "name": "Overhead triceps extension",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1 min"
+        },
+        {
+          "name": "Plank",
+          "sets": 2,
+          "reps": "20-40 sec hold",
+          "rest": "1 min"
+        }
+      ]
+    },
+    {
+      "name": "Friday",
+      "focus": "Full body",
+      "exercises": [
+        {
+          "name": "Goblet squat",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "2 min"
+        },
+        {
+          "name": "Pull-ups",
+          "sets": 2,
+          "reps": "4-10",
+          "rest": "2 min"
+        },
+        {
+          "name": "Dumbbell Romanian deadlift",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "2 min"
+        },
+        {
+          "name": "Push-ups",
+          "sets": 2,
+          "reps": "6-15",
+          "rest": "1.5 min"
+        },
+        {
+          "name": "One-arm dumbbell row",
+          "sets": 2,
+          "reps": "10-12 each arm",
+          "rest": "1.5 min"
+        },
+        {
+          "name": "Lateral raises",
+          "sets": 2,
+          "reps": "12-15",
+          "rest": "1 min"
+        },
+        {
+          "name": "Dumbbell curls",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1 min"
+        },
+        {
+          "name": "Overhead triceps extension",
+          "sets": 2,
+          "reps": "8-12",
+          "rest": "1 min"
+        },
+        {
+          "name": "Plank",
+          "sets": 2,
+          "reps": "20-40 sec hold",
+          "rest": "1 min"
+        }
+      ]
+    }
+  ]
+}

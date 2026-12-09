@@ -452,8 +452,11 @@ function FoodPreview({ c }) {
       <div>
         {c.meals.map((m) => (
           <div className="meal" key={m.name}>
-            <b>{m.name}</b>
-            <ul>{m.items.map((it, i) => <li key={i}><span>{it.food}</span><span>{it.amount}</span></li>)}</ul>
+            <b>{m.name}{m.group && <span className="small muted" style={{ display: "block", fontWeight: 400 }}>{m.group}</span>}</b>
+            <div>
+              <ul>{m.items.map((it, i) => <li key={i}><span>{it.food}</span><span>{it.amount}</span></li>)}</ul>
+              {m.note && <p className="small muted" style={{ marginTop: 8 }}>{m.note}</p>}
+            </div>
           </div>
         ))}
       </div>

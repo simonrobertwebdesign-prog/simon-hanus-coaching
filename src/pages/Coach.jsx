@@ -402,7 +402,11 @@ function TrainingPreview({ c }) {
       <div>
         <h2 data-h="3">{c.title}</h2>
         <p className="muted" style={{ marginTop: 4 }}>{c.summary}</p>
-        <p className="small" style={{ marginTop: 6 }}><b>When:</b> {c.schedule}. <b>Effort:</b> {c.effort}</p>
+        <p className="small" style={{ marginTop: 6 }}>
+          {[["When", c.schedule], ["Effort", c.effort]].filter(([, v]) => v).map(([k, v]) => (
+            <span key={k}><b>{k}:</b> {v.replace(/\.$/, "")}. </span>
+          ))}
+        </p>
         {c.progression && <p className="small" style={{ marginTop: 4 }}><b>Progress:</b> {c.progression}</p>}
       </div>
       <div className="cols" style={{ "--n": Math.min(3, c.days.length) }}>

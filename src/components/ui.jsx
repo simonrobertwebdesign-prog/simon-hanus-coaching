@@ -24,13 +24,15 @@ export function PlanChip({ plan }) {
 
 // A form row. Single inputs sit inside a <label>; groups of buttons get a
 // labelled group instead, so the label doesn't attach to the first button.
-export function Field({ label, hint, error, children, group }) {
+// optional: a small "Optional" line under the question, so people know they can skip it (Simon, 9 Dec 2026).
+export function Field({ label, hint, error, children, group, optional }) {
   const isGroup = group || children?.type === Choices || children?.type === Seg || children?.type === "div";
   const inner = (
     <>
       <span>{label}</span>
       {children}
       {hint && !error && <small>{hint}</small>}
+      {optional && !error && <small className="opt">Optional</small>}
       {error && <span className="err-text">{error}</span>}
     </>
   );

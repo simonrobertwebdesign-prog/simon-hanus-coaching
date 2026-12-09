@@ -88,6 +88,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 h1 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); }
 h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); }
+/* Headings wrap into even lines, never leaving one short word (or letter) on its own (Simon, 9 Dec). */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 h3 { font-size: 1.35rem; line-height: 1.1; letter-spacing: -0.015em; }
 h4 { margin: 0; font-size: 1rem; font-weight: 700; }
 p { margin: 0; }
@@ -301,6 +304,7 @@ p { margin: 0; }
 .field { display: grid; gap: 6px; }
 .field > span { font-weight: 700; font-size: 0.95rem; }
 .field small { color: var(--graphite); font-size: 0.85rem; }
+.field small.opt { color: var(--muted); font-size: 0.78rem; font-style: italic; margin-top: -2px; }
 .input, .select, .textarea {
   width: 100%; min-height: 48px; padding: 10px 14px; border-radius: var(--r-sm); border: 1.5px solid var(--rule);
   background: var(--surface); transition: border-color 0.15s;
@@ -761,7 +765,8 @@ body { background: var(--paper); }
 .story-h1 .l:last-child { color: inherit; }
 .story-h1 .l.hollow { color: transparent; -webkit-text-stroke: max(1.5px, 0.014em) var(--ink); }
 .story-h1 .hollow div, .story-h1 .hollow span { -webkit-text-stroke: inherit; }
-@media (max-width: 760px) { .story-h1 { font-size: clamp(3rem, 15.5vw, 5rem); } }
+/* Phones: as big as fits with "by design." (the widest line, about 6.05 × the font size) on one line. */
+@media (max-width: 760px) { .story-h1 { font-size: min(5rem, calc((100vw - 40px) / 6.3)); } }
 .scroll-cue span { background: linear-gradient(var(--ink) 0 40%, transparent 0) 0 0 / 2px 200% no-repeat; }
 .story.is-still .story-stage::before { background: #000; }
 

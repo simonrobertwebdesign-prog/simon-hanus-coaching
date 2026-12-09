@@ -465,7 +465,7 @@ function FoodPreview({ c }) {
       )}
       {c.shopping?.length > 0 && (
         <div className="meal">
-          <b>Shopping list{shopTotal(c.shopping) > 0 && <span className="small muted" style={{ display: "block", fontWeight: 400 }}>About £{shopTotal(c.shopping).toFixed(2)} for this list</span>}</b>
+          <b>{c.shopping_title || "Shopping list"}{shopTotal(c.shopping) > 0 && <span className="small muted" style={{ display: "block", fontWeight: 400 }}>About £{shopTotal(c.shopping).toFixed(2)} for this list</span>}</b>
           <ul>{c.shopping.map((s, i) => <li key={i}><span>{s.shop ? `${s.shop}: ` : ""}{s.item}{s.note && <span className="muted"> {s.note}</span>}</span><span>{s.amount}{s.price ? `, ${s.price}` : ""}</span></li>)}</ul>
         </div>
       )}

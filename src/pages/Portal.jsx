@@ -901,9 +901,10 @@ function ShoppingList({ plan }) {
   return (
     <div className="panel">
       <div className="panel-head">
-        <h2 data-h="3">Shopping list</h2>
+        <h2 data-h="3">{plan.content.shopping_title || "Shopping list"}</h2>
         <span className="small muted">{total > 0 ? `About £${total.toFixed(2)} for this list` : "For a week"}</span>
       </div>
+      {plan.content.shopping_note && <p className="small muted" style={{ marginTop: -6, marginBottom: 14 }}>{plan.content.shopping_note}</p>}
       <div className="stack" style={{ "--gap": "16px" }}>
         {shops.map((shop) => (
           <div key={shop} className="shop-group">

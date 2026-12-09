@@ -287,7 +287,8 @@ function food(doc, w, c) {
     const total = c.shopping.reduce((n, x) => n + money(x.price), 0);
     const shops = [...new Set(c.shopping.map((x) => x.shop || "Any shop"))];
     w.keep(16 + 9 * Math.min(c.shopping.length + shops.length, 8));
-    w.heading("Shopping list", total > 0 ? `About £${total.toFixed(2)} for this list. Prices are a guide and change.` : "For a week.");
+    // A plan can carry its own heading and note (the family list shared by Simon, his mum and brother, 9 Dec 2026).
+    w.heading(c.shopping_title || "Shopping list", [c.shopping_note, total > 0 ? `About £${total.toFixed(2)} for this list. Prices are a guide and change.` : "For a week."].filter(Boolean).join(" "));
     shops.forEach((shop, i) => {
     const items = c.shopping.filter((x) => (x.shop || "Any shop") === shop);
     if (i > 0) w.keep(9 + 8.5 * Math.min(items.length, 6));

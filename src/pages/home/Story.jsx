@@ -162,8 +162,9 @@ export function Story() {
     const q = gsap.utils.selector(root);
 
     // Opening: the headline's letters rise and stretch out.
+    // Letters wrapped in their words, so a line can only break between words (Simon, 9 Dec: no letter on its own line).
     SplitText.create(q(".story-h1"), {
-      type: "chars",
+      type: "words,chars",
       autoSplit: true,
       aria: "auto",
       onSplit: (self) =>

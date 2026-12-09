@@ -11,6 +11,18 @@ WHO = {  # how each plan names the others
     "simon": {"simon": "you", "sam": "Sam", "anna": "mum"},
 }
 EACH = {"pepper": ("pepper", 160), "onion": ("onion", 150), "carrot": ("carrot", 80)}
+# Cooked weight / raw weight (meat loses water, sauces simmer down). Used to turn shares into grams.
+YIELD = {"chicken": 0.75, "turkey": 0.75, "beef": 0.72, "pepper": 0.85, "onion": 0.8, "sweetcorn": 1.0, "oil": 1.0,
+         "beans": 1.0, "tomatoes": 0.8, "carrot": 0.9, "puree": 1.0, "stirfry": 0.9, "tamari": 1.0}
+
+
+def cooked_pot(d):
+    tot, _ = pot_total(d)
+    return sum(g * YIELD[f] for f, g in tot.items())
+
+
+def r10(x):
+    return int(10 * round(x / 10))
 TIN = {"tomatoes": ("tin", 400), "beans": ("tin", 240), "sweetcorn": ("tin", 260)}
 
 
@@ -62,10 +74,11 @@ def pot_note(d, me):
             amount = f"{round(g)} g" if f == "oil" else (f"{r5(g)} ml" if f == "tamari" else f"{int(10 * round(g / 10))} g")
             bits.append(f"{amount} {label}{count_words(f, g)}")
         ks = sum(o["dinners"][d["id"]][w]["k"] for w in ORDER)
-        share = ", ".join(f"{names[w]} {round(100 * o['dinners'][d['id']][w]['k'] / ks)}%" for w in (me,) + tuple(w for w in ORDER if w != me))
-        return f"The pot for all 3 of you: {', '.join(bits)}. Shares of the cooked pot: {share}. {d['how']}"
-    cod = sum(o["dinners"][d["id"]][w]["k"] * d["pot"]["cod"] for w in ORDER)
-    return f"For all 3 of you: about {int(10 * round(cod / 10))} g cod, plus each person's own potatoes and peas below. {d['how']}"
+        cp = cooked_pot(d)
+        share = ", ".join(f"{names[w]} about {r10(cp * o['dinners'][d['id']][w]['k'] / ks)} g" for w in (me,) + tuple(w for w in ORDER if w != me))
+        return f"The pot for all 3 of you: {', '.join(bits)}. Cooked, it weighs about {r10(cp):,} g: {share}. {d['how']}"
+    fish = sum(o["dinners"][d["id"]][w]["k"] * d["pot"]["salmon"] for w in ORDER)
+    return f"For all 3 of you: about {r10(fish)} g salmon (about {round(fish / 90)} fillets), plus each person's own potatoes and peas below. {d['how']}"
 
 
 def dinner_meals(me):
@@ -75,12 +88,16 @@ def dinner_meals(me):
         items = []
         if d["shared"]:
             ks = sum(o["dinners"][d["id"]][w]["k"] for w in ORDER)
-            items.append({"food": "Your share of the cooked pot", "amount": f"{round(100 * r['k'] / ks)}%"})
+            pct = round(100 * r["k"] / ks)
+            items.append({"food": "Your portion of the cooked pot", "amount": f"about {r10(cooked_pot(d) * r['k'] / ks)} g ({pct}%)"})
             for f, g in d["pot"].items():
                 items.append({"food": f"In your share: {NAMES[f].replace(' (raw)', ', raw')}", "amount": fmt_g(f, g * r["k"])})
         else:
             for f, g in d["pot"].items():
-                items.append({"food": NAMES[f].replace(" (raw, from frozen)", " (weighed frozen)"), "amount": fmt_g(f, g * r["k"])})
+                amt = fmt_g(f, g * r["k"])
+                if f == "salmon":
+                    amt += f" (about {max(1, round(g * r['k'] / 90))} fillets)"
+                items.append({"food": NAMES[f], "amount": amt})
         side = d["side"][0]
         items.append({"food": NAMES[side], "amount": f"{r5(r['side'])} g"})
         t = r["t"]
@@ -113,7 +130,8 @@ WEEK_NOTE = ("The week this shopping list is for: " + ", ".join(f"{DAYS[i]} {nex
              + ". Cook the chilli and the bolognese once for 2 nights each and keep the second half in the fridge. Swap the days round as you like.")
 GLUTEN_NOTE = ("Every dinner is dairy free and gluten free, so it suits your mum. Grain foods (oats, bread, pasta, noodles) must say gluten free on the pack. "
                "Normal soy sauce, stock cubes, gravy granules and ready-made spice mixes often have wheat in them, so use plain spices and tamari.")
-WEIGH_NOTE = "Weigh rice, pasta and noodles dry, potatoes raw, and meat and fish raw. To share a pot: weigh the empty pan first, weigh it again with the cooked food in, take the pan away, then each person takes their % of that weight."
+WEIGH_NOTE = ("Weigh rice, pasta and noodles dry, potatoes raw, and meat and fish raw. For your portion of a pot: put your plate on the scales, zero them, and spoon on your grams. "
+              "Pots cook down a bit differently each time, so if a pot looks much bigger or smaller than its weight here, weigh the whole pot (take the pan's weight off) and take your % of it instead.")
 
 
 def anna_plan():
@@ -154,7 +172,7 @@ def anna_plan():
                   "Summer fruits ↔ any fruit (about the same weight)",
                   "Any dinner ↔ any of the other 4, any night"],
         "notes": [
-            f"Your day comes to {kc} kcal: {p} g protein, {c} g carbs and {f} g fat, depending on the dinner. Potato nights (chilli and cod) are a little lower in carbs. Over the week it averages about {round(week[0] / 10) * 10:,} kcal and {round(week[1])} g protein.",
+            f"Your day comes to {kc} kcal: {p} g protein, {c} g carbs and {f} g fat, depending on the dinner. Potato nights (chilli and salmon) are a little lower in carbs. Over the week it averages about {round(week[0] / 10) * 10:,} kcal and {round(week[1])} g protein.",
             "No dairy: no milk, butter, cheese, yogurt or cream. The Alpro soya drink and yogurt have calcium added, which helps make up for the dairy.",
             "No gluten: anything made from grain (oats, bread, pasta, noodles) must say gluten free on the pack. Rice, potatoes, meat, fish, eggs, fruit, veg, nuts and plain spices are gluten free already. If you have coeliac disease, also keep your food away from crumbs: your own toaster or toaster bags, and clean boards and pans.",
             WEIGH_NOTE, WEEK_NOTE,
@@ -193,7 +211,7 @@ def sam_plan():
                   "Apple ↔ any fruit",
                   "Any dinner ↔ any of the other 4, any night"],
         "notes": [
-            f"Your day comes to {kc} kcal: {p} g protein, {c} g carbs and {f} g fat, depending on the dinner. Potato nights (chilli and cod) are a little lower in carbs. Over the week it averages about {round(week[0] / 10) * 10:,} kcal.",
+            f"Your day comes to {kc} kcal: {p} g protein, {c} g carbs and {f} g fat, depending on the dinner. Potato nights (chilli and salmon) are a little lower in carbs. Over the week it averages about {round(week[0] / 10) * 10:,} kcal.",
             GLUTEN_NOTE, WEIGH_NOTE, WEEK_NOTE,
             "Weigh yourself most mornings. Aim to lose about 0.25 to 0.5 kg a week. Don't eat less than this: you're still growing, so your coach changes it, not you.",
         ],
@@ -253,7 +271,7 @@ PRODUCTS = {
     "garlic": ("Lidl", "Garlic, 4 bulbs", 1, 0.69, "pack"),
     "lemon": ("Lidl", "Lemon", 1, 0.30, ""),
     "turkey": ("Sainsbury's", "British 2% fat turkey breast mince, 500 g", 500, 4.95, "pack"),
-    "cod": ("Sainsbury's", "Cod steaks, frozen, 520 g", 520, 5.50, "pack"),
+    "salmon": ("Sainsbury's", "Wild pink salmon fillets, frozen, 360 g (about 4)", 360, 5.50, "pack"),
     "gf_oats": ("Sainsbury's", "Free From oats (gluten free), 450 g", 450, 1.70, "bag"),
     "gf_bread": ("Sainsbury's", "Free From brown sliced bread (gluten free), 535 g", 535, 1.90, "loaf"),
     "soya": ("Sainsbury's", "Alpro soya original drink, 1 L", 1000, 2.10, "carton"),
@@ -345,7 +363,7 @@ if __name__ == "__main__":
     clean = [{k: v for k, v in r.items() if not k.startswith("_")} for r in rows]
     fam = {
         "shopping_title": "Family shopping list: Simon, Anna and Sam",
-        "shopping_note": "One week for all three of you, bought together: Lidl first, then Sainsbury's for the gluten free things, turkey and cod. Lidl doesn't put its prices online, so its prices are rough. Everything for the dinners and for your mum is dairy free and gluten free.",
+        "shopping_note": "One week for all three of you, bought together: Lidl first, then Sainsbury's for the gluten free things, turkey and salmon. Lidl doesn't put its prices online, so its prices are rough. Everything for the dinners and for your mum is dairy free and gluten free.",
         "shopping": clean,
     }
     plans = {"anna": anna_plan(), "sam": sam_plan(), "simon": simon_plan(v1)}

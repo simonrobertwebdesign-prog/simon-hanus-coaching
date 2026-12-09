@@ -1,5 +1,5 @@
 // Turns raw logs into the numbers Simon (and Claude) look at.
-import { addDays, bestSet, daysBetween, e1rm, today, weeklyRate, smooth, fmtDate } from "./util";
+import { addDays, bestSet, daysBetween, e1rm, entryTimed, today, weeklyRate, smooth, fmtDate } from "./util";
 import { planById } from "../config";
 
 export function strengthSeries(workouts, exercise) {
@@ -25,12 +25,14 @@ export function lifts(workouts) {
       const first = s[0], last = s[s.length - 1];
       const recent = s.slice(-3);
       const stalled = recent.length === 3 && recent[2].value <= recent[0].value;
+      const timed = workouts.some((w) => (w.entries || []).some((e) => e.exercise === name && entryTimed(e)));
       return {
         name,
+        timed,
         sessions: s.length,
         first,
         last,
-        ...changeOf(first, last),
+        ...changeOf(first, last, timed),
         stalled,
       };
     });
@@ -38,8 +40,12 @@ export function lifts(workouts) {
 
 // Change from the first logged best set to the latest. Weighted lifts compare estimated
 // one-rep maxes; bodyweight lifts compare reps; going from bodyweight to added weight shows the kg added.
-function changeOf(first, last) {
+function changeOf(first, last, timed) {
   if (!first || !last) return { change: 0, changeText: "—" };
+  if (timed) {
+    const d = last.set.reps - first.set.reps;
+    return { change: (d / first.set.reps) * 100, changeText: `${d > 0 ? "+" : ""}${d} s` };
+  }
   const fw = first.set.weight, lw = last.set.weight;
   let change, changeText;
   if (fw > 0 && lw > 0) {
@@ -166,8 +172,8 @@ export function checkinSummary(b) {
     body: bodySummary(b.body),
     lifts: lifts(b.workouts).slice(0, 8).map((l) => ({
       name: l.name,
-      best_now: l.last && `${l.last.set.weight > 0 ? l.last.set.weight + " kg" : "bodyweight"} × ${l.last.set.reps}`,
-      best_start: l.first && `${l.first.set.weight > 0 ? l.first.set.weight + " kg" : "bodyweight"} × ${l.first.set.reps}`,
+      best_now: l.last && (l.timed ? `${l.last.set.reps} s hold` : `${l.last.set.weight > 0 ? l.last.set.weight + " kg" : "bodyweight"} × ${l.last.set.reps}`),
+      best_start: l.first && (l.timed ? `${l.first.set.reps} s hold` : `${l.first.set.weight > 0 ? l.first.set.weight + " kg" : "bodyweight"} × ${l.first.set.reps}`),
       change_pct: Math.round(l.change * 10) / 10,
       stalled: l.stalled,
     })),

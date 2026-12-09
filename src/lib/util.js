@@ -63,6 +63,15 @@ export function bestSet(sets = []) {
 // How a set's weight is shown: bodyweight sets have no weight, so say "BW" instead of 0.
 export const wt = (w) => (+w > 0 ? String(w) : "BW");
 
+// Holds like the plank are logged in seconds, not kg and reps. The seconds go in a set's
+// "reps" field, so best sets and progress work the same. Simon, 9 Dec 2026: "for things like
+// plan it should be counted by length not reps or weight so seconds".
+export const isTimed = (reps) => /\b(s|sec|secs|seconds?|hold|min|mins|minutes?)\b/i.test(String(reps ?? ""));
+export const entryTimed = (e) => !!e && (!!e.timed || isTimed(e.target));
+// Short: "60×10", "BW×8", "40 s". Long: "60 kg × 10", "Bodyweight × 8", "40 s".
+export const setText = (s, timed) => (timed ? `${s.reps} s` : `${wt(s.weight)}×${s.reps}`);
+export const setLong = (s, timed) => (timed ? `${s.reps} s` : `${+s.weight > 0 ? s.weight + " kg" : "Bodyweight"} × ${s.reps}`);
+
 // Rolling average of bodyweight, so one heavy morning does not look like a trend.
 export function smooth(points, window = 7) {
   return points.map((p, i) => {

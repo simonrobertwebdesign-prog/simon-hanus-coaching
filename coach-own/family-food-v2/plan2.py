@@ -41,7 +41,7 @@ FOOD = {
     # dinners (all gluten free and dairy free)
     "turkey": (118, 25.5, 0.2, 1.7),        # 2% fat turkey breast mince
     "beef": (130, 21.5, 0.0, 4.7),          # 5% fat beef mince
-    "cod": (76, 17.5, 0.0, 0.7),            # frozen cod steaks
+    "salmon": (110, 20.5, 0.0, 3.0),        # wild pink salmon, frozen (Sainsbury's: 135 kcal, 3.4 g fat per 100 g cooked)
     "pepper": (32, 1.0, 6.4, 0.3),
     "onion": (36, 1.0, 7.9, 0.2),
     "sweetcorn": (82, 2.9, 15.0, 1.2),      # tinned, drained
@@ -61,7 +61,7 @@ FOOD = {
 
 NAMES = {
     "chicken": "Chicken breast (raw)", "turkey": "Turkey breast mince, 2% fat (raw)", "beef": "Beef mince, 5% fat (raw)",
-    "cod": "Cod (raw, from frozen)", "pepper": "Peppers", "onion": "Onion", "sweetcorn": "Sweetcorn (drained)",
+    "salmon": "Wild pink salmon (weighed frozen)", "pepper": "Peppers", "onion": "Onion", "sweetcorn": "Sweetcorn (drained)",
     "tomatoes": "Chopped tomatoes", "beans": "Kidney beans (drained)", "carrot": "Carrot", "puree": "Tomato purée",
     "stirfry": "Stir-fry veg", "tamari": "Gluten free tamari (soy sauce)", "peas": "Frozen peas", "oil": "Olive oil",
     "rice": "Basmati rice (dry weight)", "gf_spag": "Gluten free spaghetti (dry weight)",
@@ -86,10 +86,10 @@ DINNERS = [
      "pot": {"chicken": 130, "stirfry": 150, "tamari": 10, "oil": 3},
      "side": ("noodles", 30, 160, 5), "shared": True,
      "how": "Fry thin strips of chicken in the oil, add garlic and ginger, then the veg for 3 minutes, then the tamari. Soak or boil the rice noodles and toss them in. Use tamari, not normal soy sauce: normal soy sauce has wheat in it."},
-    {"id": "fish", "label": "Cod and potatoes", "title": "Cod, roast potatoes and peas",
-     "pot": {"cod": 180, "peas": 80, "oil": 3},
+    {"id": "fish", "label": "Salmon and potatoes", "title": "Salmon, potatoes and peas",
+     "pot": {"salmon": 160, "peas": 80},
      "side": ("potato", 150, 650, 25), "shared": False,
-     "how": "Cube the potatoes, toss in the oil and roast 35 to 40 minutes at 200°C. Bake the cod from frozen for 20 to 25 minutes with lemon, garlic and black pepper. Boil the peas for 3 minutes. Each person's cod is weighed on its own."},
+     "how": "Bake the salmon from frozen for 20 to 25 minutes at 200°C with lemon, garlic and black pepper. Boil the potatoes (cut in chunks) for 15 to 20 minutes and the peas for 3 minutes. No oil needed. Each person weighs their own salmon: the fillets are about 90 g each."},
 ]
 WEEK = ["fajita", "chilli", "bolognese", "stirfry", "fish", "chilli", "bolognese"]  # Mon..Sun; chilli and bolognese cooked double
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]

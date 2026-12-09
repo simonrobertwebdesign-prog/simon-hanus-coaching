@@ -169,7 +169,7 @@ function training(doc, w, c) {
       columnStyles: { 0: { cellWidth: 34, fontStyle: "bold", textColor: GRAPHITE } },
     });
 
-  w.text("Write what you lift in the week boxes, for example 60×10, 60×9. Log it on the website too when you're back online, so your coach can see it.", { size: 9, color: GRAPHITE, gap: 2 });
+  w.text("Write what you lift in the week boxes, for example 60×10, 60×9, and seconds for holds like the plank, for example 40 s. Log it on the website too when you're back online, so your coach can see it.", { size: 9, color: GRAPHITE, gap: 2 });
 
   const weeks = ["Week 1", "Week 2", "Week 3", "Week 4"];
   for (const day of c.days || []) {

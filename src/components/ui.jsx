@@ -123,7 +123,7 @@ export const useToast = () => useContext(ToastCtx);
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
-export function Modal({ onClose, children, label }) {
+export function Modal({ onClose, children, label, backdropCloses = true }) {
   const box = useRef(null);
   const opener = useRef(document.activeElement); // where focus goes back to on close
   const close = useRef(onClose);
@@ -148,7 +148,7 @@ export function Modal({ onClose, children, label }) {
   }, []);
   // Drawn straight onto the page so it can't get trapped inside a panel's own layer.
   return createPortal(
-    <div className="modal-bg" onClick={onClose}>
+    <div className="modal-bg" onClick={backdropCloses ? onClose : undefined}>
       <div className="modal" ref={box} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()}>
         {children}
       </div>

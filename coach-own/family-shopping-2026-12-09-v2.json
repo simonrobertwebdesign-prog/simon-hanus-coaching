@@ -1,6 +1,6 @@
 {
  "shopping_title": "Family shopping list: Simon, Anna and Sam",
- "shopping_note": "One week for all three of you, bought together: Lidl first, then Sainsbury's for the gluten free things, turkey and cod. Lidl doesn't put its prices online, so its prices are rough. Everything for the dinners and for your mum is dairy free and gluten free.",
+ "shopping_note": "One week for all three of you, bought together: Lidl first, then Sainsbury's for the gluten free things, turkey and salmon. Lidl doesn't put its prices online, so its prices are rough. Everything for the dinners and for your mum is dairy free and gluten free.",
  "shopping": [
   {
    "shop": "Lidl",
@@ -214,7 +214,7 @@
   },
   {
    "shop": "Sainsbury's",
-   "item": "Cod steaks, frozen, 520 g",
+   "item": "Wild pink salmon fillets, frozen, 360 g (about 4)",
    "amount": "2 packs",
    "price": "£11.00",
    "note": "(dinners)"

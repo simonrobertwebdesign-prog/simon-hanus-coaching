@@ -54,8 +54,8 @@
    "name": "Dinner 1: Chicken fajita rice bowl (about 690 kcal)",
    "items": [
     {
-     "food": "Your share of the cooked pot",
-     "amount": "42%"
+     "food": "Your portion of the cooked pot",
+     "amount": "about 440 g (42%)"
     },
     {
      "food": "In your share: Chicken breast, raw",
@@ -82,13 +82,7 @@
      "amount": "70 g"
     }
    ],
-   "note": "The pot for all 3 of you: 580 g chicken breast, 320 g peppers (2 peppers), 180 g onion (1 onion), 180 g sweetcorn (about ¾ of a tin), 14 g olive oil (about 1 tbsp). Shares of the cooked pot: you 42%, Sam 27%, mum 31%. Slice the chicken, peppers and onion; fry in the oil with smoked paprika, cumin, garlic and chilli; stir in the sweetcorn. Squeeze of lime. Make the spice mix yourself: shop fajita mixes often have wheat flour in them.",
-   "macros": {
-    "kcal": 692,
-    "p": 69,
-    "c": 81,
-    "f": 11
-   }
+   "note": "The pot for all 3 of you: 580 g chicken breast, 320 g peppers (2 peppers), 180 g onion (1 onion), 180 g sweetcorn (about ¾ of a tin), 14 g olive oil (about 1 tbsp). Cooked, it weighs about 1,040 g: you about 440 g, Sam about 280 g, mum about 320 g. Slice the chicken, peppers and onion; fry in the oil with smoked paprika, cumin, garlic and chilli; stir in the sweetcorn. Squeeze of lime. Make the spice mix yourself: shop fajita mixes often have wheat flour in them."
   },
   {
    "group": "Dinner: pick one of 5",
@@ -96,8 +90,8 @@
    "name": "Dinner 2: Turkey chilli with a jacket potato (about 710 kcal)",
    "items": [
     {
-     "food": "Your share of the cooked pot",
-     "amount": "42%"
+     "food": "Your portion of the cooked pot",
+     "amount": "about 500 g (42%)"
     },
     {
      "food": "In your share: Turkey breast mince, 2% fat, raw",
@@ -128,13 +122,7 @@
      "amount": "325 g"
     }
    ],
-   "note": "The pot for all 3 of you: 520 g turkey breast mince, 2% fat, 200 g kidney beans (about 1 tin), 400 g chopped tomatoes (about 1 tin), 160 g onion (1 onion), 160 g peppers (1 pepper), 8 g olive oil (about 2 tsp). Shares of the cooked pot: you 42%, Sam 28%, mum 30%. Fry the onion and pepper in the oil, brown the mince, add chilli powder, cumin, paprika and garlic, then the tomatoes and beans. Simmer 20 minutes. Bake the potatoes (about 1 hour at 200°C, or microwave then crisp in the oven).",
-   "macros": {
-    "kcal": 705,
-    "p": 72,
-    "c": 81,
-    "f": 9
-   }
+   "note": "The pot for all 3 of you: 520 g turkey breast mince, 2% fat, 200 g kidney beans (about 1 tin), 400 g chopped tomatoes (about 1 tin), 160 g onion (1 onion), 160 g peppers (1 pepper), 8 g olive oil (about 2 tsp). Cooked, it weighs about 1,180 g: you about 500 g, Sam about 330 g, mum about 350 g. Fry the onion and pepper in the oil, brown the mince, add chilli powder, cumin, paprika and garlic, then the tomatoes and beans. Simmer 20 minutes. Bake the potatoes (about 1 hour at 200°C, or microwave then crisp in the oven)."
   },
   {
    "group": "Dinner: pick one of 5",
@@ -142,8 +130,8 @@
    "name": "Dinner 3: Beef and turkey bolognese with gluten free spaghetti (about 690 kcal)",
    "items": [
     {
-     "food": "Your share of the cooked pot",
-     "amount": "41%"
+     "food": "Your portion of the cooked pot",
+     "amount": "about 550 g (41%)"
     },
     {
      "food": "In your share: Beef mince, 5% fat, raw",
@@ -174,13 +162,7 @@
      "amount": "70 g"
     }
    ],
-   "note": "The pot for all 3 of you: 310 g beef mince, 5% fat, 310 g turkey breast mince, 2% fat, 610 g chopped tomatoes (about 1½ tins), 200 g onion (1½ onions), 200 g carrot (2½ carrots), 50 g tomato purée. Shares of the cooked pot: you 41%, Sam 27%, mum 31%. Brown both minces in a dry pan (5% beef needs no oil), add the onion, grated carrot and garlic, then the tomatoes, purée and dried mixed herbs. Simmer 25 minutes. Cook the gluten free spaghetti in its own pan.",
-   "macros": {
-    "kcal": 695,
-    "p": 69,
-    "c": 81,
-    "f": 10
-   }
+   "note": "The pot for all 3 of you: 310 g beef mince, 5% fat, 310 g turkey breast mince, 2% fat, 610 g chopped tomatoes (about 1½ tins), 200 g onion (1½ onions), 200 g carrot (2½ carrots), 50 g tomato purée. Cooked, it weighs about 1,340 g: you about 550 g, Sam about 370 g, mum about 420 g. Brown both minces in a dry pan (5% beef needs no oil), add the onion, grated carrot and garlic, then the tomatoes, purée and dried mixed herbs. Simmer 25 minutes. Cook the gluten free spaghetti in its own pan."
   },
   {
    "group": "Dinner: pick one of 5",
@@ -188,8 +170,8 @@
    "name": "Dinner 4: Chicken stir-fry with rice noodles (about 710 kcal)",
    "items": [
     {
-     "food": "Your share of the cooked pot",
-     "amount": "42%"
+     "food": "Your portion of the cooked pot",
+     "amount": "about 470 g (42%)"
     },
     {
      "food": "In your share: Chicken breast, raw",
@@ -212,43 +194,27 @@
      "amount": "80 g"
     }
    ],
-   "note": "The pot for all 3 of you: 580 g chicken breast, 680 g stir-fry veg, 45 ml gluten free tamari, 14 g olive oil (about 1 tbsp). Shares of the cooked pot: you 42%, Sam 27%, mum 31%. Fry thin strips of chicken in the oil, add garlic and ginger, then the veg for 3 minutes, then the tamari. Soak or boil the rice noodles and toss them in. Use tamari, not normal soy sauce: normal soy sauce has wheat in it.",
-   "macros": {
-    "kcal": 706,
-    "p": 71,
-    "c": 80,
-    "f": 10
-   }
+   "note": "The pot for all 3 of you: 580 g chicken breast, 680 g stir-fry veg, 45 ml gluten free tamari, 14 g olive oil (about 1 tbsp). Cooked, it weighs about 1,100 g: you about 470 g, Sam about 290 g, mum about 340 g. Fry thin strips of chicken in the oil, add garlic and ginger, then the veg for 3 minutes, then the tamari. Soak or boil the rice noodles and toss them in. Use tamari, not normal soy sauce: normal soy sauce has wheat in it."
   },
   {
    "group": "Dinner: pick one of 5",
-   "label": "Cod and potatoes",
-   "name": "Dinner 5: Cod, roast potatoes and peas (about 690 kcal)",
+   "label": "Salmon and potatoes",
+   "name": "Dinner 5: Salmon, potatoes and peas (about 710 kcal)",
    "items": [
     {
-     "food": "Cod (weighed frozen)",
-     "amount": "305 g"
+     "food": "Wild pink salmon (weighed frozen)",
+     "amount": "270 g (about 3 fillets)"
     },
     {
      "food": "Frozen peas",
      "amount": "135 g"
     },
     {
-     "food": "Olive oil",
-     "amount": "5 g"
-    },
-    {
      "food": "Potatoes (raw weight)",
      "amount": "425 g"
     }
    ],
-   "note": "For all 3 of you: about 760 g cod, plus each person's own potatoes and peas below. Cube the potatoes, toss in the oil and roast 35 to 40 minutes at 200°C. Bake the cod from frozen for 20 to 25 minutes with lemon, garlic and black pepper. Boil the peas for 3 minutes. Each person's cod is weighed on its own.",
-   "macros": {
-    "kcal": 690,
-    "p": 69,
-    "c": 80,
-    "f": 9
-   }
+   "note": "For all 3 of you: about 660 g salmon (about 7 fillets), plus each person's own potatoes and peas below. Bake the salmon from frozen for 20 to 25 minutes at 200°C with lemon, garlic and black pepper. Boil the potatoes (cut in chunks) for 15 to 20 minutes and the peas for 3 minutes. No oil needed. Each person weighs their own salmon: the fillets are about 90 g each."
   },
   {
    "name": "Snacks (about 675 kcal)",
@@ -277,12 +243,12 @@
  "notes": [
   "Breakfast, lunch and snacks come to about 2,060 kcal (about 110 g protein, 320 g carbs and 40 g fat). Each dinner is about 70 g protein, 80 g carbs and 10 g fat.",
   "With any of the 5 dinners your day comes to 2,750 to 2,770 kcal: 179 to 182 g protein, 400 to 401 g carbs and 49 to 51 g fat.",
-  "Weigh rice, pasta and noodles dry, potatoes raw, and meat and fish raw. To share a pot: weigh the empty pan first, weigh it again with the cooked food in, take the pan away, then each person takes their % of that weight.",
-  "The week this shopping list is for: Mon chicken fajita bowl, Tue turkey chilli, Wed spaghetti bolognese, Thu chicken stir-fry, Fri cod and potatoes, Sat turkey chilli, Sun spaghetti bolognese. Cook the chilli and the bolognese once for 2 nights each and keep the second half in the fridge. Swap the days round as you like.",
+  "Weigh rice, pasta and noodles dry, potatoes raw, and meat and fish raw. For your portion of a pot: put your plate on the scales, zero them, and spoon on your grams. Pots cook down a bit differently each time, so if a pot looks much bigger or smaller than its weight here, weigh the whole pot (take the pan's weight off) and take your % of it instead.",
+  "The week this shopping list is for: Mon chicken fajita bowl, Tue turkey chilli, Wed spaghetti bolognese, Thu chicken stir-fry, Fri salmon and potatoes, Sat turkey chilli, Sun spaghetti bolognese. Cook the chilli and the bolognese once for 2 nights each and keep the second half in the fridge. Swap the days round as you like.",
   "Amounts are as you log them in your tracking app."
  ],
  "shopping_title": "Family shopping list: Simon, Anna and Sam",
- "shopping_note": "One week for all three of you, bought together: Lidl first, then Sainsbury's for the gluten free things, turkey and cod. Lidl doesn't put its prices online, so its prices are rough. Everything for the dinners and for your mum is dairy free and gluten free.",
+ "shopping_note": "One week for all three of you, bought together: Lidl first, then Sainsbury's for the gluten free things, turkey and salmon. Lidl doesn't put its prices online, so its prices are rough. Everything for the dinners and for your mum is dairy free and gluten free.",
  "shopping": [
   {
    "shop": "Lidl",
@@ -496,7 +462,7 @@
   },
   {
    "shop": "Sainsbury's",
-   "item": "Cod steaks, frozen, 520 g",
+   "item": "Wild pink salmon fillets, frozen, 360 g (about 4)",
    "amount": "2 packs",
    "price": "£11.00",
    "note": "(dinners)"

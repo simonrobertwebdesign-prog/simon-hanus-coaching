@@ -9,7 +9,7 @@ import { LineChart, Bars } from "../components/Chart";
 import { PhotoCompare } from "../components/PhotoCompare";
 import { HowToButton, HowToFold } from "../components/HowTo";
 import { adherence, bodySummary, checkinState, lastTimeFor, lifts, nextDay, strengthSeries, weeklySessions } from "../lib/insights";
-import { bestSet, cx, fmtDate, fmtDay, kg, relDay, today, wt } from "../lib/util";
+import { bestSet, cx, fmtDate, fmtDay, kg, relDay, today, wt, isTimed, entryTimed, setText, setLong } from "../lib/util";
 
 const NAV = [
   ["app", "Today", "today"],
@@ -106,6 +106,7 @@ export function Portal({ route, session }) {
       {logDay && (
         <Logger
           day={logDay}
+          who={d.client?.id || session.user.id}
           workouts={d.workouts}
           onClose={() => setLogDay(null)}
           onSaved={async () => { setLogDay(null); await reload(); }}
@@ -142,7 +143,7 @@ export function Portal({ route, session }) {
 
   const pdfWho = { firstName: (d.client.full_name || "").split(" ")[0], planName: planById(d.client.plan).name };
   // A plan shows as soon as it's approved, even if the other one is still being made.
-  if (route === "app-training") return shell("Training", training?.content?.title, !training ? (food ? <PlanSoon kind="training" /> : <Waiting d={d} />) : <TrainingView plan={training} workouts={d.workouts} onLog={setLogDay} reload={reload} />, training && <DownloadPdf kind="training" plan={training} who={pdfWho} />);
+  if (route === "app-training") return shell("Training", training?.content?.title, !training ? (food ? <PlanSoon kind="training" /> : <Waiting d={d} />) : <TrainingView plan={training} workouts={d.workouts} onLog={setLogDay} reload={reload} who={d.client?.id || session.user.id} />, training && <DownloadPdf kind="training" plan={training} who={pdfWho} />);
   if (route === "app-food") return shell("Food", food?.content?.title, !food ? (training ? <PlanSoon kind="food" own={isOwnAccount(d.client)} /> : <Waiting d={d} />) : <FoodView plan={food} tier={d.client.plan} />, food && <DownloadPdf kind="food" plan={food} who={pdfWho} />);
   if (route === "app-progress") return shell("Progress", "Everything you log, as charts.", <ProgressView d={d} reload={reload} />);
   if (route === "app-photos")
@@ -150,7 +151,7 @@ export function Portal({ route, session }) {
       ? shell("Photos", null, <div className="panel"><Empty title="No photos needed">We track your progress with your lifts, weigh-ins and check-ins instead.</Empty></div>)
       : shell("Photos", "Private: only you and your coach can see these.", <PhotosView d={d} reload={reload} />);
   if (route === "app-checkins") return shell("Check-ins", null, <CheckinsView d={d} reload={reload} />);
-  return shell(`Hi ${name}`, fmtDate(today(), { weekday: "long", day: "numeric", month: "long" }), <TodayView d={d} onLog={setLogDay} reload={reload} waiting={!training} />);
+  return shell(`Hi ${name}`, fmtDate(today(), { weekday: "long", day: "numeric", month: "long" }), <TodayView d={d} onLog={setLogDay} reload={reload} waiting={!training} who={d.client?.id || session.user.id} />);
 }
 
 // Saves the plan as a PDF so it works with no internet (Simon, 6 Dec 2026).
@@ -232,7 +233,7 @@ function Waiting({ d }) {
   );
 }
 
-function TodayView({ d, onLog, reload, waiting }) {
+function TodayView({ d, onLog, reload, waiting, who }) {
   const ck = checkinState(d.client);
   const nd = nextDay(d.plans.training, d.workouts);
   const b = bodySummary(d.body);
@@ -250,7 +251,7 @@ function TodayView({ d, onLog, reload, waiting }) {
               <h2 data-h="3" style={{ fontSize: "1.6rem" }}>{nd?.name}</h2>
               <div className="muted">{nd?.focus}, {nd?.exercises.length} exercises</div>
             </div>
-            <button className="btn" onClick={() => onLog(nd)}>Start workout</button>
+            <button className="btn" onClick={() => onLog(nd)}>{hasDraft(who, nd.name) ? "Carry on workout" : "Start workout"}</button>
           </div>
           <div className="small muted">
             {nd?.exercises.map((e) => e.name).join(", ")}
@@ -350,7 +351,7 @@ function QuickWeigh({ reload }) {
   );
 }
 
-function TrainingView({ plan, workouts, onLog }) {
+function TrainingView({ plan, workouts, onLog, who }) {
   const c = plan.content;
   // Open on the session that's up next, not always the first one.
   const [i, setI] = useState(() => Math.max(0, c.days.findIndex((d) => d.name === nextDay(plan, workouts || [])?.name)));
@@ -379,7 +380,7 @@ function TrainingView({ plan, workouts, onLog }) {
       <div className="panel">
         <div className="panel-head">
           <h2 data-h="3">{day.name}</h2>
-          <button className="btn" onClick={() => onLog(day)}>Start this workout</button>
+          <button className="btn" onClick={() => onLog(day)}>{hasDraft(who, day.name) ? "Carry on this workout" : "Start this workout"}</button>
         </div>
         <table className="ex-table">
           <thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Rest</th></tr></thead>
@@ -391,7 +392,7 @@ function TrainingView({ plan, workouts, onLog }) {
                   <td>
                     <span className="ex-name">{e.name} <HowToButton name={e.name} /></span>
                     {e.notes && <span className="note">{e.notes}</span>}
-                    {last && <span className="note">Last: {last.sets.map((s) => `${wt(s.weight)}×${s.reps}`).join(", ")}</span>}
+                    {last && <span className="note">Last: {last.sets.map((s) => setText(s, isTimed(e.reps))).join(", ")}</span>}
                   </td>
                   <td>{e.sets}</td><td>{e.reps}</td><td>{e.rest}</td>
                 </tr>
@@ -418,7 +419,7 @@ function History({ workouts }) {
           return (
             <button key={w.id} className="hist-row" style={{ textAlign: "left", cursor: "pointer" }} onClick={() => setOpen(w)}>
               <span className="muted small">{fmtDay(w.date)}</span>
-              <span><b>{w.day_name}</b><span className="small muted">{top.map((x) => `${x.e.exercise} ${wt(x.b.weight)}×${x.b.reps}`).join(", ")}</span></span>
+              <span><b>{w.day_name}</b><span className="small muted">{top.map((x) => `${x.e.exercise} ${setText(x.b, entryTimed(x.e))}`).join(", ")}</span></span>
               <span className="chip">{((n) => `${n} set${n === 1 ? "" : "s"}`)((w.entries || []).reduce((n, e) => n + e.sets.filter((s) => s.done).length, 0))}</span>
             </button>
           );
@@ -431,7 +432,7 @@ function History({ workouts }) {
           {(open.entries || []).map((e) => (
             <div key={e.exercise} style={{ marginTop: 14 }}>
               <b>{e.exercise}</b>
-              <div className="small muted">{e.sets.filter((s) => s.done).map((s) => `${+s.weight > 0 ? s.weight + " kg" : "Bodyweight"} × ${s.reps}`).join(", ") || "Not done"}</div>
+              <div className="small muted">{e.sets.filter((s) => s.done).map((s) => setLong(s, entryTimed(e))).join(", ") || "Not done"}</div>
             </div>
           ))}
           {open.notes && <p className="quote" style={{ marginTop: 16 }}>{open.notes}</p>}
@@ -442,21 +443,69 @@ function History({ workouts }) {
   );
 }
 
-function Logger({ day, workouts, onClose, onSaved }) {
+// A half-done workout is kept on this phone until it's finished, so nothing typed is lost if the
+// pop-up closes (a tap outside it, the phone's back button, or opening How to on the Training page).
+// Anna, 9 Dec 2026: she opened How to mid-workout and her reps were gone when she came back.
+const DRAFT_HOURS = 18;
+const draftKey = (who, dayName) => `shc-workout-${who || "me"}-${dayName}`;
+function readDraft(who, day) {
+  try {
+    const x = JSON.parse(localStorage.getItem(draftKey(who, day.name)) || "null");
+    if (!x || Date.now() - x.at > DRAFT_HOURS * 3600000) return null;
+    const names = day.exercises.map((e) => e.name).join("|");
+    return x.names === names ? x : null; // plan changed since: start fresh
+  } catch {
+    return null;
+  }
+}
+function hasDraft(who, dayName) {
+  try {
+    const x = JSON.parse(localStorage.getItem(draftKey(who, dayName)) || "null");
+    return !!x && Date.now() - x.at < DRAFT_HOURS * 3600000;
+  } catch {
+    return false;
+  }
+}
+function dropDraft(who, dayName) {
+  try { localStorage.removeItem(draftKey(who, dayName)); } catch { /* storage off */ }
+}
+
+function freshEntries(day, workouts) {
+  return day.exercises.map((e) => {
+    const last = lastTimeFor(workouts, e.name);
+    const timed = isTimed(e.reps);
+    return {
+      exercise: e.name,
+      target: `${e.sets} × ${e.reps}`,
+      timed,
+      last,
+      sets: Array.from({ length: e.sets }, (_, k) => ({ weight: timed ? "" : last?.sets[k]?.weight ?? last?.sets[0]?.weight ?? "", reps: "", done: false })),
+    };
+  });
+}
+
+function Logger({ day, who, workouts, onClose, onSaved }) {
   const toast = useToast();
-  const [date, setDate] = useState(today());
-  const [notes, setNotes] = useState("");
-  const [entries, setEntries] = useState(() =>
-    day.exercises.map((e) => {
-      const last = lastTimeFor(workouts, e.name);
-      return {
-        exercise: e.name,
-        target: `${e.sets} × ${e.reps}`,
-        last,
-        sets: Array.from({ length: e.sets }, (_, k) => ({ weight: last?.sets[k]?.weight ?? last?.sets[0]?.weight ?? "", reps: "", done: false })),
-      };
-    })
-  );
+  const [kept] = useState(() => readDraft(who, day));
+  const [date, setDate] = useState(() => kept?.date || today());
+  const [notes, setNotes] = useState(() => kept?.notes || "");
+  const [entries, setEntries] = useState(() => kept?.entries || freshEntries(day, workouts));
+  const [restored, setRestored] = useState(!!kept);
+  const typed = entries.some((e) => e.sets.some((s) => s.reps !== "" || s.done)) || notes.trim() !== "";
+  useEffect(() => {
+    if (!typed) return;
+    try {
+      localStorage.setItem(draftKey(who, day.name), JSON.stringify({ at: Date.now(), names: day.exercises.map((e) => e.name).join("|"), date, notes, entries }));
+    } catch { /* storage off: nothing kept, as before */ }
+  }, [entries, notes, date, typed, who, day]);
+  const startFresh = () => {
+    dropDraft(who, day.name);
+    setEntries(freshEntries(day, workouts));
+    setNotes("");
+    setDate(today());
+    setRestored(false);
+  };
+
   const upd = (i, k, field, v) =>
     setEntries((es) => es.map((e, a) => (a !== i ? e : { ...e, sets: e.sets.map((s, b) => (b !== k ? s : { ...s, [field]: v })) })));
   const addSet = (i) => setEntries((es) => es.map((e, a) => (a !== i ? e : { ...e, sets: [...e.sets, { ...e.sets[e.sets.length - 1], reps: "", done: false }] })));
@@ -469,6 +518,7 @@ function Logger({ day, workouts, onClose, onSaved }) {
     setSaveErr("");
     try {
       await saveIt();
+      dropDraft(who, day.name);
       toast("Workout saved");
       onSaved();
     } catch {
@@ -486,13 +536,14 @@ function Logger({ day, workouts, onClose, onSaved }) {
       entries: entries.map((e) => ({
         exercise: e.exercise,
         target: e.target,
-        sets: e.sets.map((s) => ({ weight: +s.weight || 0, reps: +s.reps || 0, done: !!s.done && +s.reps > 0 })),
+        ...(e.timed ? { timed: true } : {}),
+        sets: e.sets.map((s) => ({ weight: e.timed ? 0 : +s.weight || 0, reps: +s.reps || 0, done: !!s.done && +s.reps > 0 })),
       })),
     });
   }
 
   return (
-    <Modal onClose={onClose} label={`Log ${day.name}`}>
+    <Modal onClose={onClose} label={`Log ${day.name}`} backdropCloses={false}>
       <div className="row between">
         <div>
           <h2 data-h="3" style={{ fontSize: "1.6rem" }}>{day.name}</h2>
@@ -500,6 +551,12 @@ function Logger({ day, workouts, onClose, onSaved }) {
         </div>
         <input className="input" type="date" value={date} max={today()} onChange={(e) => setDate(e.target.value)} style={{ width: "auto" }} aria-label="Date" />
       </div>
+      {restored && (
+        <div className="kept-note" role="status">
+          <span>Carrying on where you left off. Your sets were kept.</span>
+          <button type="button" className="textbtn small" onClick={startFresh}>Start fresh</button>
+        </div>
+      )}
       <div style={{ marginTop: 18 }}>
         {entries.map((e, i) => (
           <div className="logger-ex" key={e.exercise}>
@@ -507,15 +564,15 @@ function Logger({ day, workouts, onClose, onSaved }) {
               <h3 data-h="4">{e.exercise}</h3>
               <span className="chip">{e.target}</span>
             </div>
-            {e.last && <div className="last">Last time ({fmtDate(e.last.date)}): {e.last.sets.map((s) => `${wt(s.weight)}×${s.reps}`).join(", ")}</div>}
+            {e.last && <div className="last">Last time ({fmtDate(e.last.date)}): {e.last.sets.map((s) => setText(s, e.timed)).join(", ")}</div>}
             <HowToFold name={e.exercise} />
-            <div className="sets">
-              <div className="set-head"><span>Set</span><span>kg</span><span>Reps</span><span>Done</span></div>
+            <div className={`sets${e.timed ? " timed" : ""}`}>
+              <div className="set-head">{e.timed ? <><span>Set</span><span>Seconds</span><span>Done</span></> : <><span>Set</span><span>kg</span><span>Reps</span><span>Done</span></>}</div>
               {e.sets.map((s, k) => (
                 <div className="set" key={k}>
                   <span className="n">{k + 1}</span>
-                  <input className="input" type="number" inputMode="decimal" step="0.5" value={s.weight} onChange={(ev) => upd(i, k, "weight", ev.target.value)} aria-label={`${e.exercise} set ${k + 1} weight`} />
-                  <input className="input" type="number" inputMode="numeric" value={s.reps} onChange={(ev) => upd(i, k, "reps", ev.target.value)} aria-label={`${e.exercise} set ${k + 1} reps`} />
+                  {!e.timed && <input className="input" type="number" inputMode="decimal" step="0.5" value={s.weight} onChange={(ev) => upd(i, k, "weight", ev.target.value)} aria-label={`${e.exercise} set ${k + 1} weight`} />}
+                  <input className="input" type="number" inputMode="numeric" value={s.reps} onChange={(ev) => upd(i, k, "reps", ev.target.value)} aria-label={e.timed ? `${e.exercise} set ${k + 1} seconds` : `${e.exercise} set ${k + 1} reps`} />
                   <button type="button" className="done" aria-pressed={s.done} aria-label={`Set ${k + 1} done`} onClick={() => upd(i, k, "done", !s.done)}>✓</button>
                 </div>
               ))}
@@ -529,8 +586,9 @@ function Logger({ day, workouts, onClose, onSaved }) {
       </Field>
       <div style={{ marginTop: 20, position: "sticky", bottom: -26, background: "var(--surface)", padding: "14px 0" }}>
         {saveErr && <div className="err-text" role="alert" style={{ marginBottom: 10 }}>{saveErr}</div>}
+        {typed && <p className="small muted" style={{ marginBottom: 8 }}>Your sets are kept on this phone until you finish.</p>}
         <div className="row between">
-          <button className="textbtn" onClick={onClose}>Cancel</button>
+          <button className="textbtn" onClick={onClose}>Close</button>
           <button className="btn" onClick={finish} disabled={!doneCount || saving}>{saving ? "Saving…" : `Finish workout (${doneCount} ${doneCount === 1 ? "set" : "sets"})`}</button>
         </div>
       </div>
@@ -662,7 +720,7 @@ function ProgressView({ d, reload }) {
         {series.length ? (
           <>
             <LineChart series={[{ name: pick, colour: "var(--blue)", points: series }]} />
-            <p className="small muted" style={{ marginTop: 8 }}>{series.length && series.every((x) => x.set.weight === 0) ? "Each point is your most reps in one set that day." : series.some((x) => x.set.weight === 0) ? "Each point is the weight you added that day (0 = bodyweight)." : "Each point is your best set that day, turned into an estimated one-rep max so different weights and reps can be compared."}</p>
+            <p className="small muted" style={{ marginTop: 8 }}>{list.find((l) => l.name === pick)?.timed ? "Each point is your longest hold that day, in seconds." : series.length && series.every((x) => x.set.weight === 0) ? "Each point is your most reps in one set that day." : series.some((x) => x.set.weight === 0) ? "Each point is the weight you added that day (0 = bodyweight)." : "Each point is your best set that day, turned into an estimated one-rep max so different weights and reps can be compared."}</p>
           </>
         ) : (
           <Empty title="Nothing logged yet">Log a workout and your strength chart starts here.</Empty>
@@ -677,8 +735,8 @@ function ProgressView({ d, reload }) {
               {list.map((l) => (
                 <tr key={l.name}>
                   <td>{l.name}</td>
-                  <td>{wt(l.first.set.weight)}×{l.first.set.reps}</td>
-                  <td>{wt(l.last.set.weight)}×{l.last.set.reps}</td>
+                  <td>{setText(l.first.set, l.timed)}</td>
+                  <td>{setText(l.last.set, l.timed)}</td>
                   <td className={l.change > 0 ? "up" : l.change < 0 ? "down" : ""}>{l.changeText}</td>
                 </tr>
               ))}

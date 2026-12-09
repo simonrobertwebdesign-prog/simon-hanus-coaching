@@ -257,11 +257,15 @@ function food(doc, w, c) {
     w.keep(16 + 9 * 6);
     w.heading("Your meals");
     c.meals.forEach((m, i) => {
-      if (i > 0) w.keep(9 + 8.5 * (m.items || []).length);
+      if (i > 0) w.keep(9 + 8.5 * (m.items || []).length + (m.note ? 18 : 0));
+      if (m.group && m.group !== c.meals[i - 1]?.group) w.text(`${m.group}: the same food for the whole family, any night.`, { size: 9.5, color: GRAPHITE, gap: 2 });
       w.table({
         head: [[{ content: m.name, colSpan: 2 }]],
         headStyles: { fillColor: PAPER, textColor: INK, lineColor: RULE, fontSize: 9.5 },
-        body: (m.items || []).map((it) => [it.food, it.amount]),
+        body: [
+          ...(m.items || []).map((it) => [it.food, it.amount]),
+          ...(m.note ? [[{ content: m.note, colSpan: 2, styles: { fontSize: 8.3, textColor: GRAPHITE } }]] : []),
+        ],
         columnStyles: { 1: { cellWidth: 52 } },
       });
       w.y -= 3;

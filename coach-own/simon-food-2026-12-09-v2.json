@@ -1,0 +1,589 @@
+{
+ "title": "Your food: 400 g carbs, 180 g protein, 50 g fat",
+ "calories": 2770,
+ "protein_g": 180,
+ "carbs_g": 400,
+ "fat_g": 50,
+ "summary": "Your own food plan, from your tracking app (7 Dec 2026). Breakfast, lunch and snacks stay the same each day. Dinner is one of 5 family dinners (no dairy, no gluten, for mum), sized so your day hits your numbers.",
+ "meals": [
+  {
+   "name": "Breakfast (about 694 kcal)",
+   "items": [
+    {
+     "food": "Skyr Icelandic style yoghurt 0% fat (Danone)",
+     "amount": "300 g"
+    },
+    {
+     "food": "Summer fruits (Freshona)",
+     "amount": "300 g"
+    },
+    {
+     "food": "Runny honey (Rowse)",
+     "amount": "30 g"
+    },
+    {
+     "food": "Walnuts (Alesto)",
+     "amount": "20 g"
+    },
+    {
+     "food": "Scottish porridge oats (Crownfield)",
+     "amount": "50 g"
+    }
+   ]
+  },
+  {
+   "name": "Lunch (about 693 kcal)",
+   "items": [
+    {
+     "food": "Chicken breast",
+     "amount": "160 g"
+    },
+    {
+     "food": "Wholemeal tortilla wraps (Lidl)",
+     "amount": "2 wraps"
+    },
+    {
+     "food": "Mature cheddar (Cathedral City)",
+     "amount": "20 g"
+    }
+   ]
+  },
+  {
+   "group": "Dinner: pick one of 5",
+   "label": "Chicken fajita bowl",
+   "name": "Dinner 1: Chicken fajita rice bowl (about 690 kcal)",
+   "items": [
+    {
+     "food": "Your share of the cooked pot",
+     "amount": "42%"
+    },
+    {
+     "food": "In your share: Chicken breast, raw",
+     "amount": "245 g"
+    },
+    {
+     "food": "In your share: Peppers",
+     "amount": "135 g"
+    },
+    {
+     "food": "In your share: Onion",
+     "amount": "75 g"
+    },
+    {
+     "food": "In your share: Sweetcorn (drained)",
+     "amount": "75 g"
+    },
+    {
+     "food": "In your share: Olive oil",
+     "amount": "6 g"
+    },
+    {
+     "food": "Basmati rice (dry weight)",
+     "amount": "70 g"
+    }
+   ],
+   "note": "The pot for all 3 of you: 580 g chicken breast, 320 g peppers (2 peppers), 180 g onion (1 onion), 180 g sweetcorn (about ¾ of a tin), 14 g olive oil (about 1 tbsp). Shares of the cooked pot: you 42%, Sam 27%, mum 31%. Slice the chicken, peppers and onion; fry in the oil with smoked paprika, cumin, garlic and chilli; stir in the sweetcorn. Squeeze of lime. Make the spice mix yourself: shop fajita mixes often have wheat flour in them.",
+   "macros": {
+    "kcal": 692,
+    "p": 69,
+    "c": 81,
+    "f": 11
+   }
+  },
+  {
+   "group": "Dinner: pick one of 5",
+   "label": "Turkey chilli",
+   "name": "Dinner 2: Turkey chilli with a jacket potato (about 710 kcal)",
+   "items": [
+    {
+     "food": "Your share of the cooked pot",
+     "amount": "42%"
+    },
+    {
+     "food": "In your share: Turkey breast mince, 2% fat, raw",
+     "amount": "220 g"
+    },
+    {
+     "food": "In your share: Kidney beans (drained)",
+     "amount": "85 g"
+    },
+    {
+     "food": "In your share: Chopped tomatoes",
+     "amount": "170 g"
+    },
+    {
+     "food": "In your share: Onion",
+     "amount": "70 g"
+    },
+    {
+     "food": "In your share: Peppers",
+     "amount": "70 g"
+    },
+    {
+     "food": "In your share: Olive oil",
+     "amount": "3 g"
+    },
+    {
+     "food": "Potatoes (raw weight)",
+     "amount": "325 g"
+    }
+   ],
+   "note": "The pot for all 3 of you: 520 g turkey breast mince, 2% fat, 200 g kidney beans (about 1 tin), 400 g chopped tomatoes (about 1 tin), 160 g onion (1 onion), 160 g peppers (1 pepper), 8 g olive oil (about 2 tsp). Shares of the cooked pot: you 42%, Sam 28%, mum 30%. Fry the onion and pepper in the oil, brown the mince, add chilli powder, cumin, paprika and garlic, then the tomatoes and beans. Simmer 20 minutes. Bake the potatoes (about 1 hour at 200°C, or microwave then crisp in the oven).",
+   "macros": {
+    "kcal": 705,
+    "p": 72,
+    "c": 81,
+    "f": 9
+   }
+  },
+  {
+   "group": "Dinner: pick one of 5",
+   "label": "Spaghetti bolognese",
+   "name": "Dinner 3: Beef and turkey bolognese with gluten free spaghetti (about 690 kcal)",
+   "items": [
+    {
+     "food": "Your share of the cooked pot",
+     "amount": "41%"
+    },
+    {
+     "food": "In your share: Beef mince, 5% fat, raw",
+     "amount": "125 g"
+    },
+    {
+     "food": "In your share: Turkey breast mince, 2% fat, raw",
+     "amount": "125 g"
+    },
+    {
+     "food": "In your share: Chopped tomatoes",
+     "amount": "250 g"
+    },
+    {
+     "food": "In your share: Onion",
+     "amount": "85 g"
+    },
+    {
+     "food": "In your share: Carrot",
+     "amount": "85 g"
+    },
+    {
+     "food": "In your share: Tomato purée",
+     "amount": "20 g"
+    },
+    {
+     "food": "Gluten free spaghetti (dry weight)",
+     "amount": "70 g"
+    }
+   ],
+   "note": "The pot for all 3 of you: 310 g beef mince, 5% fat, 310 g turkey breast mince, 2% fat, 610 g chopped tomatoes (about 1½ tins), 200 g onion (1½ onions), 200 g carrot (2½ carrots), 50 g tomato purée. Shares of the cooked pot: you 41%, Sam 27%, mum 31%. Brown both minces in a dry pan (5% beef needs no oil), add the onion, grated carrot and garlic, then the tomatoes, purée and dried mixed herbs. Simmer 25 minutes. Cook the gluten free spaghetti in its own pan.",
+   "macros": {
+    "kcal": 695,
+    "p": 69,
+    "c": 81,
+    "f": 10
+   }
+  },
+  {
+   "group": "Dinner: pick one of 5",
+   "label": "Chicken stir-fry",
+   "name": "Dinner 4: Chicken stir-fry with rice noodles (about 710 kcal)",
+   "items": [
+    {
+     "food": "Your share of the cooked pot",
+     "amount": "42%"
+    },
+    {
+     "food": "In your share: Chicken breast, raw",
+     "amount": "245 g"
+    },
+    {
+     "food": "In your share: Stir-fry veg",
+     "amount": "285 g"
+    },
+    {
+     "food": "In your share: Gluten free tamari (soy sauce)",
+     "amount": "20 ml"
+    },
+    {
+     "food": "In your share: Olive oil",
+     "amount": "6 g"
+    },
+    {
+     "food": "Gluten free rice noodles (dry weight)",
+     "amount": "80 g"
+    }
+   ],
+   "note": "The pot for all 3 of you: 580 g chicken breast, 680 g stir-fry veg, 45 ml gluten free tamari, 14 g olive oil (about 1 tbsp). Shares of the cooked pot: you 42%, Sam 27%, mum 31%. Fry thin strips of chicken in the oil, add garlic and ginger, then the veg for 3 minutes, then the tamari. Soak or boil the rice noodles and toss them in. Use tamari, not normal soy sauce: normal soy sauce has wheat in it.",
+   "macros": {
+    "kcal": 706,
+    "p": 71,
+    "c": 80,
+    "f": 10
+   }
+  },
+  {
+   "group": "Dinner: pick one of 5",
+   "label": "Cod and potatoes",
+   "name": "Dinner 5: Cod, roast potatoes and peas (about 690 kcal)",
+   "items": [
+    {
+     "food": "Cod (weighed frozen)",
+     "amount": "305 g"
+    },
+    {
+     "food": "Frozen peas",
+     "amount": "135 g"
+    },
+    {
+     "food": "Olive oil",
+     "amount": "5 g"
+    },
+    {
+     "food": "Potatoes (raw weight)",
+     "amount": "425 g"
+    }
+   ],
+   "note": "For all 3 of you: about 760 g cod, plus each person's own potatoes and peas below. Cube the potatoes, toss in the oil and roast 35 to 40 minutes at 200°C. Bake the cod from frozen for 20 to 25 minutes with lemon, garlic and black pepper. Boil the peas for 3 minutes. Each person's cod is weighed on its own.",
+   "macros": {
+    "kcal": 690,
+    "p": 69,
+    "c": 80,
+    "f": 9
+   }
+  },
+  {
+   "name": "Snacks (about 675 kcal)",
+   "items": [
+    {
+     "food": "Unsalted rice cakes (Lidl)",
+     "amount": "6"
+    },
+    {
+     "food": "Runny honey (Rowse)",
+     "amount": "60 g"
+    },
+    {
+     "food": "Breakfast topper fruit (Freshona)",
+     "amount": "250 g"
+    },
+    {
+     "food": "Coco Pops",
+     "amount": "50 g"
+    }
+   ]
+  }
+ ],
+ "supplements": [],
+ "swaps": [],
+ "notes": [
+  "Breakfast, lunch and snacks come to about 2,060 kcal (about 110 g protein, 320 g carbs and 40 g fat). Each dinner is about 70 g protein, 80 g carbs and 10 g fat.",
+  "With any of the 5 dinners your day comes to 2,750 to 2,770 kcal: 179 to 182 g protein, 400 to 401 g carbs and 49 to 51 g fat.",
+  "Weigh rice, pasta and noodles dry, potatoes raw, and meat and fish raw. To share a pot: weigh the empty pan first, weigh it again with the cooked food in, take the pan away, then each person takes their % of that weight.",
+  "The week this shopping list is for: Mon chicken fajita bowl, Tue turkey chilli, Wed spaghetti bolognese, Thu chicken stir-fry, Fri cod and potatoes, Sat turkey chilli, Sun spaghetti bolognese. Cook the chilli and the bolognese once for 2 nights each and keep the second half in the fridge. Swap the days round as you like.",
+  "Amounts are as you log them in your tracking app."
+ ],
+ "shopping_title": "Family shopping list: Simon, Anna and Sam",
+ "shopping_note": "One week for all three of you, bought together: Lidl first, then Sainsbury's for the gluten free things, turkey and cod. Lidl doesn't put its prices online, so its prices are rough. Everything for the dinners and for your mum is dairy free and gluten free.",
+ "shopping": [
+  {
+   "shop": "Lidl",
+   "item": "Crownfield porridge oats, 1 kg",
+   "amount": "2 bags",
+   "price": "£2.10",
+   "note": "(Sam, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Freshona frozen summer fruits, 500 g",
+   "amount": "7 bags",
+   "price": "£12.53",
+   "note": "(Anna, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Freshona frozen breakfast topper fruit, 500 g",
+   "amount": "4 bags",
+   "price": "£7.96",
+   "note": "(Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Alesto walnuts, 200 g",
+   "amount": "2 bags",
+   "price": "£3.98",
+   "note": "(Anna, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Woodcote 12 medium free range eggs",
+   "amount": "2 boxes",
+   "price": "£4.98",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Cherry tomatoes, 250 g",
+   "amount": "3 punnets",
+   "price": "£2.37",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Bananas, loose",
+   "amount": "14",
+   "price": "£2.10",
+   "note": "(Anna, Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Smooth peanut butter, 340 g",
+   "amount": "1 jar",
+   "price": "£1.29",
+   "note": "(Anna, Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Unsalted rice cakes, 100 g (about 12)",
+   "amount": "4 packs",
+   "price": "£2.60",
+   "note": "(Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Golden Sun basmati rice, 1 kg",
+   "amount": "1 bag",
+   "price": "£1.69",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Mature cheddar, 400 g",
+   "amount": "1 block",
+   "price": "£2.49",
+   "note": "(Sam, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "British chicken breast fillets, 1 kg",
+   "amount": "4 packs",
+   "price": "£27.16",
+   "note": "(dinners, Sam, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "British beef mince 5% fat, 500 g",
+   "amount": "2 packs",
+   "price": "£9.98",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Wholemeal tortilla wraps, 8 pack",
+   "amount": "4 packs",
+   "price": "£4.36",
+   "note": "(Sam, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Semi-skimmed milk, 4 pints (2.27 L)",
+   "amount": "1 bottle",
+   "price": "£1.45",
+   "note": "(Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Mixed salad, 200 g",
+   "amount": "2 bags",
+   "price": "£1.58",
+   "note": "(Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Apples, loose",
+   "amount": "7",
+   "price": "£2.10",
+   "note": "(Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Red kidney beans in water, 400 g tin (240 g drained)",
+   "amount": "2 tins",
+   "price": "£0.78",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Chopped tomatoes, 400 g tin",
+   "amount": "6 tins",
+   "price": "£2.52",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Sweetcorn in water, 326 g tin (260 g drained)",
+   "amount": "1 tin",
+   "price": "£0.55",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Brown onions, 1 kg (about 7)",
+   "amount": "1 bag",
+   "price": "£0.89",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Peppers, 3 pack",
+   "amount": "2 packs",
+   "price": "£2.18",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Carrots, 1 kg",
+   "amount": "1 bag",
+   "price": "£0.55",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Tomato purée, 200 g tube",
+   "amount": "1 tube",
+   "price": "£0.55",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Stir fry vegetable mix, about 320 g",
+   "amount": "3 bags",
+   "price": "£3.27",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Freshona frozen garden peas, 1 kg",
+   "amount": "1 bag",
+   "price": "£1.35",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "White potatoes, 2 kg",
+   "amount": "2 bags",
+   "price": "£2.58",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Garlic, 4 bulbs",
+   "amount": "1 pack",
+   "price": "£0.69",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Lemon",
+   "amount": "1",
+   "price": "£0.30",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "British 2% fat turkey breast mince, 500 g",
+   "amount": "4 packs",
+   "price": "£19.80",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Cod steaks, frozen, 520 g",
+   "amount": "2 packs",
+   "price": "£11.00",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Free From oats (gluten free), 450 g",
+   "amount": "1 bag",
+   "price": "£1.70",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Free From brown sliced bread (gluten free), 535 g",
+   "amount": "2 loaves",
+   "price": "£3.80",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Alpro soya original drink, 1 L",
+   "amount": "3 cartons",
+   "price": "£6.30",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Alpro plain soya yogurt, 500 g",
+   "amount": "3 tubs",
+   "price": "£5.70",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Free From spaghetti (gluten free), 500 g",
+   "amount": "2 bags",
+   "price": "£1.50",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Thai Dragon pad thai rice noodles (gluten free), 200 g",
+   "amount": "2 packs",
+   "price": "£2.50",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Arla skyr natural, 1 kg",
+   "amount": "3 tubs",
+   "price": "£9.60",
+   "note": "(Simon)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Rowse runny honey, 340 g",
+   "amount": "3 jars",
+   "price": "£9.00",
+   "note": "(Anna, Simon)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Kellogg's Coco Pops, 480 g",
+   "amount": "1 box",
+   "price": "£3.30",
+   "note": "(Simon)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Kikkoman gluten free tamari, 250 ml",
+   "amount": "1, if you're out",
+   "price": "£3.00",
+   "note": "(stir-fry; lasts about 5 weeks)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Olive oil, 500 ml",
+   "amount": "1, if you're out",
+   "price": "£3.99",
+   "note": "(all dinners; lasts about 6 weeks)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Plain spices: chilli powder, ground cumin, smoked paprika, garlic granules, dried mixed herbs",
+   "amount": "1 each, if you're out",
+   "price": "£3.45",
+   "note": "(check each says gluten free or has nothing but the spice in it)"
+  }
+ ]
+}

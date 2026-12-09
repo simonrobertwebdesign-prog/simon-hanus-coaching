@@ -1,0 +1,307 @@
+{
+ "shopping_title": "Family shopping list: Simon, Anna and Sam",
+ "shopping_note": "One week for all three of you, bought together: Lidl first, then Sainsbury's for the gluten free things, turkey and cod. Lidl doesn't put its prices online, so its prices are rough. Everything for the dinners and for your mum is dairy free and gluten free.",
+ "shopping": [
+  {
+   "shop": "Lidl",
+   "item": "Crownfield porridge oats, 1 kg",
+   "amount": "2 bags",
+   "price": "£2.10",
+   "note": "(Sam, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Freshona frozen summer fruits, 500 g",
+   "amount": "7 bags",
+   "price": "£12.53",
+   "note": "(Anna, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Freshona frozen breakfast topper fruit, 500 g",
+   "amount": "4 bags",
+   "price": "£7.96",
+   "note": "(Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Alesto walnuts, 200 g",
+   "amount": "2 bags",
+   "price": "£3.98",
+   "note": "(Anna, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Woodcote 12 medium free range eggs",
+   "amount": "2 boxes",
+   "price": "£4.98",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Cherry tomatoes, 250 g",
+   "amount": "3 punnets",
+   "price": "£2.37",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Bananas, loose",
+   "amount": "14",
+   "price": "£2.10",
+   "note": "(Anna, Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Smooth peanut butter, 340 g",
+   "amount": "1 jar",
+   "price": "£1.29",
+   "note": "(Anna, Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Unsalted rice cakes, 100 g (about 12)",
+   "amount": "4 packs",
+   "price": "£2.60",
+   "note": "(Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Golden Sun basmati rice, 1 kg",
+   "amount": "1 bag",
+   "price": "£1.69",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Mature cheddar, 400 g",
+   "amount": "1 block",
+   "price": "£2.49",
+   "note": "(Sam, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "British chicken breast fillets, 1 kg",
+   "amount": "4 packs",
+   "price": "£27.16",
+   "note": "(dinners, Sam, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "British beef mince 5% fat, 500 g",
+   "amount": "2 packs",
+   "price": "£9.98",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Wholemeal tortilla wraps, 8 pack",
+   "amount": "4 packs",
+   "price": "£4.36",
+   "note": "(Sam, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Semi-skimmed milk, 4 pints (2.27 L)",
+   "amount": "1 bottle",
+   "price": "£1.45",
+   "note": "(Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Mixed salad, 200 g",
+   "amount": "2 bags",
+   "price": "£1.58",
+   "note": "(Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Apples, loose",
+   "amount": "7",
+   "price": "£2.10",
+   "note": "(Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Red kidney beans in water, 400 g tin (240 g drained)",
+   "amount": "2 tins",
+   "price": "£0.78",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Chopped tomatoes, 400 g tin",
+   "amount": "6 tins",
+   "price": "£2.52",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Sweetcorn in water, 326 g tin (260 g drained)",
+   "amount": "1 tin",
+   "price": "£0.55",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Brown onions, 1 kg (about 7)",
+   "amount": "1 bag",
+   "price": "£0.89",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Peppers, 3 pack",
+   "amount": "2 packs",
+   "price": "£2.18",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Carrots, 1 kg",
+   "amount": "1 bag",
+   "price": "£0.55",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Tomato purée, 200 g tube",
+   "amount": "1 tube",
+   "price": "£0.55",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Stir fry vegetable mix, about 320 g",
+   "amount": "3 bags",
+   "price": "£3.27",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Freshona frozen garden peas, 1 kg",
+   "amount": "1 bag",
+   "price": "£1.35",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "White potatoes, 2 kg",
+   "amount": "2 bags",
+   "price": "£2.58",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Garlic, 4 bulbs",
+   "amount": "1 pack",
+   "price": "£0.69",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Lemon",
+   "amount": "1",
+   "price": "£0.30",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "British 2% fat turkey breast mince, 500 g",
+   "amount": "4 packs",
+   "price": "£19.80",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Cod steaks, frozen, 520 g",
+   "amount": "2 packs",
+   "price": "£11.00",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Free From oats (gluten free), 450 g",
+   "amount": "1 bag",
+   "price": "£1.70",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Free From brown sliced bread (gluten free), 535 g",
+   "amount": "2 loaves",
+   "price": "£3.80",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Alpro soya original drink, 1 L",
+   "amount": "3 cartons",
+   "price": "£6.30",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Alpro plain soya yogurt, 500 g",
+   "amount": "3 tubs",
+   "price": "£5.70",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Free From spaghetti (gluten free), 500 g",
+   "amount": "2 bags",
+   "price": "£1.50",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Thai Dragon pad thai rice noodles (gluten free), 200 g",
+   "amount": "2 packs",
+   "price": "£2.50",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Arla skyr natural, 1 kg",
+   "amount": "3 tubs",
+   "price": "£9.60",
+   "note": "(Simon)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Rowse runny honey, 340 g",
+   "amount": "3 jars",
+   "price": "£9.00",
+   "note": "(Anna, Simon)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Kellogg's Coco Pops, 480 g",
+   "amount": "1 box",
+   "price": "£3.30",
+   "note": "(Simon)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Kikkoman gluten free tamari, 250 ml",
+   "amount": "1, if you're out",
+   "price": "£3.00",
+   "note": "(stir-fry; lasts about 5 weeks)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Olive oil, 500 ml",
+   "amount": "1, if you're out",
+   "price": "£3.99",
+   "note": "(all dinners; lasts about 6 weeks)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Plain spices: chilli powder, ground cumin, smoked paprika, garlic granules, dried mixed herbs",
+   "amount": "1 each, if you're out",
+   "price": "£3.45",
+   "note": "(check each says gluten free or has nothing but the spice in it)"
+  }
+ ]
+}

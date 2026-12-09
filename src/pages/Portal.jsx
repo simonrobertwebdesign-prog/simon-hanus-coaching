@@ -538,6 +538,41 @@ function Logger({ day, workouts, onClose, onSaved }) {
   );
 }
 
+// Meals that share a "group" (e.g. 5 dinners to pick from) show as one block with a choice of which to see.
+// Simon, 9 Dec 2026: "make 5 of the dinner meals".
+function mealBlocks(meals = []) {
+  const out = [];
+  for (const m of meals) {
+    const last = out[out.length - 1];
+    if (m.group && last?.options && last.group === m.group) last.options.push(m);
+    else if (m.group) out.push({ group: m.group, options: [m] });
+    else out.push({ meal: m });
+  }
+  return out;
+}
+
+function MealChoice({ group, options }) {
+  const [pick, setPick] = useState(0);
+  const m = options[pick] || options[0];
+  return (
+    <div className="meal">
+      <b>{group}<span className="small muted" style={{ display: "block", fontWeight: 400 }}>{options.length} choices, any night</span></b>
+      <div className="stack" style={{ "--gap": "10px" }}>
+        <div className="choices" role="group" aria-label={group}>
+          {options.map((o, i) => (
+            <button key={o.name} type="button" className="choice" aria-pressed={i === pick} onClick={() => setPick(i)}>{o.label || o.name}</button>
+          ))}
+        </div>
+        <div aria-live="polite">
+          <p style={{ fontWeight: 700, margin: "0 0 6px" }}>{m.name}</p>
+          <ul>{m.items.map((it, k) => <li key={k}><span>{it.food}</span><span>{it.amount}</span></li>)}</ul>
+          {m.note && <p className="small muted" style={{ marginTop: 10 }}>{m.note}</p>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function FoodView({ plan, tier }) {
   const c = plan.content;
   return (
@@ -556,12 +591,12 @@ function FoodView({ plan, tier }) {
       </div>
       <div className="panel">
         <h2 data-h="3">Your meals</h2>
-        {c.meals.map((m) => (
-          <div className="meal" key={m.name}>
-            <b>{m.name}</b>
-            <ul>{m.items.map((it, k) => <li key={k}><span>{it.food}</span><span>{it.amount}</span></li>)}</ul>
+        {mealBlocks(c.meals).map((b) => (b.options ? <MealChoice key={b.group} group={b.group} options={b.options} /> : (
+          <div className="meal" key={b.meal.name}>
+            <b>{b.meal.name}</b>
+            <ul>{b.meal.items.map((it, k) => <li key={k}><span>{it.food}</span><span>{it.amount}</span></li>)}</ul>
           </div>
-        ))}
+        )))}
       </div>
       {c.supplements?.length > 0 && (
         <div className="panel">

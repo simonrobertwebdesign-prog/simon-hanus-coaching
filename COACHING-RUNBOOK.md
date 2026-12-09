@@ -54,6 +54,7 @@ Only look: never retry, refund, cancel or change a subscription yourself.
 - Flag "Using steroids or other PEDs now": **don't draft**. Tell Simon first. Never give advice on steroids or PEDs. Past use: just note it.
 - Flag "Under 18": coach exactly like everyone else (Coaching Rules), food included. There are no progress photos for under-18s; use lifts, weigh-ins and check-ins.
 - Food plans: meals are mostly whole, natural foods. Protein powder is fine in a meal if it's needed to hit protein.
+- Meal choices (added 9 Dec): meals that share a `group` (e.g. `"Dinner: pick one of 5"`) show on the client's Food page as one block with a button per meal (`label` is the button text). A meal can also have a `note` (shown under it, and in the PDF), e.g. the pot recipe for a family dinner. Simon (9 Dec): "make 5 of the dinner meals".
 - Any other supplements go in the food plan's own `supplements` list (`{ name, dose, when, why }`), never mixed into the meals. Keep doses within official safe upper limits (e.g. extra magnesium from supplements: 250–350 mg a day); anything above that, or for a client on medicine or with a health condition, mark `big_change` and say why in the report.
 - Injuries and joint problems: plan around them and say how in the notes.
 - Draft the training plan and the food plan from Coaching Rules (sections 0–3) and the lessons.

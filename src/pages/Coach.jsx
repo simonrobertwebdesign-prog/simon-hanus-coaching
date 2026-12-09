@@ -6,7 +6,7 @@ import { Brand, Empty, Field, Icon, Loading, Modal, Plate, PlanChip, useToast } 
 import { LineChart, Bars } from "../components/Chart";
 import { PhotoCompare } from "../components/PhotoCompare";
 import { adherence, bodySummary, checkinState, checkinSummary, lastLogged, lifts, sheetRow, startingCalories, strengthSeries, weeklySessions } from "../lib/insights";
-import { cx, fmtDate, fmtDay, initials, kg, relDay, today, wt } from "../lib/util";
+import { cx, fmtDate, fmtDay, initials, kg, relDay, today, wt, entryTimed, setText } from "../lib/util";
 import { installAgent } from "../lib/agent";
 import { giftWork, giftCount, monthsWithUs, MAX_FRIENDS } from "../lib/gifts";
 import { LIBRARY, findExercise } from "../lib/exercises";
@@ -581,8 +581,8 @@ function Overview({ b, reload }) {
               {list.slice(0, 10).map((l) => (
                 <tr key={l.name}>
                   <td>{l.name}</td>
-                  <td>{wt(l.first.set.weight)}×{l.first.set.reps}</td>
-                  <td>{wt(l.last.set.weight)}×{l.last.set.reps}</td>
+                  <td>{setText(l.first.set, l.timed)}</td>
+                  <td>{setText(l.last.set, l.timed)}</td>
                   <td className={l.change > 0 ? "up" : l.change < 0 ? "down" : ""}>{l.changeText}</td>
                   <td>{l.stalled ? <span className="chip amber">Stalled</span> : <span className="chip green">Moving</span>}</td>
                 </tr>
@@ -597,7 +597,7 @@ function Overview({ b, reload }) {
           {b.workouts.slice(0, 6).map((w) => (
             <div key={w.id} className="hist-row">
               <span className="small muted">{fmtDay(w.date)}</span>
-              <span><b>{w.day_name}</b><span className="small muted">{(w.entries || []).slice(0, 3).map((e) => { const s = e.sets.filter((x) => x.done); return s.length ? `${e.exercise} ${wt(s[0].weight)}×${s.map((x) => x.reps).join("/")}` : null; }).filter(Boolean).join(", ")}</span></span>
+              <span><b>{w.day_name}</b><span className="small muted">{(w.entries || []).slice(0, 3).map((e) => { const s = e.sets.filter((x) => x.done); return s.length ? `${e.exercise} ${entryTimed(e) ? s.map((x) => x.reps).join("/") + " s" : `${wt(s[0].weight)}×${s.map((x) => x.reps).join("/")}`}` : null; }).filter(Boolean).join(", ")}</span></span>
               {w.notes ? <span className="chip blue">Note</span> : <span />}
             </div>
           ))}

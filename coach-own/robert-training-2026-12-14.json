@@ -1,0 +1,329 @@
+{
+ "content": {
+  "title": "Upper, lower, push, pull, legs: 5 days",
+  "summary": "Five gym days built round your week (Mon, Tue, Thu, Fri, Sat), about 90 minutes each. Every muscle twice a week, with extra sets for your shoulders and back. Joint-friendly picks: machines, cables and dumbbells, with the heavy lifts kept a few reps short of failure.",
+  "schedule": "Mon upper, Tue lower, Thu push, Fri pull, Sat legs. Wed and Sun off.",
+  "effort": "Most sets 0 to 2 reps from failure. Last set of machine, cable and small-muscle exercises to failure. Hack squat, Romanian deadlift and the presses: 1 to 3 reps left, never to failure.",
+  "progression": "When you hit the top of the rep range on all sets, add the smallest weight jump next time. Same set-up and range of motion every time, so the numbers mean something.",
+  "days": [
+   {
+    "name": "Monday: Upper",
+    "focus": "Shoulders, back, chest, arms",
+    "exercises": [
+     {
+      "name": "Incline dumbbell press",
+      "sets": 3,
+      "reps": "8-10",
+      "rest": "2-3 min",
+      "notes": "1 to 2 reps left, never to failure"
+     },
+     {
+      "name": "Lat pulldown",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": "2 min"
+     },
+     {
+      "name": "Seated dumbbell press",
+      "sets": 3,
+      "reps": "8-10",
+      "rest": "2-3 min",
+      "notes": "1 to 2 reps left"
+     },
+     {
+      "name": "Chest-supported row",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": "2 min"
+     },
+     {
+      "name": "Lateral raise",
+      "sets": 3,
+      "reps": "12-15",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     },
+     {
+      "name": "Rear delt fly",
+      "sets": 2,
+      "reps": "12-15",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     },
+     {
+      "name": "Cable fly",
+      "sets": 2,
+      "reps": "12-15",
+      "rest": "1-2 min"
+     },
+     {
+      "name": "EZ-bar curl",
+      "sets": 2,
+      "reps": "8-12",
+      "rest": "1-2 min"
+     },
+     {
+      "name": "Triceps pushdown",
+      "sets": 2,
+      "reps": "10-12",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     }
+    ]
+   },
+   {
+    "name": "Tuesday: Lower",
+    "focus": "Quads, hamstrings, calves, abs, plus side delts",
+    "exercises": [
+     {
+      "name": "Hack squat",
+      "sets": 3,
+      "reps": "6-10",
+      "rest": "2-3 min",
+      "notes": "1 to 3 reps left, never to failure"
+     },
+     {
+      "name": "Romanian deadlift",
+      "sets": 3,
+      "reps": "8-10",
+      "rest": "2-3 min",
+      "notes": "1 to 3 reps left, never to failure"
+     },
+     {
+      "name": "Leg extension",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     },
+     {
+      "name": "Seated leg curl",
+      "sets": 3,
+      "reps": "10-12",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     },
+     {
+      "name": "Standing calf raise",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": "1-2 min",
+      "notes": "Pause 1 second at the bottom"
+     },
+     {
+      "name": "Lateral raise",
+      "sets": 3,
+      "reps": "12-15",
+      "rest": "1-2 min",
+      "notes": "Extra shoulder sets: one of your 2 priority muscles"
+     },
+     {
+      "name": "Cable crunch",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": "1-2 min"
+     }
+    ]
+   },
+   {
+    "name": "Thursday: Push",
+    "focus": "Chest, shoulders, triceps",
+    "exercises": [
+     {
+      "name": "Machine chest press",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": "2 min"
+     },
+     {
+      "name": "Seated dumbbell press",
+      "sets": 3,
+      "reps": "8-10",
+      "rest": "2-3 min",
+      "notes": "1 to 2 reps left"
+     },
+     {
+      "name": "Incline machine press",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": "2 min"
+     },
+     {
+      "name": "Lateral raise",
+      "sets": 4,
+      "reps": "12-20",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     },
+     {
+      "name": "Cable fly",
+      "sets": 2,
+      "reps": "12-15",
+      "rest": "1-2 min"
+     },
+     {
+      "name": "Overhead cable triceps extension",
+      "sets": 3,
+      "reps": "10-12",
+      "rest": "1-2 min"
+     },
+     {
+      "name": "Triceps pushdown",
+      "sets": 2,
+      "reps": "12-15",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     }
+    ]
+   },
+   {
+    "name": "Friday: Pull",
+    "focus": "Back, rear delts, biceps",
+    "exercises": [
+     {
+      "name": "Pull-up",
+      "sets": 3,
+      "reps": "6-10",
+      "rest": "2-3 min",
+      "notes": "Use the assisted pull-up machine if you can't get 6"
+     },
+     {
+      "name": "Seated cable row",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": "2 min"
+     },
+     {
+      "name": "Straight-arm cable pulldown",
+      "sets": 3,
+      "reps": "12-15",
+      "rest": "1-2 min"
+     },
+     {
+      "name": "Face pull",
+      "sets": 3,
+      "reps": "12-15",
+      "rest": "1-2 min"
+     },
+     {
+      "name": "Rear delt fly",
+      "sets": 3,
+      "reps": "12-15",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     },
+     {
+      "name": "Lateral raise",
+      "sets": 3,
+      "reps": "12-15",
+      "rest": "1-2 min"
+     },
+     {
+      "name": "Incline dumbbell curl",
+      "sets": 3,
+      "reps": "10-12",
+      "rest": "1-2 min"
+     }
+    ]
+   },
+   {
+    "name": "Saturday: Legs",
+    "focus": "Legs, glutes, abs, plus back",
+    "exercises": [
+     {
+      "name": "Leg press",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": "2-3 min",
+      "notes": "1 to 2 reps left"
+     },
+     {
+      "name": "Dumbbell split squat",
+      "sets": 2,
+      "reps": "8-12 each leg",
+      "rest": "2 min"
+     },
+     {
+      "name": "Lying leg curl",
+      "sets": 4,
+      "reps": "10-12",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     },
+     {
+      "name": "Leg extension",
+      "sets": 2,
+      "reps": "12-15",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     },
+     {
+      "name": "Hip thrust",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": "2 min"
+     },
+     {
+      "name": "Chest-supported row",
+      "sets": 3,
+      "reps": "10-12",
+      "rest": "2 min",
+      "notes": "Extra back sets: one of your 2 priority muscles"
+     },
+     {
+      "name": "Seated calf raise",
+      "sets": 3,
+      "reps": "12-15",
+      "rest": "1-2 min"
+     },
+     {
+      "name": "Plank",
+      "sets": 2,
+      "reps": "30-60 sec hold",
+      "rest": "1-2 min"
+     }
+    ]
+   }
+  ],
+  "notes": [
+   "Weights are in kg.",
+   "Warm up with 1 or 2 lighter sets on the first exercise of each day before your working sets.",
+   "Rest: big lifts 2 to 3 minutes, others 1 to 2 minutes.",
+   "Every 6 to 8 weeks, or if your lifts go down 2 sessions in a row, take an easier week: half the sets, 3 to 4 reps left.",
+   "Lower each rep slowly (2 to 3 seconds) and use the full range, especially at the stretch.",
+   "Any pain: swap the exercise and tell your coach. Don't push through it."
+  ]
+ },
+ "why": [
+  {
+   "point": "5 days: upper, lower, push, pull, legs",
+   "why": "He trains Mon, Tue, Thu, Fri and Sat. Coaching Rules: 5 days → upper/lower plus push/pull/legs; every muscle at least twice a week.",
+   "effect": "Every muscle gets hit twice a week round his days, with Wed and Sun off."
+  },
+  {
+   "point": "20-23 sets a session",
+   "why": "90-minute sessions fit about 22-24 sets (Coaching Rules, about 3 minutes a set with rest). 5+ years training = advanced: 12-20 sets per muscle a week.",
+   "effect": "Chest 13, quads 13, hamstrings 11.5, biceps 12.5, triceps 14.5 sets a week (helpers count half)."
+  },
+  {
+   "point": "Extra for shoulders and back",
+   "why": "His 2 priority muscles. Coaching Rules: priority muscles up to about 20-25 sets a week; no more than 6-8 hard sets for one muscle in a session.",
+   "effect": "Back 21 sets a week, side delts 16, rear delts 11 (front delts 9, mostly from presses). Extra lateral raises on lower day and rows on legs day."
+  },
+  {
+   "point": "Joint-friendly choices",
+   "why": "He's 47 (Claude's choice, not a set rule): hack squat and leg press instead of back squat, mostly machines, cables and dumbbells, heavy lifts 1-3 reps from failure.",
+   "effect": "Same muscle work with less strain on knees, back and shoulders."
+  },
+  {
+   "point": "Effort, progression and easier weeks",
+   "why": "Coaching Rules: 0-2 reps left, last set of machines and small muscles to failure, double progression; high volume → a planned easier week every 6-8 weeks.",
+   "effect": "He adds weight when he hits the top of the range on all sets."
+  },
+  {
+   "point": "Steroid answer: Yes, now",
+   "why": "Simon (14 Dec): \"the steroid thing does not matter that much i just want to know when i am coaching someone\".",
+   "effect": "Plan built the normal way. No advice on steroids or PEDs."
+  }
+ ]
+}

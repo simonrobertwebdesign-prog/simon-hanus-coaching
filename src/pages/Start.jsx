@@ -41,7 +41,7 @@ const blank = {
   weight_trend: "", dieting: "", calories_now: "", protein_now: "", maintenance_known: "", scales: [], normal_day: "", eating_out: "", food_style: "", supps_open: "", shops: [], shops_other: "", shop_size: "", shop_where: "", found_us: "", came_from: "", anything_else: "",
   day_shape: "", household: "", prep: "", kitchen: [],
   diet: "", allergies: "", likes: "", dislikes: "", meals: "", cooking: "", budget: "", alcohol: "", tracking: "", supplements: "",
-  health: {}, health_details: "", peds: "", peds_details: "",
+  health: {}, health_details: "", peds: "",
   guardian_name: "", guardian_email: "", guardian_agree: false,
   agree_terms: false, agree_start: false, agree_data: false, agree_results: false,
 };
@@ -156,8 +156,10 @@ export function Start({ route, session }) {
     const { height_cm, weight_kg } = metric();
     const extra = [];
     if (minor) extra.push(`Under 18 (age ${a.age}). Parent/guardian ${a.guardian_name.trim()} (${a.guardian_email.trim()}) agreed.`);
-    if (a.peds === "Yes, now") extra.push("Using steroids or other PEDs now" + (a.peds_details.trim() ? ": " + a.peds_details.trim() : ""));
-    const clean = minor ? { ...a, agree_results: false } : { ...a, guardian_name: "", guardian_email: "", guardian_agree: false };
+    if (a.peds === "Yes, now") extra.push("Using steroids or other PEDs now");
+    // Steroids: only never / in the past / now, nothing more (Simon, 14 Dec). Older saved answers may still hold details.
+    const { peds_details: _drop, ...rest } = a;
+    const clean = minor ? { ...rest, agree_results: false } : { ...rest, guardian_name: "", guardian_email: "", guardian_agree: false };
     // A friend's code that came through a link is kept with the answers, so the coach can see whose it was.
     const answers = { ...forPlan(clean, plan), height_cm, weight_kg, gift_code: savedCode() || undefined, _flags: [...flags, ...extra], submitted_at: new Date().toISOString() };
     await api.startClient({ plan, full_name: `${a.first_name} ${a.last_name}`.trim(), answers });
@@ -691,17 +693,11 @@ export function Start({ route, session }) {
                 <div className="yn">
                   <div>
                     Have you ever used steroids or other performance-enhancing drugs (PEDs)?
+                    <small className="muted" style={{ display: "block", marginTop: 4 }}>Just so your coach knows. Your coach can't help or give advice with steroids or PEDs.</small>
                     {E("peds") && <div className="err-text">{E("peds")}</div>}
                   </div>
                   <Choices options={["Never", "In the past", "Yes, now"]} value={a.peds} onChange={set("peds")} label="Steroids or other PEDs" />
                 </div>
-                {(a.peds === "In the past" || a.peds === "Yes, now") && (
-                  <div style={{ marginTop: 14 }}>
-                    <Field optional label="What, and when?" hint="Kept private between you and your coach.">
-                      <input className="input" value={a.peds_details} onChange={set("peds_details")} />
-                    </Field>
-                  </div>
-                )}
                 {healthYes && (
                   <div style={{ marginTop: 22 }} className="stack">
                     <Field label="Tell us more" error={E("health_details")} hint="What it is, and anything your doctor has said.">
@@ -760,7 +756,7 @@ export function Start({ route, session }) {
                 {!minor && (
                   <label className="check">
                     <input type="checkbox" checked={a.agree_results} onChange={set("agree_results")} />
-                    <span>Optional: my coach can share my progress (without my name or face) as a result on the website.</span>
+                    <span>Optional, and only with my consent: my coach can use my progress and photos (without my name or face) in reviews on the website, to show what the coaching does.</span>
                   </label>
                 )}
                 <div className="stack" style={{ "--gap": "18px", marginTop: 18 }}>

@@ -106,7 +106,7 @@ export const COMPARE = [
 ];
 
 // Simon's own client account (6 Dec 2026: "i still also want to use my own website ... so i can be like my own client"),
-// and his mum's and brother's (8 Dec 2026: "no payments just like me just straight in", training only for now).
+// and his family's: mum and brother (8 Dec 2026: "no payments just like me just straight in"), dad (14 Dec).
 // Marked paid with this in place of a Stripe session, so the daily run never looks for a payment,
 // never drafts plans by itself and gives no friend codes. Check-ins happen once both plans are live.
 export const OWN_ACCOUNT = "own-account";

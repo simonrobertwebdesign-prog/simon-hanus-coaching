@@ -17,7 +17,7 @@ If it shows the log-in page, stop and message Simon: "Please log in to the coach
 In the page run `await SHC.todo()`. It returns:
 `checkPayments`, `plansToMake`, `plansToRedo`, `checkinsDue`, `checkinsToRedo`, `waitingForSimon`.
 
-### No-payment accounts (`own: true`): Simon, his mum and his brother
+### No-payment accounts (`own: true`): Simon, his mum, his brother and his dad
 Simon also uses the site as his own client (6 Dec 2026, his words: "i still also want to use my own website ... so i can be like my own client"). His client account is marked `own-account` instead of a Stripe session. For it: **never** look in Stripe (no payment, Monday or before-check-in checks), never draft a plan unless he asks in chat, and give no friend codes. Do his check-ins like any Premium client's (he chose that), and redo anything he sends back. `SHC.todo()` already leaves him out of the payment and new-plan lists.
 
 Simon's mum and brother use the same kind of account (8 Dec 2026, his words: "they will both sign up as them selves then we can add the training in no payments just like me just straight in"). Training only for now, both on the same home plan (`coach-own/family-training-2026-12-08.json`), no food plan. Same rules: no Stripe, no plans unless Simon asks, no friend codes. With no food plan they aren't active, so no check-ins are due; their Food and Check-ins pages say "for now".
@@ -51,7 +51,7 @@ Only look: never retry, refund, cancel or change a subscription yourself.
 ## 4. New plans (`plansToMake`)
 `await SHC.client(id)` gives the answers, flags and logs.
 - Heart, chest pain, dizziness/fainting, pregnancy or eating-disorder answers: **don't draft**. Tell Simon first.
-- Flag "Using steroids or other PEDs now": **don't draft**. Tell Simon first. Never give advice on steroids or PEDs. Past use: just note it.
+- Flag "Using steroids or other PEDs now": draft as normal and mention it to Simon in the report; it's only so he knows who he's coaching. Simon (14 Dec): "the steroid thing does not matter that much i just want to know when i am coaching someone". Never give advice on steroids or PEDs. Past use: just note it.
 - Flag "Under 18": coach exactly like everyone else (Coaching Rules), food included. There are no progress photos for under-18s; use lifts, weigh-ins and check-ins.
 - Food plans: meals are mostly whole, natural foods. Protein powder is fine in a meal if it's needed to hit protein.
 - Meal choices (added 9 Dec): meals that share a `group` (e.g. `"Dinner: pick one of 5"`) show on the client's Food page as one block with a button per meal (`label` is the button text). A meal can also have a `note` (shown under it, and in the PDF), e.g. the pot recipe for a family dinner. Simon (9 Dec): "make 5 of the dinner meals".

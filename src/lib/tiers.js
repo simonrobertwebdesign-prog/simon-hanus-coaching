@@ -40,7 +40,7 @@ export const FOLLOW_UPS = {
   cut_pace: "goal", gym_name: "where", equipment: "where", dumbbell_max: "where",
   calories_now: "tracking", protein_now: "tracking", maintenance_known: "tracking",
   shops_other: "shops", shop_size: "shops", shop_where: "shops",
-  health: "h_heart", health_details: "h_heart", peds_details: "peds",
+  health: "h_heart", health_details: "h_heart",
 };
 
 const levelOf = (k) => Q_LEVEL[k] ?? Q_LEVEL[FOLLOW_UPS[k]] ?? 1;

@@ -1,4 +1,4 @@
-"""14 Dec evening: replace dad's training draft (v4 20:12: TNF back set-up by elbow position; frequency kept)."""
+"""14 Dec evening: replace dad's training draft (v5 20:23: moved onto Heroez Gym machines; was v4 20:12 TNF back set-up)."""
 import json
 t = json.load(open("robert-training.json"))
 def lit(x):

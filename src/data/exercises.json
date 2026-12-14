@@ -152,19 +152,19 @@
     "mistakes": ["Shoulders rolling forward off the pad.", "Short reps that skip the stretch."]
   },
   {
-    "slug": "cable-fly", "name": "Cable fly", "aliases": ["Cable crossover", "Cable chest fly"],
-    "muscles": "Chest", "kit": "Cable machine with two handles",
-    "setup": ["Set both pulleys high and take a handle in each hand.", "Step forward into a short stride, slight bend in your elbows."],
+    "slug": "cable-fly", "name": "Cable fly", "aliases": ["Cable crossover", "Cable chest fly", "Machine fly", "Pec deck", "Pec fly"],
+    "muscles": "Chest", "kit": "Cable machine with two handles, or a pec fly machine",
+    "setup": ["Cable version shown: set both pulleys high and take a handle in each hand.", "Step forward into a short stride, slight bend in your elbows."],
     "steps": ["Bring your hands down and together in front of you in a hugging arc.", "Squeeze your chest when they meet.", "Let your arms open for 2–3 seconds until you feel a stretch across your chest."],
-    "tips": ["Keep the same small bend in your elbows the whole time."],
+    "tips": ["Keep the same small bend in your elbows the whole time.", "On a pec fly machine the arm path is the same: sit tall with the handles level with your chest."],
     "mistakes": ["Bending and straightening your elbows, which turns it into a press.", "Letting your arms go so far back your shoulders ache."]
   },
   {
-    "slug": "lat-pulldown", "name": "Lat pulldown", "aliases": ["Wide grip lat pulldown", "Pulldown", "Machine lat pulldown"],
+    "slug": "lat-pulldown", "name": "Lat pulldown", "aliases": ["Wide grip lat pulldown", "Pulldown", "Machine lat pulldown", "One-arm lat pulldown", "Single-arm lat pulldown", "Unilateral lat pulldown"],
     "muscles": "Back (lats) and biceps", "kit": "Lat pulldown machine",
     "setup": ["Thighs snug under the pad.", "Hands a bit wider than your shoulders.", "Lean back slightly."],
     "steps": ["Pull your elbows down towards your back pockets.", "Bring the bar to your upper chest.", "Let it rise for 2–3 seconds until your arms are straight and you feel the stretch."],
-    "tips": ["Think of your hands as hooks. Pull with your elbows."],
+    "tips": ["Think of your hands as hooks. Pull with your elbows.", "On a machine with two separate handles the arm path is the same. One arm at a time: hold the support handle with your other hand."],
     "mistakes": ["Leaning right back and swinging.", "Stopping short of straight arms at the top."]
   },
   {
@@ -176,19 +176,19 @@
     "mistakes": ["Kicking your legs to get up.", "Half reps that never reach straight arms."]
   },
   {
-    "slug": "seated-cable-row", "name": "Seated cable row", "aliases": ["Cable row", "Seated row", "Close grip cable row"],
-    "muscles": "Middle back, lats and biceps", "kit": "Cable row machine",
-    "setup": ["Sit with your feet on the plate and knees slightly bent.", "Hold the handle with straight arms, chest up."],
+    "slug": "seated-cable-row", "name": "Seated cable row", "aliases": ["Cable row", "Seated row", "Close grip cable row", "Machine row", "Row machine"],
+    "muscles": "Middle back, lats and biceps", "kit": "Cable row machine, or a row machine with a chest pad",
+    "setup": ["Cable version shown: sit with your feet on the plate and knees slightly bent.", "Hold the handle with straight arms, chest up."],
     "steps": ["Pull the handle to your stomach, elbows close to your body.", "Squeeze your shoulder blades together.", "Let your arms go forward for 2–3 seconds until you feel the stretch in your back."],
-    "tips": ["A little lean forward at the stretch is fine. Don't rock back past upright."],
+    "tips": ["A little lean forward at the stretch is fine. Don't rock back past upright.", "On a row machine with a chest pad the arm path is the same. Keep your chest on the pad."],
     "mistakes": ["Swinging your whole body to move the weight.", "Shrugging your shoulders up to your ears."]
   },
   {
     "slug": "chest-supported-row", "name": "Chest-supported row", "aliases": ["Chest supported row", "Incline dumbbell row"],
     "muscles": "Middle back, lats and rear shoulders", "kit": "Two dumbbells and an incline bench, or a row machine",
-    "setup": ["Lie face down on an incline bench, chest on the pad.", "Let the dumbbells hang straight down."],
+    "setup": ["Dumbbell version shown: lie face down on an incline bench, chest on the pad.", "Let the dumbbells hang straight down."],
     "steps": ["Pull your elbows back and up past your body.", "Squeeze your shoulder blades together.", "Lower for 2–3 seconds until your arms are straight."],
-    "tips": ["Keep your chest on the pad the whole time. That's the point of it."],
+    "tips": ["Keep your chest on the pad the whole time. That's the point of it.", "On a row machine with a chest pad the arm path is the same."],
     "mistakes": ["Lifting your chest off the pad to heave the weight.", "Only bending your arms without moving your shoulder blades."]
   },
   {

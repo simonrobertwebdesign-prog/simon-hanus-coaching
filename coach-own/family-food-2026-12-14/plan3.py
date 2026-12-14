@@ -113,7 +113,7 @@ DAY_TARGET = {
     "anna": {"kcal": 2050, "p": 110, "c": 265, "f": 60},
     "sam": {"kcal": 2150, "p": 120, "c": 285, "f": 55},
     "simon": {"kcal": 2770, "p": 180, "c": 400, "f": 50},
-    "robert": {"kcal": 3400, "p": 200, "c": 435, "f": 95},
+    "robert": {"kcal": 3400, "p": 210, "c": 430, "f": 90},  # 14 Dec 21:05: protein 2.1 g/kg (40+: top end), fat about 24%
 }
 CAP = {("sam", "potato"): 500, ("anna", "potato"): 450}  # no more than about 2 potatoes
 SIMON_REST = np.array([2060, 110, 320, 40])  # his app's breakfast, lunch and snacks
@@ -159,9 +159,9 @@ REST_VARS = {
     },
     "robert": {
         "b_skyr": ("skyr", 200, 350, 50), "b_oats": ("oats", 50, 100, 5), "b_fruit": ("fruit", 100, 200, 10),
-        "b_honey": ("honey", 0, 20, 5), "b_walnuts": ("walnuts", 10, 40, 5),
+        "b_honey": ("honey", 0, 10, 5), "b_walnuts": ("walnuts", 10, 40, 5),  # honey kept to 30 g a day in all (about 25 g sugar; NHS: under 30 g free sugars)
         "l_wrap": ("wrap", 124, 186, 62), "l_chicken": ("chicken", 120, 200, 10), "l_cheddar": ("cheddar", 20, 40, 5),
-        "s_banana": ("banana", 120, 240, 120), "s_ricecake": ("ricecake", 16.6, 49.8, 8.3), "s_pb": ("pb", 15, 30, 5), "s_milk": ("milk", 250, 500, 50),
+        "s_banana": ("banana", 120, 240, 120), "s_ricecake": ("ricecake", 16.6, 49.8, 8.3), "s_pb": ("pb", 15, 30, 5), "s_skyr": ("skyr", 150, 300, 50),
         "e_skyr": ("skyr", 150, 300, 50), "e_honey": ("honey", 0, 20, 5),
     },
     "sam": {
@@ -185,12 +185,30 @@ def rest_totals(who, x):
     return t
 
 
+# Protein in each main meal, about 0.4 g/kg (Food - Protein, Food - Meal Timing: Schoenfeld & Aragon 2018; Helms 2014 for the meals
+# either side of training). Added 14 Dec 21:05 after Simon asked to check dad's food against TNF and our sources.
+MEAL_MIN_P = {"robert": {"b": 36, "l": 36, "s": 36}}
+
+
+def meal_protein(who, x):
+    t = {}
+    for (key, (food, *_)), v in zip(REST_VARS[who].items(), x):
+        t[key[0]] = t.get(key[0], 0) + mac(food, v)[1]
+    for key, (food, g) in REST_FIXED[who].items():
+        t[key[0]] = t.get(key[0], 0) + mac(food, g)[1]
+    return t
+
+
 def rest_loss(who, x, avg_dinner):
     kcal, p, c, f = rest_totals(who, x) + avg_dinner
     T = DAY_TARGET[who]
     e = [(kcal - T["kcal"]) / T["kcal"], (p - T["p"]) / T["p"] * 1.5, (c - T["c"]) / T["c"], (f - T["f"]) / T["f"]]
     short = max(0, T["p"] - p) / T["p"] * 4
-    return sum(v * v for v in e) + short ** 2
+    meal = 0
+    if who in MEAL_MIN_P:
+        mp = meal_protein(who, x)
+        meal = sum((max(0, lo - mp.get(m, 0)) / lo * 3) ** 2 for m, lo in MEAL_MIN_P[who].items())
+    return sum(v * v for v in e) + short ** 2 + meal
 
 
 def solve_rest(who, avg_dinner):

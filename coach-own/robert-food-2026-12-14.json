@@ -1,13 +1,13 @@
 {
- "title": "Your food: 3,400 kcal, 200 g protein",
+ "title": "Your food: 3,400 kcal, 210 g protein",
  "calories": 3400,
- "protein_g": 200,
- "carbs_g": 435,
- "fat_g": 95,
+ "protein_g": 210,
+ "carbs_g": 430,
+ "fat_g": 90,
  "summary": "Built for a slow lean bulk: about your maintenance, so you keep building without gaining much fat. 5 meals with very little cooking, and a lunch you can take to work. Dinner is one of 5 family dinners, the same food as Simon, Anna and Sam, in your amount. Nothing spicy.",
  "meals": [
   {
-   "name": "Breakfast: skyr, oats and fruit (about 860 kcal)",
+   "name": "Breakfast: skyr, oats and fruit (about 850 kcal)",
    "items": [
     {
      "food": "Arla skyr natural",
@@ -19,11 +19,11 @@
     },
     {
      "food": "Frozen summer fruits",
-     "amount": "140 g"
+     "amount": "160 g"
     },
     {
      "food": "Runny honey",
-     "amount": "10 g"
+     "amount": "5 g"
     },
     {
      "food": "Walnuts",
@@ -43,6 +43,10 @@
      "amount": "120 g"
     },
     {
+     "food": "2 days a week (say Tuesday and Thursday): a small tin of pink salmon (105 g) instead of the chicken, for omega-3",
+     "amount": "1 tin"
+    },
+    {
      "food": "Grated mature cheddar",
      "amount": "40 g"
     },
@@ -57,7 +61,7 @@
    ]
   },
   {
-   "name": "Before training: 1 to 2 hours before (about 750 kcal)",
+   "name": "Before training: 1 to 2 hours before (about 730 kcal)",
    "items": [
     {
      "food": "Bananas",
@@ -65,15 +69,15 @@
     },
     {
      "food": "Unsalted rice cakes",
-     "amount": "5"
+     "amount": "6"
     },
     {
      "food": "Smooth peanut butter (on the rice cakes)",
      "amount": "30 g"
     },
     {
-     "food": "Semi-skimmed milk",
-     "amount": "350 ml"
+     "food": "Arla skyr natural (for protein before training)",
+     "amount": "200 g"
     }
    ]
   },
@@ -263,26 +267,14 @@
   {
    "name": "Creatine monohydrate",
    "dose": "5 g (1 level scoop)",
-   "when": "Once a day, every day (rest days too). Stir into your before-training milk or a glass of water",
+   "when": "Once a day, every day (rest days too). Stir into a glass of water or your before-training skyr",
    "why": "The best-proven supplement for strength and muscle. 5 g suits your size. It takes about 3 to 4 weeks to build up in your muscles, so keep taking it. Plain creatine monohydrate powder, 250 g, about £8 to £9 at Sainsbury's (about 7 weeks)."
   },
   {
    "name": "Vitamin D",
    "dose": "25 µg (1,000 IU), 1 tablet",
    "when": "Once a day with a meal, October to March (all year if you're rarely outside in daylight)",
-   "why": "UK advice is that everyone should consider vitamin D in autumn and winter, as there isn't enough sun to make it. 25 µg is a safe dose for adults (don't go over 100 µg a day in total). Sainsbury's Vitamin D 25 µg, 90 tablets, about £3.50."
-  },
-  {
-   "name": "Omega-3 fish oil",
-   "dose": "2 capsules (about 500 mg EPA and DHA)",
-   "when": "With dinner",
-   "why": "For general health, not for muscle. You get oily fish about once a week; this tops you up to about the amount usually advised (around 450 mg EPA and DHA a day). Check the back of the pack for EPA and DHA, not the big number on the front. Sainsbury's Omega 3 Fish Oil 1000 mg, 180 capsules, about £13 (3 months)."
-  },
-  {
-   "name": "Multivitamin (A to Z)",
-   "dose": "1 tablet",
-   "when": "With breakfast",
-   "why": "A cheap back-up for anything your food misses. It has a little vitamin D too, which is fine with the tablet above. Sainsbury's A-Z Multivitamins and Minerals, 60 tablets, about £3.30."
+   "why": "UK advice is that everyone should consider vitamin D in autumn and winter, as there isn't enough sun to make it, and food alone won't cover it. 25 µg is a safe dose for adults (don't go over 100 µg a day in total). Sainsbury's Vitamin D 25 µg, 90 tablets, about £3.50."
   }
  ],
  "swaps": [
@@ -293,14 +285,17 @@
   "Any dinner ↔ any of the other 4, any night"
  ],
  "notes": [
-  "Your day comes to 3,440 to 3,460 kcal: 199 to 200 g protein, 430 to 434 g carbs and 95 to 97 g fat, depending on the dinner.",
+  "Your day comes to 3,420 to 3,440 kcal: 210 g protein, 425 to 430 g carbs and 89 to 91 g fat, depending on the dinner.",
   "You train in the evening: have the before-training snack 1 to 2 hours before you go, and dinner after.",
   "Every dinner is dairy free and gluten free for Anna, and none is spicy.",
   "Weigh rice, pasta and noodles dry, potatoes raw, and meat and fish raw. For your portion of a pot: put your plate on the scales, zero them, and spoon on your grams. Pots cook down a bit differently each time, so if a pot looks much bigger or smaller than its weight here, weigh the whole pot (take the pan's weight off) and take your % of it instead.",
   "The week this shopping list is for: Mon chicken fajita bowl, Tue mince and mash, Wed spaghetti bolognese, Thu chicken stir-fry, Fri salmon and potatoes, Sat mince and mash, Sun spaghetti bolognese. Cook the mince and the bolognese once for 2 nights each and keep the second half in the fridge. Swap the days round as you like.",
   "You picked \"Other\" for your diet without saying what. Tell your coach if there's anything you don't eat.",
-  "Supplements: if you take any medicines, check with your GP or pharmacist before starting them (fish oil, for example, can matter with blood thinners). Take only 1 multivitamin a day, and plain fish oil, not cod liver oil.",
-  "No pre-workout or caffeine needed: you train in the evening and caffeine late in the day can spoil your sleep. No protein powder needed either: your food already gives 200 g protein.",
+  "Every main meal, the before-training snack included, has about 40 g protein or more, so your protein is spread through the day.",
+  "Omega-3 comes from food: Friday's salmon plus 2 small tins of pink salmon in your wraps give you about 4 g of EPA and DHA a week (roughly 600 mg a day), more than the usual advice of about 450 mg a day. Don't like tinned salmon? Keep the chicken every day and take 2 fish oil capsules a day instead (check the back of the pack says about 500 mg EPA and DHA; plain fish oil, not cod liver oil; ask your GP first if you're on blood thinners).",
+  "No multivitamin needed: your food has plenty of fruit, veg, wholegrains, meat, fish and dairy, which covers your vitamins and minerals. Vitamin D is the exception in winter, so that stays.",
+  "Supplements: if you take any medicines, check with your GP or pharmacist before starting them.",
+  "No pre-workout or caffeine needed: you train in the evening and caffeine late in the day can spoil your sleep. No protein powder needed either: your food already gives 210 g protein.",
   "Weigh yourself most mornings. This starts at about your maintenance. If the weekly average isn't creeping up (about 0.1 to 0.25 kg a week) after 2 to 3 weeks, your coach adds about 100 kcal; if it goes up faster, your coach takes a little off."
  ],
  "shopping_title": "Family shopping list: Simon, Anna, Sam and Robert",
@@ -407,9 +402,9 @@
   {
    "shop": "Lidl",
    "item": "Semi-skimmed milk, 4 pints (2.27 L)",
-   "amount": "2 bottles",
-   "price": "£2.90",
-   "note": "(Robert, Sam)"
+   "amount": "1 bottle",
+   "price": "£1.45",
+   "note": "(Sam)"
   },
   {
    "shop": "Lidl",
@@ -518,6 +513,13 @@
   },
   {
    "shop": "Sainsbury's",
+   "item": "Wild Pacific pink salmon, 105 g tin",
+   "amount": "2 tins",
+   "price": "£3.70",
+   "note": "(Robert)"
+  },
+  {
+   "shop": "Sainsbury's",
    "item": "Free From oats (gluten free), 450 g",
    "amount": "1 bag",
    "price": "£1.70",
@@ -561,8 +563,8 @@
   {
    "shop": "Sainsbury's",
    "item": "Arla skyr natural, 1 kg",
-   "amount": "5 tubs",
-   "price": "£16.00",
+   "amount": "6 tubs",
+   "price": "£19.20",
    "note": "(Robert, Simon)"
   },
   {
@@ -606,20 +608,6 @@
    "amount": "1, if you're out",
    "price": "£3.50",
    "note": "(Robert; lasts 3 months)"
-  },
-  {
-   "shop": "Sainsbury's",
-   "item": "Omega 3 fish oil 1000mg capsules, 180",
-   "amount": "1, if you're out",
-   "price": "£13.00",
-   "note": "(Robert; 2 a day, lasts 3 months)"
-  },
-  {
-   "shop": "Sainsbury's",
-   "item": "A-Z multivitamins and minerals tablets, 60",
-   "amount": "1, if you're out",
-   "price": "£3.30",
-   "note": "(Robert; lasts 2 months)"
   },
   {
    "shop": "Lidl",

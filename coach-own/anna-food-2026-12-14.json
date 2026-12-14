@@ -361,9 +361,9 @@
   {
    "shop": "Lidl",
    "item": "Semi-skimmed milk, 4 pints (2.27 L)",
-   "amount": "2 bottles",
-   "price": "£2.90",
-   "note": "(Robert, Sam)"
+   "amount": "1 bottle",
+   "price": "£1.45",
+   "note": "(Sam)"
   },
   {
    "shop": "Lidl",
@@ -472,6 +472,13 @@
   },
   {
    "shop": "Sainsbury's",
+   "item": "Wild Pacific pink salmon, 105 g tin",
+   "amount": "2 tins",
+   "price": "£3.70",
+   "note": "(Robert)"
+  },
+  {
+   "shop": "Sainsbury's",
    "item": "Free From oats (gluten free), 450 g",
    "amount": "1 bag",
    "price": "£1.70",
@@ -515,8 +522,8 @@
   {
    "shop": "Sainsbury's",
    "item": "Arla skyr natural, 1 kg",
-   "amount": "5 tubs",
-   "price": "£16.00",
+   "amount": "6 tubs",
+   "price": "£19.20",
    "note": "(Robert, Simon)"
   },
   {
@@ -560,20 +567,6 @@
    "amount": "1, if you're out",
    "price": "£3.50",
    "note": "(Robert; lasts 3 months)"
-  },
-  {
-   "shop": "Sainsbury's",
-   "item": "Omega 3 fish oil 1000mg capsules, 180",
-   "amount": "1, if you're out",
-   "price": "£13.00",
-   "note": "(Robert; 2 a day, lasts 3 months)"
-  },
-  {
-   "shop": "Sainsbury's",
-   "item": "A-Z multivitamins and minerals tablets, 60",
-   "amount": "1, if you're out",
-   "price": "£3.30",
-   "note": "(Robert; lasts 2 months)"
   },
   {
    "shop": "Lidl",

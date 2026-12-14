@@ -1,4 +1,4 @@
-"""14 Dec evening: replace dad's training draft (back, shoulders and arms first; big leg day Saturday)."""
+"""14 Dec evening: replace dad's training draft (v3 19:40: arms 3x, back 2x, shoulders 2x, chest 1.5x, legs 1.5x)."""
 import json
 t = json.load(open("robert-training.json"))
 def lit(x):

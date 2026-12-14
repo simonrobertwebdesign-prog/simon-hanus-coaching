@@ -261,10 +261,28 @@
  ],
  "supplements": [
   {
-   "name": "Creatine monohydrate (optional)",
-   "dose": "3 to 5 g",
-   "when": "Once a day, any time, in water",
-   "why": "The best-proven supplement for strength and muscle. Not needed to hit your numbers."
+   "name": "Creatine monohydrate",
+   "dose": "5 g (1 level scoop)",
+   "when": "Once a day, every day (rest days too). Stir into your before-training milk or a glass of water",
+   "why": "The best-proven supplement for strength and muscle. 5 g suits your size. It takes about 3 to 4 weeks to build up in your muscles, so keep taking it. Plain creatine monohydrate powder, 250 g, about £8 to £9 at Sainsbury's (about 7 weeks)."
+  },
+  {
+   "name": "Vitamin D",
+   "dose": "25 µg (1,000 IU), 1 tablet",
+   "when": "Once a day with a meal, October to March (all year if you're rarely outside in daylight)",
+   "why": "UK advice is that everyone should consider vitamin D in autumn and winter, as there isn't enough sun to make it. 25 µg is a safe dose for adults (don't go over 100 µg a day in total). Sainsbury's Vitamin D 25 µg, 90 tablets, about £3.50."
+  },
+  {
+   "name": "Omega-3 fish oil",
+   "dose": "2 capsules (about 500 mg EPA and DHA)",
+   "when": "With dinner",
+   "why": "For general health, not for muscle. You get oily fish about once a week; this tops you up to about the amount usually advised (around 450 mg EPA and DHA a day). Check the back of the pack for EPA and DHA, not the big number on the front. Sainsbury's Omega 3 Fish Oil 1000 mg, 180 capsules, about £13 (3 months)."
+  },
+  {
+   "name": "Multivitamin (A to Z)",
+   "dose": "1 tablet",
+   "when": "With breakfast",
+   "why": "A cheap back-up for anything your food misses. It has a little vitamin D too, which is fine with the tablet above. Sainsbury's A-Z Multivitamins and Minerals, 60 tablets, about £3.30."
   }
  ],
  "swaps": [
@@ -281,6 +299,8 @@
   "Weigh rice, pasta and noodles dry, potatoes raw, and meat and fish raw. For your portion of a pot: put your plate on the scales, zero them, and spoon on your grams. Pots cook down a bit differently each time, so if a pot looks much bigger or smaller than its weight here, weigh the whole pot (take the pan's weight off) and take your % of it instead.",
   "The week this shopping list is for: Mon chicken fajita bowl, Tue mince and mash, Wed spaghetti bolognese, Thu chicken stir-fry, Fri salmon and potatoes, Sat mince and mash, Sun spaghetti bolognese. Cook the mince and the bolognese once for 2 nights each and keep the second half in the fridge. Swap the days round as you like.",
   "You picked \"Other\" for your diet without saying what. Tell your coach if there's anything you don't eat.",
+  "Supplements: if you take any medicines, check with your GP or pharmacist before starting them (fish oil, for example, can matter with blood thinners). Take only 1 multivitamin a day, and plain fish oil, not cod liver oil.",
+  "No pre-workout or caffeine needed: you train in the evening and caffeine late in the day can spoil your sleep. No protein powder needed either: your food already gives 200 g protein.",
   "Weigh yourself most mornings. This starts at about your maintenance. If the weekly average isn't creeping up (about 0.1 to 0.25 kg a week) after 2 to 3 weeks, your coach adds about 100 kcal; if it goes up faster, your coach takes a little off."
  ],
  "shopping_title": "Family shopping list: Simon, Anna, Sam and Robert",
@@ -572,6 +592,34 @@
    "amount": "1, if you're out",
    "price": "£3.99",
    "note": "(all dinners; lasts about 6 weeks)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Creatine monohydrate powder (plain), 250 g",
+   "amount": "1, if you're out",
+   "price": "£8.57",
+   "note": "(Robert, and Anna if she takes it; about 7 weeks for one person)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Bones vitamin D 25µg tablets, 90",
+   "amount": "1, if you're out",
+   "price": "£3.50",
+   "note": "(Robert; lasts 3 months)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Omega 3 fish oil 1000mg capsules, 180",
+   "amount": "1, if you're out",
+   "price": "£13.00",
+   "note": "(Robert; 2 a day, lasts 3 months)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "A-Z multivitamins and minerals tablets, 60",
+   "amount": "1, if you're out",
+   "price": "£3.30",
+   "note": "(Robert; lasts 2 months)"
   },
   {
    "shop": "Lidl",

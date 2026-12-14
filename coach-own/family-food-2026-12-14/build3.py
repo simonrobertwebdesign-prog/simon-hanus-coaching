@@ -261,7 +261,7 @@ def robert_plan():
         "calories": T["kcal"], "protein_g": T["p"], "carbs_g": T["c"], "fat_g": T["f"],
         "summary": "Built for a slow lean bulk: about your maintenance, so you keep building without gaining much fat. 5 meals with very little cooking, and a lunch you can take to work. Dinner is one of 5 family dinners, the same food as Simon, Anna and Sam, in your amount. Nothing spicy.",
         "meals": meals,
-        "supplements": [{"name": "Creatine monohydrate (optional)", "dose": "3 to 5 g", "when": "Once a day, any time, in water", "why": "The best-proven supplement for strength and muscle. Not needed to hit your numbers."}],
+        "supplements": ROBERT_SUPPS,
         "swaps": ["Skyr ↔ 0% fat Greek style yogurt (same weight)",
                   "Chicken ↔ a tin of tuna in water, drained, or turkey breast (same weight)",
                   f"{wraps} wraps ↔ 5 slices of wholemeal bread",
@@ -273,10 +273,26 @@ def robert_plan():
             "Every dinner is dairy free and gluten free for Anna, and none is spicy.",
             WEIGH_NOTE, WEEK_NOTE,
             "You picked \"Other\" for your diet without saying what. Tell your coach if there's anything you don't eat.",
+            "Supplements: if you take any medicines, check with your GP or pharmacist before starting them (fish oil, for example, can matter with blood thinners). Take only 1 multivitamin a day, and plain fish oil, not cod liver oil.",
+            "No pre-workout or caffeine needed: you train in the evening and caffeine late in the day can spoil your sleep. No protein powder needed either: your food already gives 200 g protein.",
             "Weigh yourself most mornings. This starts at about your maintenance. If the weekly average isn't creeping up (about 0.1 to 0.25 kg a week) after 2 to 3 weeks, your coach adds about 100 kcal; if it goes up faster, your coach takes a little off.",
         ],
         "_share": share,
     }
+
+
+# Robert's supplements (14 Dec, Simon: "add all the extra supplements he should take as well like from creatine to maybe omega 3 to general vitamins").
+# Prices: Sainsbury's online, Dec 2026 (rough).
+ROBERT_SUPPS = [
+    {"name": "Creatine monohydrate", "dose": "5 g (1 level scoop)", "when": "Once a day, every day (rest days too). Stir into your before-training milk or a glass of water",
+     "why": "The best-proven supplement for strength and muscle. 5 g suits your size. It takes about 3 to 4 weeks to build up in your muscles, so keep taking it. Plain creatine monohydrate powder, 250 g, about £8 to £9 at Sainsbury's (about 7 weeks)."},
+    {"name": "Vitamin D", "dose": "25 µg (1,000 IU), 1 tablet", "when": "Once a day with a meal, October to March (all year if you're rarely outside in daylight)",
+     "why": "UK advice is that everyone should consider vitamin D in autumn and winter, as there isn't enough sun to make it. 25 µg is a safe dose for adults (don't go over 100 µg a day in total). Sainsbury's Vitamin D 25 µg, 90 tablets, about £3.50."},
+    {"name": "Omega-3 fish oil", "dose": "2 capsules (about 500 mg EPA and DHA)", "when": "With dinner",
+     "why": "For general health, not for muscle. You get oily fish about once a week; this tops you up to about the amount usually advised (around 450 mg EPA and DHA a day). Check the back of the pack for EPA and DHA, not the big number on the front. Sainsbury's Omega 3 Fish Oil 1000 mg, 180 capsules, about £13 (3 months)."},
+    {"name": "Multivitamin (A to Z)", "dose": "1 tablet", "when": "With breakfast",
+     "why": "A cheap back-up for anything your food misses. It has a little vitamin D too, which is fine with the tablet above. Sainsbury's A-Z Multivitamins and Minerals, 60 tablets, about £3.30."},
+]
 
 
 def simon_plan(v1):
@@ -346,6 +362,10 @@ PRODUCTS = {
 EXTRAS = [  # bought now and then, not every week
     ("Sainsbury's", "Kikkoman gluten free tamari, 250 ml", "1, if you're out", "£3.00", "(stir-fry; lasts about 5 weeks)"),
     ("Lidl", "Olive oil, 500 ml", "1, if you're out", "£3.99", "(all dinners; lasts about 6 weeks)"),
+    ("Sainsbury's", "Creatine monohydrate powder (plain), 250 g", "1, if you're out", "£8.57", "(Robert, and Anna if she takes it; about 7 weeks for one person)"),
+    ("Sainsbury's", "Bones vitamin D 25µg tablets, 90", "1, if you're out", "£3.50", "(Robert; lasts 3 months)"),
+    ("Sainsbury's", "Omega 3 fish oil 1000mg capsules, 180", "1, if you're out", "£13.00", "(Robert; 2 a day, lasts 3 months)"),
+    ("Sainsbury's", "A-Z multivitamins and minerals tablets, 60", "1, if you're out", "£3.30", "(Robert; lasts 2 months)"),
     ("Lidl", "Plain dried herbs and spices: sweet smoked paprika, ground cumin, garlic granules, dried mixed herbs", "1 each, if you're out", "£2.76", "(nothing hot; check each says gluten free or has nothing but the herb or spice in it)"),
 ]
 

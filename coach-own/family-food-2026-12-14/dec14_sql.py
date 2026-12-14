@@ -35,7 +35,7 @@ WHY = {
   {"point": "Dinner: the 5 family dinners", "why": SPICE + " Same dinners as Simon, Anna and Sam.", "effect": "About 60 g protein and 110 g carbs a night; he takes about 25% of each pot. Dairy and gluten stay out of the dinners for Anna."},
   {"point": "Diet: 'Other' with no detail", "why": "He picked 'Other' without saying what.", "effect": "Plan written with no limits; a note asks him to tell his coach if there's anything he doesn't eat."},
   {"point": "Steroid answer: Yes, now", "why": "Simon (14 Dec): \"the steroid thing does not matter that much i just want to know when i am coaching someone\".", "effect": "Plan built the normal way. Nothing about steroids or PEDs in it."},
-  {"point": "Creatine (optional)", "why": "Supplements left to the coach. Creatine is the best-proven one for strength and muscle.", "effect": "Take it out if he'd rather not."},
+  {"point": "Supplements: creatine, vitamin D, omega-3, multivitamin", "why": "Simon (14 Dec, 18:27): \"add all the extra supplements he should take as well like from creatine to maybe omega 3 to general vitamins\". Research note Food - Supplements: creatine is the best-backed; vitamin D is UK winter advice (10 µg; up to 25 µg is fine, limit 100 µg); fish oil and a multivitamin as Trexler suggests. No caffeine (he trains in the evening), no protein powder (food gives 200 g).", "effect": "Creatine 5 g, vitamin D 25 µg, fish oil 2 capsules (about 500 mg EPA and DHA), 1 A to Z multivitamin. About £12 a month at Sainsbury's, on the list as 'if you're out'. GP or pharmacist check if he takes medicines."},
   LIST],
 }
 

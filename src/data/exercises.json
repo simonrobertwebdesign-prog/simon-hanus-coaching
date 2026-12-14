@@ -216,19 +216,19 @@
     "mistakes": ["Leaning back a lot, which turns it into an incline press.", "Pressing the bar out in front instead of straight up."]
   },
   {
-    "slug": "seated-dumbbell-press", "name": "Seated dumbbell press", "aliases": ["Seated shoulder press", "Dumbbell shoulder press"],
-    "muscles": "Shoulders and triceps", "kit": "Two dumbbells and an upright bench",
-    "setup": ["Set the bench upright or one notch back.", "Sit with the dumbbells at shoulder height, palms facing forward."],
+    "slug": "seated-dumbbell-press", "name": "Seated dumbbell press", "aliases": ["Seated shoulder press", "Dumbbell shoulder press", "Smith shoulder press", "Smith machine shoulder press", "Seated Smith press"],
+    "muscles": "Shoulders and triceps", "kit": "Two dumbbells and an upright bench, or a Smith machine",
+    "setup": ["Dumbbell version shown: set the bench upright or one notch back.", "Sit with the dumbbells at shoulder height, palms facing forward."],
     "steps": ["Press the dumbbells up until your arms are straight.", "Lower for 2–3 seconds back to shoulder height."],
-    "tips": ["Keep your back against the pad."],
+    "tips": ["Keep your back against the pad.", "On a Smith machine the path is the same: bench upright under the bar, safety stops just below your chin."],
     "mistakes": ["Arching your lower back off the pad.", "Stopping the dumbbells high above your shoulders."]
   },
   {
-    "slug": "lateral-raise", "name": "Lateral raise", "aliases": ["Dumbbell lateral raise", "Side raise", "Cable lateral raise", "Lateral raises"],
-    "muscles": "Side of the shoulders", "kit": "Two dumbbells",
-    "setup": ["Stand tall, dumbbells by your sides.", "Slight bend in your elbows."],
+    "slug": "lateral-raise", "name": "Lateral raise", "aliases": ["Dumbbell lateral raise", "Side raise", "Cable lateral raise", "Lateral raises", "Machine lateral raise", "Lateral raise machine"],
+    "muscles": "Side of the shoulders", "kit": "Two dumbbells, a cable or a lateral raise machine",
+    "setup": ["Dumbbell version shown: stand tall, dumbbells by your sides.", "Slight bend in your elbows."],
     "steps": ["Raise your arms out to the sides up to shoulder height.", "Lead with your elbows, not your hands.", "Lower for 2–3 seconds."],
-    "tips": ["Imagine pushing your hands out to the walls, not up to the ceiling."],
+    "tips": ["Imagine pushing your hands out to the walls, not up to the ceiling.", "On a lateral raise machine the arm path is the same: shoulders in line with the pivot, pads just above your elbows."],
     "mistakes": ["Swinging with your body.", "Shrugging your shoulders up as you lift."]
   },
   {

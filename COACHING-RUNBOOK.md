@@ -50,7 +50,7 @@ Only look: never retry, refund, cancel or change a subscription yourself.
 ## 4. New plans (`plansToMake`)
 `await SHC.client(id)` gives the answers, flags and logs.
 - Heart, chest pain, dizziness/fainting, pregnancy or eating-disorder answers: **don't draft**. Tell Simon first.
-- Flag "Using steroids or other PEDs now": **don't draft**. Tell Simon first. Never give advice on steroids or PEDs. Past use: just note it.
+- Flag "Using steroids or other PEDs now": draft as normal and mention it to Simon in the report; it's only so he knows who he's coaching. Simon (14 Dec): "the steroid thing does not matter that much i just want to know when i am coaching someone". Never give advice on steroids or PEDs. Past use: just note it.
 - Flag "Under 18": coach exactly like everyone else (Coaching Rules), food included. There are no progress photos for under-18s; use lifts, weigh-ins and check-ins.
 - Food plans: meals are mostly whole, natural foods. Protein powder is fine in a meal if it's needed to hit protein.
 - Meal choices (added 9 Dec): meals that share a `group` (e.g. `"Dinner: pick one of 5"`) show on the client's Food page as one block with a button per meal (`label` is the button text). A meal can also have a `note` (shown under it, and in the PDF), e.g. the pot recipe for a family dinner. Simon (9 Dec): "make 5 of the dinner meals".

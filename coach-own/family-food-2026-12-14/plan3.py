@@ -159,10 +159,10 @@ REST_VARS = {
     },
     "robert": {
         "b_skyr": ("skyr", 200, 350, 50), "b_oats": ("oats", 50, 100, 5), "b_fruit": ("fruit", 100, 200, 10),
-        "b_honey": ("honey", 0, 10, 5), "b_walnuts": ("walnuts", 10, 40, 5),  # honey kept to 30 g a day in all (about 25 g sugar; NHS: under 30 g free sugars)
+        "b_honey": ("honey", 10, 10, 5), "b_walnuts": ("walnuts", 10, 40, 5),  # honey 10 g here + 20 g evening = 30 g (Simon 21:14: keep honey; NHS free-sugar limit 30 g)
         "l_wrap": ("wrap", 124, 186, 62), "l_chicken": ("chicken", 120, 200, 10), "l_cheddar": ("cheddar", 20, 40, 5),
         "s_banana": ("banana", 120, 240, 120), "s_ricecake": ("ricecake", 16.6, 49.8, 8.3), "s_pb": ("pb", 15, 30, 5), "s_skyr": ("skyr", 150, 300, 50),
-        "e_skyr": ("skyr", 150, 300, 50), "e_honey": ("honey", 0, 20, 5),
+        "e_skyr": ("skyr", 150, 300, 50), "e_honey": ("honey", 20, 20, 5),
     },
     "sam": {
         "b_oats": ("oats", 80, 100, 5), "b_milk": ("milk", 250, 300, 25), "b_pb": ("pb", 10, 20, 5),

@@ -7,7 +7,7 @@
  "summary": "Built for a slow lean bulk: about your maintenance, so you keep building without gaining much fat. 5 meals with very little cooking, and a lunch you can take to work. Dinner is one of 5 family dinners, the same food as Simon, Anna and Sam, in your amount. Nothing spicy.",
  "meals": [
   {
-   "name": "Breakfast: skyr, oats and fruit (about 850 kcal)",
+   "name": "Breakfast: skyr, oats and fruit (about 860 kcal)",
    "items": [
     {
      "food": "Arla skyr natural",
@@ -19,11 +19,11 @@
     },
     {
      "food": "Frozen summer fruits",
-     "amount": "160 g"
+     "amount": "130 g"
     },
     {
      "food": "Runny honey",
-     "amount": "5 g"
+     "amount": "10 g"
     },
     {
      "food": "Walnuts",
@@ -41,10 +41,6 @@
     {
      "food": "Chicken breast (raw weight; cook a batch for the week)",
      "amount": "120 g"
-    },
-    {
-     "food": "2 days a week (say Tuesday and Thursday): a small tin of pink salmon (105 g) instead of the chicken, for omega-3",
-     "amount": "1 tin"
     },
     {
      "food": "Grated mature cheddar",
@@ -275,6 +271,12 @@
    "dose": "25 µg (1,000 IU), 1 tablet",
    "when": "Once a day with a meal, October to March (all year if you're rarely outside in daylight)",
    "why": "UK advice is that everyone should consider vitamin D in autumn and winter, as there isn't enough sun to make it, and food alone won't cover it. 25 µg is a safe dose for adults (don't go over 100 µg a day in total). Sainsbury's Vitamin D 25 µg, 90 tablets, about £3.50."
+  },
+  {
+   "name": "Omega-3 fish oil",
+   "dose": "2 capsules (about 500 mg EPA and DHA)",
+   "when": "With dinner",
+   "why": "Tops up the omega-3 from Friday's salmon to about the amount usually advised (around 450 mg EPA and DHA a day). Check the back of the pack for EPA and DHA, not the big number on the front. Sainsbury's Omega 3 Fish Oil 1000 mg, 180 capsules, about £13 (3 months)."
   }
  ],
  "swaps": [
@@ -285,16 +287,15 @@
   "Any dinner ↔ any of the other 4, any night"
  ],
  "notes": [
-  "Your day comes to 3,420 to 3,440 kcal: 210 g protein, 425 to 430 g carbs and 89 to 91 g fat, depending on the dinner.",
+  "Your day comes to 3,420 to 3,440 kcal: 209 to 210 g protein, 427 to 432 g carbs and 89 to 91 g fat, depending on the dinner.",
   "You train in the evening: have the before-training snack 1 to 2 hours before you go, and dinner after.",
   "Every dinner is dairy free and gluten free for Anna, and none is spicy.",
   "Weigh rice, pasta and noodles dry, potatoes raw, and meat and fish raw. For your portion of a pot: put your plate on the scales, zero them, and spoon on your grams. Pots cook down a bit differently each time, so if a pot looks much bigger or smaller than its weight here, weigh the whole pot (take the pan's weight off) and take your % of it instead.",
   "The week this shopping list is for: Mon chicken fajita bowl, Tue mince and mash, Wed spaghetti bolognese, Thu chicken stir-fry, Fri salmon and potatoes, Sat mince and mash, Sun spaghetti bolognese. Cook the mince and the bolognese once for 2 nights each and keep the second half in the fridge. Swap the days round as you like.",
   "You picked \"Other\" for your diet without saying what. Tell your coach if there's anything you don't eat.",
   "Every main meal, the before-training snack included, has about 40 g protein or more, so your protein is spread through the day.",
-  "Omega-3 comes from food: Friday's salmon plus 2 small tins of pink salmon in your wraps give you about 4 g of EPA and DHA a week (roughly 600 mg a day), more than the usual advice of about 450 mg a day. Don't like tinned salmon? Keep the chicken every day and take 2 fish oil capsules a day instead (check the back of the pack says about 500 mg EPA and DHA; plain fish oil, not cod liver oil; ask your GP first if you're on blood thinners).",
   "No multivitamin needed: your food has plenty of fruit, veg, wholegrains, meat, fish and dairy, which covers your vitamins and minerals. Vitamin D is the exception in winter, so that stays.",
-  "Supplements: if you take any medicines, check with your GP or pharmacist before starting them.",
+  "Supplements: if you take any medicines, check with your GP or pharmacist before starting them (fish oil, for example, can matter with blood thinners). Plain fish oil, not cod liver oil.",
   "No pre-workout or caffeine needed: you train in the evening and caffeine late in the day can spoil your sleep. No protein powder needed either: your food already gives 210 g protein.",
   "Weigh yourself most mornings. This starts at about your maintenance. If the weekly average isn't creeping up (about 0.1 to 0.25 kg a week) after 2 to 3 weeks, your coach adds about 100 kcal; if it goes up faster, your coach takes a little off."
  ],
@@ -513,13 +514,6 @@
   },
   {
    "shop": "Sainsbury's",
-   "item": "Wild Pacific pink salmon, 105 g tin",
-   "amount": "2 tins",
-   "price": "£3.70",
-   "note": "(Robert)"
-  },
-  {
-   "shop": "Sainsbury's",
    "item": "Free From oats (gluten free), 450 g",
    "amount": "1 bag",
    "price": "£1.70",
@@ -608,6 +602,13 @@
    "amount": "1, if you're out",
    "price": "£3.50",
    "note": "(Robert; lasts 3 months)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Omega 3 fish oil 1000mg capsules, 180",
+   "amount": "1, if you're out",
+   "price": "£13.00",
+   "note": "(Robert; 2 a day, lasts 3 months)"
   },
   {
    "shop": "Lidl",

@@ -450,13 +450,6 @@
   },
   {
    "shop": "Sainsbury's",
-   "item": "Wild Pacific pink salmon, 105 g tin",
-   "amount": "2 tins",
-   "price": "£3.70",
-   "note": "(Robert)"
-  },
-  {
-   "shop": "Sainsbury's",
    "item": "Free From oats (gluten free), 450 g",
    "amount": "1 bag",
    "price": "£1.70",
@@ -545,6 +538,13 @@
    "amount": "1, if you're out",
    "price": "£3.50",
    "note": "(Robert; lasts 3 months)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Omega 3 fish oil 1000mg capsules, 180",
+   "amount": "1, if you're out",
+   "price": "£13.00",
+   "note": "(Robert; 2 a day, lasts 3 months)"
   },
   {
    "shop": "Lidl",

@@ -242,7 +242,6 @@ def robert_plan():
         {"name": f"Lunch: chicken wraps to take to work (about {kcal(l)} kcal)", "items": [
             {"food": "Wholemeal tortilla wraps", "amount": f"{wraps}"},
             {"food": "Chicken breast (raw weight; cook a batch for the week)", "amount": f"{x['l_chicken']} g"},
-            {"food": "2 days a week (say Tuesday and Thursday): a small tin of pink salmon (105 g) instead of the chicken, for omega-3", "amount": "1 tin"},
             {"food": "Grated mature cheddar", "amount": f"{x['l_cheddar']} g"},
             {"food": "Salad: lettuce, cucumber, tomato", "amount": "50 g"},
             {"food": "Apple", "amount": "1"}]},
@@ -275,9 +274,8 @@ def robert_plan():
             WEIGH_NOTE, WEEK_NOTE,
             "You picked \"Other\" for your diet without saying what. Tell your coach if there's anything you don't eat.",
             "Every main meal, the before-training snack included, has about 40 g protein or more, so your protein is spread through the day.",
-            "Omega-3 comes from food: Friday's salmon plus 2 small tins of pink salmon in your wraps give you about 4 g of EPA and DHA a week (roughly 600 mg a day), more than the usual advice of about 450 mg a day. Don't like tinned salmon? Keep the chicken every day and take 2 fish oil capsules a day instead (check the back of the pack says about 500 mg EPA and DHA; plain fish oil, not cod liver oil; ask your GP first if you're on blood thinners).",
             "No multivitamin needed: your food has plenty of fruit, veg, wholegrains, meat, fish and dairy, which covers your vitamins and minerals. Vitamin D is the exception in winter, so that stays.",
-            "Supplements: if you take any medicines, check with your GP or pharmacist before starting them.",
+            "Supplements: if you take any medicines, check with your GP or pharmacist before starting them (fish oil, for example, can matter with blood thinners). Plain fish oil, not cod liver oil.",
             "No pre-workout or caffeine needed: you train in the evening and caffeine late in the day can spoil your sleep. No protein powder needed either: your food already gives 210 g protein.",
             "Weigh yourself most mornings. This starts at about your maintenance. If the weekly average isn't creeping up (about 0.1 to 0.25 kg a week) after 2 to 3 weeks, your coach adds about 100 kcal; if it goes up faster, your coach takes a little off.",
         ],
@@ -292,6 +290,8 @@ ROBERT_SUPPS = [  # 14 Dec 21:05: checked against TNF and the research notes; fi
      "why": "The best-proven supplement for strength and muscle. 5 g suits your size. It takes about 3 to 4 weeks to build up in your muscles, so keep taking it. Plain creatine monohydrate powder, 250 g, about £8 to £9 at Sainsbury's (about 7 weeks)."},
     {"name": "Vitamin D", "dose": "25 µg (1,000 IU), 1 tablet", "when": "Once a day with a meal, October to March (all year if you're rarely outside in daylight)",
      "why": "UK advice is that everyone should consider vitamin D in autumn and winter, as there isn't enough sun to make it, and food alone won't cover it. 25 µg is a safe dose for adults (don't go over 100 µg a day in total). Sainsbury's Vitamin D 25 µg, 90 tablets, about £3.50."},
+    {"name": "Omega-3 fish oil", "dose": "2 capsules (about 500 mg EPA and DHA)", "when": "With dinner",
+     "why": "Tops up the omega-3 from Friday's salmon to about the amount usually advised (around 450 mg EPA and DHA a day). Check the back of the pack for EPA and DHA, not the big number on the front. Sainsbury's Omega 3 Fish Oil 1000 mg, 180 capsules, about £13 (3 months)."},
 ]
 
 
@@ -365,6 +365,7 @@ EXTRAS = [  # bought now and then, not every week
     ("Lidl", "Olive oil, 500 ml", "1, if you're out", "£3.99", "(all dinners; lasts about 6 weeks)"),
     ("Sainsbury's", "Creatine monohydrate powder (plain), 250 g", "1, if you're out", "£8.57", "(Robert, and Anna if she takes it; about 7 weeks for one person)"),
     ("Sainsbury's", "Bones vitamin D 25µg tablets, 90", "1, if you're out", "£3.50", "(Robert; lasts 3 months)"),
+    ("Sainsbury's", "Omega 3 fish oil 1000mg capsules, 180", "1, if you're out", "£13.00", "(Robert; 2 a day, lasts 3 months)"),
     ("Lidl", "Plain dried herbs and spices: sweet smoked paprika, ground cumin, garlic granules, dried mixed herbs", "1 each, if you're out", "£2.76", "(nothing hot; check each says gluten free or has nothing but the herb or spice in it)"),
 ]
 
@@ -409,7 +410,7 @@ def shopping():
     for k, f in (("b_skyr", "skyr"), ("e_skyr", "skyr"), ("b_oats", "oats"), ("b_fruit", "fruit"), ("b_honey", "honey"), ("e_honey", "honey"), ("b_walnuts", "walnuts"),
                  ("l_cheddar", "cheddar"), ("s_pb", "pb"), ("s_skyr", "skyr")):
         add(f, 7 * xr[k], "Robert")
-    add("chicken", 5 * xr["l_chicken"], "Robert"); add("salmon_tin", 2, "Robert")  # salmon wraps 2 days a week
+    add("chicken", 7 * xr["l_chicken"], "Robert")
     add("wrap", 7 * round(xr["l_wrap"] / 62), "Robert"); add("salad", 350, "Robert"); add("apple", 7, "Robert")
     add("banana", 7 * round(xr["s_banana"] / 120), "Robert"); add("ricecake", 7 * round(xr["s_ricecake"] / 8.3), "Robert")
     # Simon's other meals (from his app)

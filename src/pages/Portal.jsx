@@ -201,13 +201,14 @@ function PlanSoon({ kind, own }) {
 
 function Waiting({ d }) {
   const c = d.client;
+  const own = isOwnAccount(c); // family accounts: no payment step, no 48-hour promise
   const steps = [
     ["Answers received", true],
-    ["Payment", c.status !== "new"],
+    ...(own ? [] : [["Payment", c.status !== "new"]]),
     ["Your coach builds your plans", false],
     ["Plans in your area", false],
   ];
-  if (c.status === "new")
+  if (c.status === "new" && !own)
     return (
       <div className="panel">
         <Empty title="One step left">
@@ -219,7 +220,7 @@ function Waiting({ d }) {
   return (
     <div className="panel">
       <h2 data-h="3">Your plans are being built</h2>
-      <p className="muted" style={{ marginTop: 6 }}>Your coach is reading your answers. Your training and food plans will be here within 48 hours of paying.</p>
+      <p className="muted" style={{ marginTop: 6 }}>{own ? "Your coach is reading your answers. Your plans will show up here when they're ready." : "Your coach is reading your answers. Your training and food plans will be here within 48 hours of paying."}</p>
       <ol className="track">
         {steps.map(([st, done], i) => (
           <li key={st} className={done ? "done" : steps.findIndex(([, d]) => !d) === i ? "now" : ""}>

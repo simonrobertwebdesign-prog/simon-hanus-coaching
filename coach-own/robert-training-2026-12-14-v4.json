@@ -1,0 +1,316 @@
+{
+ "content": {
+  "title": "Arms, back and shoulders first: 5 days",
+  "summary": "Five gym days built round your week (Mon, Tue, Thu, Fri, Sat). Arms 3 times a week with a rest day between, back and shoulders twice, chest one and a half times, and legs one and a half: a big leg day on Saturday and a short one on Tuesday. 16 to 18 hard sets a session, every set close to failure, so the work is focused, not long. Joint-friendly picks: machines, cables and dumbbells, with the heavy lifts kept a few reps short of failure.",
+  "schedule": "Mon back, shoulders and chest. Tue arms and half legs. Thu back and arms. Fri shoulders and chest. Sat arms, then big leg day. Wed and Sun off.",
+  "effort": "Every working set 0 to 2 reps from failure: these are hard sets, not long ones. Last set of machine, cable and small-muscle exercises to failure. Hack squat, Romanian deadlift and the presses: 1 to 3 reps left, never to failure. Don't grind out ugly extra reps.",
+  "progression": "When you hit the top of the rep range on all sets, add the smallest weight jump next time. Same set-up and range of motion every time, so the numbers mean something.",
+  "days": [
+   {
+    "name": "Monday: Back, shoulders and chest",
+    "focus": "Lats first, then upper back, shoulders, then chest",
+    "exercises": [
+     {
+      "name": "Lat pulldown",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": "2 min",
+      "notes": "Frontal plane: hands a bit wider than your shoulders, pull your elbows straight down to your sides (lower lats). No need to chase a big stretch at the top. Straps"
+     },
+     {
+      "name": "Seated cable row",
+      "sets": 2,
+      "reps": "8-12",
+      "rest": "2 min",
+      "notes": "For the lats: close grip, elbows tucked tight to your sides, stop when your elbows reach your body. Don't let them drift out as you tire. Straps"
+     },
+     {
+      "name": "Chest-supported row",
+      "sets": 2,
+      "reps": "8-12",
+      "rest": "2 min",
+      "notes": "For the upper back: wide grip, seat low enough that your elbows travel out at 90 degrees to your body. Straps"
+     },
+     {
+      "name": "Lateral raise",
+      "sets": 4,
+      "reps": "12-20",
+      "rest": "1-2 min",
+      "notes": "Lock yourself in (chest on an incline bench or hip against a machine) so only your arm moves. Cable or dumbbells. Last set to failure, then a few half reps at the bottom"
+     },
+     {
+      "name": "Rear delt fly",
+      "sets": 2,
+      "reps": "12-15",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     },
+     {
+      "name": "Incline dumbbell press",
+      "sets": 3,
+      "reps": "8-10",
+      "rest": "2-3 min",
+      "notes": "1 to 2 reps left, never to failure"
+     },
+     {
+      "name": "Cable fly",
+      "sets": 2,
+      "reps": "12-15",
+      "rest": "1-2 min",
+      "notes": "Slow stretch at the bottom"
+     }
+    ]
+   },
+   {
+    "name": "Tuesday: Arms and half legs",
+    "focus": "Biceps and triceps first, then a short leg session",
+    "exercises": [
+     {
+      "name": "EZ-bar curl",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": "1-2 min",
+      "notes": "Palms turned up. Last set to failure"
+     },
+     {
+      "name": "Triceps pushdown",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": "1-2 min",
+      "notes": "Bar or V-bar, lean forward a little, elbows pinned to your sides and body still: this works the outer (short) heads most. Last set to failure"
+     },
+     {
+      "name": "Leg press",
+      "sets": 3,
+      "reps": "10-15",
+      "rest": "2-3 min",
+      "notes": "1 to 2 reps left"
+     },
+     {
+      "name": "Seated leg curl",
+      "sets": 3,
+      "reps": "10-12",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     },
+     {
+      "name": "Standing calf raise",
+      "sets": 2,
+      "reps": "10-15",
+      "rest": "1-2 min",
+      "notes": "Pause 1 second at the bottom"
+     },
+     {
+      "name": "Cable crunch",
+      "sets": 2,
+      "reps": "10-15",
+      "rest": "1-2 min"
+     }
+    ]
+   },
+   {
+    "name": "Thursday: Back and arms",
+    "focus": "Upper back first, then lats, then biceps and triceps",
+    "exercises": [
+     {
+      "name": "Chest-supported row",
+      "sets": 3,
+      "reps": "8-12",
+      "rest": "2 min",
+      "notes": "For the upper back: wide grip, seat low enough that your elbows travel out at 90 degrees to your body. Straps"
+     },
+     {
+      "name": "Pull-up",
+      "sets": 3,
+      "reps": "6-10",
+      "rest": "2-3 min",
+      "notes": "Use the assisted pull-up machine: the extra stability keeps it on your lats. Hands a bit wider than your shoulders, pull your elbows straight down to your sides (lower lats). No need to chase a big stretch at the top. Straps"
+     },
+     {
+      "name": "Seated cable row",
+      "sets": 2,
+      "reps": "8-12",
+      "rest": "2 min",
+      "notes": "For the lats: close grip, elbows tucked tight to your sides, stop when your elbows reach your body. Don't let them drift out as you tire. Straps"
+     },
+     {
+      "name": "Incline dumbbell curl",
+      "sets": 4,
+      "reps": "10-12",
+      "rest": "1-2 min",
+      "notes": "Arms hang behind you, palms turned up. Last set to failure"
+     },
+     {
+      "name": "Overhead cable triceps extension",
+      "sets": 4,
+      "reps": "10-12",
+      "rest": "1-2 min",
+      "notes": "Stretches the triceps; grows the outer heads too. Last set to failure"
+     }
+    ]
+   },
+   {
+    "name": "Friday: Shoulders and chest",
+    "focus": "Shoulders first, then a little chest",
+    "exercises": [
+     {
+      "name": "Seated dumbbell press",
+      "sets": 3,
+      "reps": "8-10",
+      "rest": "2-3 min",
+      "notes": "1 to 2 reps left"
+     },
+     {
+      "name": "Lateral raise",
+      "sets": 4,
+      "reps": "12-20",
+      "rest": "1-2 min",
+      "notes": "Lock yourself in (chest on an incline bench or hip against a machine) so only your arm moves. Cable or dumbbells. Last set to failure, then a few half reps at the bottom"
+     },
+     {
+      "name": "Rear delt fly",
+      "sets": 3,
+      "reps": "12-15",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     },
+     {
+      "name": "Face pull",
+      "sets": 2,
+      "reps": "12-15",
+      "rest": "1-2 min"
+     },
+     {
+      "name": "Machine chest press",
+      "sets": 2,
+      "reps": "8-12",
+      "rest": "2 min"
+     },
+     {
+      "name": "Plank",
+      "sets": 2,
+      "reps": "30-60 sec hold",
+      "rest": "1-2 min"
+     }
+    ]
+   },
+   {
+    "name": "Saturday: Arms, then big leg day",
+    "focus": "Biceps and triceps first, then legs",
+    "exercises": [
+     {
+      "name": "Dumbbell curl",
+      "sets": 3,
+      "reps": "10-12",
+      "rest": "1-2 min",
+      "notes": "Turn your palm up hard as you curl. Last set to failure"
+     },
+     {
+      "name": "Triceps pushdown",
+      "sets": 3,
+      "reps": "12-15",
+      "rest": "1-2 min",
+      "notes": "Bar or V-bar, lean forward a little, elbows pinned to your sides and body still: this works the outer (short) heads most. Last set to failure"
+     },
+     {
+      "name": "Hack squat",
+      "sets": 3,
+      "reps": "6-10",
+      "rest": "2-3 min",
+      "notes": "1 to 3 reps left, never to failure. Rest until you're ready (3 to 4 minutes is fine)"
+     },
+     {
+      "name": "Romanian deadlift",
+      "sets": 3,
+      "reps": "8-10",
+      "rest": "2-3 min",
+      "notes": "1 to 3 reps left, never to failure. Straps"
+     },
+     {
+      "name": "Leg extension",
+      "sets": 2,
+      "reps": "12-15",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     },
+     {
+      "name": "Lying leg curl",
+      "sets": 2,
+      "reps": "10-12",
+      "rest": "1-2 min",
+      "notes": "Last set to failure"
+     },
+     {
+      "name": "Seated calf raise",
+      "sets": 2,
+      "reps": "12-15",
+      "rest": "1-2 min",
+      "notes": "Pause 1 second at the bottom"
+     }
+    ]
+   }
+  ],
+  "notes": [
+   "Weights are in kg.",
+   "Use straps on the rows, pulldowns, pull-ups and Romanian deadlifts, so your grip isn't what stops the set.",
+   "Each back exercise has its own set-up (elbow angle and grip). Keep it the same every time so your numbers can be compared.",
+   "Warm up with 1 or 2 lighter sets on the first exercise of each muscle before your working sets. Warm-ups don't count as sets.",
+   "Rest until you're ready: about 2 to 3 minutes on big lifts (3 to 4 after hack squats is fine), 1 to 2 minutes on the rest. Not under about a minute.",
+   "Take an easier week only when you need it: lifts down 2 sessions in a row, joints aching, or sleep falling apart. Half the sets, 3 to 4 reps left.",
+   "Lower each rep slowly (2 to 3 seconds) and use the full range, especially at the stretch.",
+   "Any pain (elbows and shoulders especially): swap the exercise and tell your coach. Don't push through it."
+  ]
+ },
+ "why": [
+  {
+   "point": "Back set up the TNF way: by elbow position",
+   "why": "Simon (14 Dec, 20:12): \"look in to if the back training works in the sense of setup and how it is placed use tnf\". TNF (How to Build a Perfect Back Day): back is all about elbow position. Lats: elbows tucked and stop at the body (further back hands it to the rear delts), plus a frontal plane pull for the lower lats. Upper back and traps: a 90 degree row with a wide grip. 3 to 4 back exercises a day, 6 to 8 sets.",
+   "effect": "Each back day has a frontal plane pull (Mon pulldown, Thu assisted pull-up), an elbows-tucked lat row and a wide 90 degree row. Monday leads with lats, Thursday with upper back. Straight-arm pulldown dropped (TNF gets more from the others). 7 and 8 back sets."
+  },
+  {
+   "point": "Same set-up every time for each exercise",
+   "why": "The site tracks progress by exercise name, and TNF: progress only counts with the same form.",
+   "effect": "The chest-supported row is always the wide 90 degree row; the seated cable row is always the elbows-tucked lat row."
+  },
+  {
+   "point": "Kept the frequency",
+   "why": "Simon (19:40): arms 3, back 2, shoulders 2, chest 1.5, legs 1.5; (20:12) \"keep the frequency\".",
+   "effect": "Arms Tue, Thu, Sat (a day between each); back Mon and Thu; shoulders Mon and Fri; chest Mon plus 2 sets Fri; legs Sat big, Tue half."
+  },
+  {
+   "point": "Priorities first, every day",
+   "why": "TNF (How to Bring up Lagging Body Parts): start the workout with your priorities; a bigger muscle doesn't have to go first.",
+   "effect": "Saturday now starts with arms, then legs. Back or arms open every other day."
+  },
+  {
+   "point": "2 to 4 hard sets per exercise",
+   "why": "TNF does 2 sets taken to failure; more if you leave reps in reserve. Dad leaves 0 to 2 (1 to 3 on heavy lifts), so most get 2 or 3; laterals and Thursday's arms get 4 as focus areas.",
+   "effect": "Sessions: 18, 16, 16, 16, 18 sets. Direct sets a week: biceps 10, triceps 10, side delts 8, rear delts 7, back 15 (lats 10, upper back 5), chest 7, quads 8, hamstrings 8, calves 4, abs 4."
+  },
+  {
+   "point": "Biceps: palms turned up",
+   "why": "TNF: supination is what matters for the biceps; pick curls you like, one with the arm behind you is a good extra.",
+   "effect": "EZ-bar curl Tue, incline curl (arm behind) Thu, dumbbell curl turning the palm up Sat."
+  },
+  {
+   "point": "Short head of triceps",
+   "why": "Pushdowns with elbows pinned work the two outer (short) heads hardest; TNF: lean forward a little and keep still. Maeo 2023: overhead extensions grew the outer heads too.",
+   "effect": "Pushdowns Tue and Sat, overhead extension Thu."
+  },
+  {
+   "point": "Lateral raises locked in",
+   "why": "TNF: lock your body against something so only the arm moves.",
+   "effect": "Chest on an incline bench or hip against a machine."
+  },
+  {
+   "point": "Joint-friendly choices",
+   "why": "He's 47 (Claude's choice, not a set rule): hack squat and leg press, not back squat; mostly machines, cables and dumbbells (TNF likes stable machines and the assisted pull-up); heavy lifts 1-3 reps from failure.",
+   "effect": "Same muscle work with less strain on knees, back, elbows and shoulders."
+  },
+  {
+   "point": "Steroid answer: Yes, now",
+   "why": "Simon (14 Dec): \"the steroid thing does not matter that much i just want to know when i am coaching someone\".",
+   "effect": "Plan built the normal way. No advice on steroids or PEDs."
+  }
+ ]
+}

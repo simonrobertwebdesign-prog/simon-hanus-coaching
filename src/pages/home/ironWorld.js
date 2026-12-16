@@ -4,7 +4,7 @@
 
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BoxGeometry, CylinderGeometry, LatheGeometry, PlaneGeometry, RingGeometry,
-  ConeGeometry, ExtrudeGeometry, Shape, Path, BufferGeometry, Float32BufferAttribute, Points, ShaderMaterial,
+  ConeGeometry, ExtrudeGeometry, Shape, Path, ShaderMaterial,
   MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, CanvasTexture, PMREMGenerator, DirectionalLight,
   SpotLight, HemisphereLight, Vector2, Vector3, Color, Fog, SRGBColorSpace, ACESFilmicToneMapping, RepeatWrapping,
   AdditiveBlending, DoubleSide, MathUtils,
@@ -131,43 +131,6 @@ function plateLabel(kg, R) {
   });
 }
 
-const DUST_VERT = /* glsl */ `
-  uniform float uTime;
-  uniform vec2 uPointer;
-  uniform float uAspect;
-  uniform float uSize;
-  uniform float uPixelRatio;
-  attribute float aSeed;
-  varying float vAlpha;
-  void main() {
-    vec3 p = position;
-    p.y = mod(p.y + uTime * (0.015 + 0.025 * aSeed), 3.2);
-    p.x += sin(uTime * 0.3 + aSeed * 6.2831) * 0.05;
-    p.z += cos(uTime * 0.25 + aSeed * 4.0) * 0.04;
-    float beam = smoothstep(1.5, 0.1, length(p.xz - vec2(0.1, 0.2)));
-    vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    vec4 clip = projectionMatrix * mv;
-    vec2 ndc = clip.xy / clip.w;
-    vec2 d = ndc - uPointer;
-    d.x *= uAspect;
-    float dist = length(d);
-    float push = smoothstep(0.3, 0.0, dist) * 0.1;
-    vec2 dir = d / max(dist, 0.0001);
-    dir.x /= uAspect;
-    ndc += dir * push;
-    clip.xy = ndc * clip.w;
-    gl_Position = clip;
-    gl_PointSize = uSize * uPixelRatio * (0.5 + aSeed) / -mv.z;
-    vAlpha = (0.06 + 0.5 * beam) * (0.4 + 0.6 * aSeed) * smoothstep(0.0, 0.3, p.y) * smoothstep(3.2, 2.6, p.y);
-  }
-`;
-const DUST_FRAG = /* glsl */ `
-  varying float vAlpha;
-  void main() {
-    float d = length(gl_PointCoord - 0.5);
-    gl_FragColor = vec4(vec3(0.92, 0.9, 1.0), smoothstep(0.5, 0.0, d) * vAlpha);
-  }
-`;
 const BEAM_VERT = /* glsl */ `
   varying float vY;
   varying float vEdge;
@@ -218,9 +181,9 @@ export function createIronWorld(host, { phone = false, still = false } = {}) {
   spot.position.set(0.1, 4.3, 0.6);
   spot.target.position.set(0, 0.9, 0);
   scene.add(spot, spot.target);
-  const purple = new DirectionalLight("#8b3fd1", 3.2);
+  const purple = new DirectionalLight("#b9c0c8", 1.6); // cool steel rim from behind (was purple: read as space, 16 Dec)
   purple.position.set(-2.4, 1.8, -3);
-  const crimson = new DirectionalLight("#a50f25", 1.4);
+  const crimson = new DirectionalLight("#a50f25", 0.7);
   crimson.position.set(2.6, 0.2, 2.2);
   scene.add(purple, crimson, new HemisphereLight("#26262c", "#000000", 0.35));
 
@@ -228,10 +191,7 @@ export function createIronWorld(host, { phone = false, still = false } = {}) {
   const hazeTex = keep(canvasTexture(1024, 512, (ctx, w, h) => {
     ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h);
     let g = ctx.createRadialGradient(w * 0.5, h * 0.45, 0, w * 0.5, h * 0.45, w * 0.42);
-    g.addColorStop(0, "rgba(98,30,150,0.75)"); g.addColorStop(0.45, "rgba(52,14,84,0.45)"); g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    g = ctx.createRadialGradient(w * 0.58, h * 0.86, 0, w * 0.58, h * 0.86, w * 0.3);
-    g.addColorStop(0, "rgba(158,16,40,0.32)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    g.addColorStop(0, "rgba(40,42,46,0.55)"); g.addColorStop(0.5, "rgba(20,21,24,0.35)"); g.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   }));
   const haze = new Mesh(keep(new PlaneGeometry(26, 13)), keep(new MeshBasicMaterial({ map: hazeTex, fog: false, depthWrite: false, toneMapped: false })));
@@ -404,34 +364,11 @@ export function createIronWorld(host, { phone = false, still = false } = {}) {
     return m;
   }));
 
-  // ---------- dust in the light ----------
-  const count = still ? 0 : phone ? 320 : 800;
-  let dust = null;
-  if (count) {
-    const pos = new Float32Array(count * 3), seed = new Float32Array(count);
-    for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 4.4;
-      pos[i * 3 + 1] = Math.random() * 3.2;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 3.2;
-      seed[i] = Math.random();
-    }
-    const g = keep(new BufferGeometry());
-    g.setAttribute("position", new Float32BufferAttribute(pos, 3));
-    g.setAttribute("aSeed", new Float32BufferAttribute(seed, 1));
-    const m = keep(new ShaderMaterial({
-      vertexShader: DUST_VERT, fragmentShader: DUST_FRAG, transparent: true, depthWrite: false, blending: AdditiveBlending,
-      uniforms: { uTime: { value: 0 }, uPointer: { value: new Vector2(9, 9) }, uAspect: { value: 1 }, uSize: { value: phone ? 24 : 28 }, uPixelRatio: { value: pixelRatio } },
-    }));
-    dust = new Points(g, m);
-    dust.frustumCulled = false;
-    scene.add(dust);
-  }
-
   // ---------- state ----------
   let progress = still ? T.platesOut[0] : 0;
   let shown = progress;
-  const pointer = new Vector2(), pointerSmooth = new Vector2(), dustPointer = new Vector2(9, 9);
-  const ZERO = new Vector2(0, 0), FAR = new Vector2(9, 9);
+  const pointer = new Vector2(), pointerSmooth = new Vector2();
+  const ZERO = new Vector2(0, 0);
   let pointerActive = false, aspect = 1, visible = true, raf = 0, last = performance.now(), time = 0, slowFrames = 0, frames = 0, halfRate = false, acc = 0, slow2 = 0;
   const camPos = new Vector3(), camTgt = new Vector3(), tmpA = new Vector3(), tmpB = new Vector3();
 
@@ -490,7 +427,6 @@ export function createIronWorld(host, { phone = false, still = false } = {}) {
     camera.aspect = aspect;
     camera.fov = aspect < 0.8 ? 40 : 32;
     camera.updateProjectionMatrix();
-    if (dust) dust.material.uniforms.uAspect.value = aspect;
     if (still) draw(0);
   }
 
@@ -504,12 +440,6 @@ export function createIronWorld(host, { phone = false, still = false } = {}) {
     camera.position.copy(camPos);
     camera.lookAt(camTgt);
     pose(shown, still ? 0 : time);
-    if (dust) {
-      const u = dust.material.uniforms;
-      u.uTime.value = time;
-      dustPointer.lerp(pointerActive ? pointer : FAR, pointerActive ? Math.min(1, dt * 10) : 1);
-      u.uPointer.value.copy(dustPointer);
-    }
     renderer.render(scene, camera);
   }
 
@@ -536,7 +466,6 @@ export function createIronWorld(host, { phone = false, still = false } = {}) {
       if (slowFrames > 45 && pixelRatio > 1) {
         pixelRatio = 1;
         renderer.setPixelRatio(1);
-        if (dust) dust.material.uniforms.uPixelRatio.value = 1;
         resize();
       }
     }

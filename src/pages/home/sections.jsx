@@ -1,82 +1,15 @@
-// Interactive sections for the home page (test 2).
-import { useEffect, useId, useRef, useState } from "react";
+// Sections for the home page (refined 16 Dec 2026: no glows, tilts, scrambles or marquee).
+import { useId, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { useGSAP } from "@gsap/react";
 import { PLANS, COMPARE, ALL_PLANS } from "../../config";
 import { LEVEL, questionCount, minutesFor } from "../../lib/tiers";
 import { go } from "../../lib/router";
-import { prefersReduced, finePointer } from "./motion";
+import { prefersReduced } from "./motion";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText, ScrambleTextPlugin);
-
-// ---------- small effects ----------
-
-// A glow that follows the mouse inside an element (CSS reads --mx / --my).
-export function useSpotlight() {
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !finePointer()) return;
-    const move = (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    };
-    el.addEventListener("pointermove", move, { passive: true });
-    return () => el.removeEventListener("pointermove", move);
-  }, []);
-  return ref;
-}
-
-// The element leans towards the mouse, with a soft shine where the mouse is.
-export function useTilt(max = 9) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !finePointer() || prefersReduced()) return;
-    const rx = gsap.quickTo(el, "rotationX", { duration: 0.5, ease: "power3.out" });
-    const ry = gsap.quickTo(el, "rotationY", { duration: 0.5, ease: "power3.out" });
-    gsap.set(el, { transformPerspective: 900 });
-    const move = (e) => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      ry((x - 0.5) * max * 2);
-      rx(-(y - 0.5) * max * 2);
-      el.style.setProperty("--gx", `${x * 100}%`);
-      el.style.setProperty("--gy", `${y * 100}%`);
-    };
-    const leave = () => { rx(0); ry(0); };
-    el.addEventListener("pointermove", move, { passive: true });
-    el.addEventListener("pointerleave", leave);
-    return () => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); };
-  }, []);
-  return ref;
-}
-
-// Buttons that lean towards the mouse when it gets close.
-export function useMagnetic(strength = 0.35) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !finePointer() || prefersReduced()) return;
-    const xTo = gsap.quickTo(el, "x", { duration: 0.6, ease: "elastic.out(1, 0.4)" });
-    const yTo = gsap.quickTo(el, "y", { duration: 0.6, ease: "elastic.out(1, 0.4)" });
-    const zone = el.parentElement;
-    const move = (e) => {
-      const r = el.getBoundingClientRect();
-      xTo((e.clientX - (r.left + r.width / 2)) * strength);
-      yTo((e.clientY - (r.top + r.height / 2)) * strength);
-    };
-    const leave = () => { xTo(0); yTo(0); };
-    zone.addEventListener("pointermove", move, { passive: true });
-    zone.addEventListener("pointerleave", leave);
-    return () => { zone.removeEventListener("pointermove", move); zone.removeEventListener("pointerleave", leave); };
-  }, []);
-  return ref;
-}
+gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 // ---------- the plate, drawn flat (matches the 3D plates) ----------
 
@@ -131,76 +64,7 @@ export function PlateArt({ plan, className = "" }) {
   );
 }
 
-// ---------- marquee that speeds up with your scroll ----------
-
-function MarqueeRow({ children, reverse }) {
-  return (
-    <div className={"mq-row" + (reverse ? " rev" : "")}>
-      <div className="mq-track">{children}{children}</div>
-    </div>
-  );
-}
-
-export function Marquee() {
-  const root = useRef(null);
-  useGSAP(() => {
-    if (prefersReduced()) return;
-    const tracks = gsap.utils.toArray(root.current.querySelectorAll(".mq-track"));
-    const tweens = tracks.map((t, i) =>
-      gsap.fromTo(t, { xPercent: i % 2 ? -50 : 0 }, { xPercent: i % 2 ? 0 : -50, duration: 38 + i * 6, ease: "none", repeat: -1 })
-    );
-    ScrollTrigger.create({
-      trigger: root.current,
-      start: "top bottom",
-      end: "bottom top",
-      onUpdate: (self) => {
-        const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 350, 7);
-        tweens.forEach((tw) => {
-          gsap.to(tw, { timeScale: self.direction * boost, duration: 0.15, overwrite: true });
-          gsap.to(tw, { timeScale: self.direction, duration: 1.2, delay: 0.15, ease: "power2.out" });
-        });
-      },
-    });
-  }, { scope: root });
-  const plate = <span className="mq-plate"><PlateArt plan="monthly" /></span>;
-  const one = <>{["Stronger by design", "Plans built for you", "Checked before you see them"].map((t) => <span key={t} className="mq-item">{t}{plate}</span>)}</>;
-  const two = <>{["Train hard", "Eat properly", "Log every set", "Check in", "Grow"].map((t) => <span key={t} className="mq-item">{t}{plate}</span>)}</>;
-  return (
-    <section ref={root} className="marquee" aria-label="Stronger by design. Plans built for you.">
-      <div aria-hidden="true">
-        <MarqueeRow>{one}{one}</MarqueeRow>
-        <MarqueeRow reverse>{two}{two}</MarqueeRow>
-      </div>
-    </section>
-  );
-}
-
-// ---------- three pillars with a torch-like glow ----------
-
-function Pillar({ title, children }) {
-  const ref = useSpotlight();
-  return (
-    <article ref={ref} className="pillar">
-      <h3>{title}</h3>
-      <p>{children}</p>
-    </article>
-  );
-}
-
-export function Pillars() {
-  return (
-    <section className="section pillars-sec" aria-labelledby="pillars-h">
-      <h2 className="sr-only" id="pillars-h">What makes it different</h2>
-      <div className="wrap pillars">
-        <Pillar title="Built from your answers">A questionnaire on your goals, body, schedule, kit and food comes first. Nothing is copied and pasted.</Pillar>
-        <Pillar title="Checked by your coach">Every plan and every check-in is read and approved before you see it.</Pillar>
-        <Pillar title="Changes as you do">Your logs show what's working. Stalled lift, weight not moving? The plan changes.</Pillar>
-      </div>
-    </section>
-  );
-}
-
-// ---------- how it works: cards that stack as you scroll ----------
+// ---------- how it works ----------
 
 const STEPS = [
   ["Pick your plate", "One-off, Monthly or Premium. The heavier the plate, the more we ask and the more coaching you get."],
@@ -218,8 +82,8 @@ function StepArt({ i }) {
         {PLANS.map((p) => (
           <div key={p.id}>
             <PlateArt plan={p.id} />
-            <b>£{p.price}</b>
-            <span>{p.period === "once" ? "once" : "a month"}</span>
+            <b>{p.name.split(" ")[0]}</b>
+            <span>{p.plate} kg</span>
           </div>
         ))}
       </div>
@@ -271,29 +135,16 @@ function StepArt({ i }) {
   );
 }
 
-export function StackSteps() {
-  const root = useRef(null);
-  useGSAP(() => {
-    if (prefersReduced()) return;
-    const cards = gsap.utils.toArray(root.current.querySelectorAll(".step-card"));
-    cards.forEach((card, i) => {
-      const next = cards[i + 1];
-      if (!next) return;
-      gsap.to(card, {
-        scale: 0.93, "--dim": 0.5, ease: "none",
-        scrollTrigger: { trigger: next, start: "top 75%", end: "top 25%", scrub: true },
-      });
-    });
-  }, { scope: root });
+export function Steps() {
   return (
     <section className="section" id="how">
       <div className="wrap">
         <h2>How it works</h2>
-        <ol ref={root} className="stack-steps">
+        <ol className="steps2">
           {STEPS.map(([t, s], i) => (
-            <li key={t} className="step-card" style={{ "--i": i }}>
-              <span className="step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              <div>
+            <li key={t}>
+              <span className="steps2-n" aria-hidden="true">{i + 1}</span>
+              <div className="steps2-text">
                 <h3>{t}</h3>
                 <p>{s}</p>
               </div>
@@ -309,25 +160,13 @@ export function StackSteps() {
 // ---------- plans: pick your plate ----------
 
 function PlanCard({ p }) {
-  const ref = useTilt(7);
-  const priceRef = useRef(null);
-  useGSAP(() => {
-    if (prefersReduced()) return;
-    const o = { v: 0 };
-    gsap.to(o, {
-      v: p.price, duration: 1.2, ease: "power3.out",
-      scrollTrigger: { trigger: priceRef.current, start: "top 88%", once: true },
-      onUpdate: () => { if (priceRef.current) priceRef.current.textContent = "£" + Math.round(o.v); },
-    });
-  });
   return (
-    <article ref={ref} className={"plan2 " + p.colour}>
-      <div className="plan2-shine" aria-hidden="true" />
-      <PlateArt plan={p.id} className="spin" />
+    <article className={"plan2 " + p.colour}>
+      <PlateArt plan={p.id} className="plan2-plate" />
       <h3>{p.name}</h3>
       <span className="small muted">{p.plate} kg plate, {p.checkinDays ? `check-in every ${p.checkinDays === 7 ? "week" : "2 weeks"}` : "no check-ins"}</span>
       <div className="price">
-        <b ref={priceRef}>£{p.price}</b>
+        <b>£{p.price}</b>
         <span>{p.period === "once" ? "one payment" : "a month"}</span>
       </div>
       <span className="small muted per-week">{p.period === "once" ? "No subscription" : `About £${Math.round((p.price * 12) / 52)} a week`}</span>
@@ -371,7 +210,6 @@ function Compare() {
               <th scope="col" key={p.id} className={p.colour}>
                 <PlateArt plan={p.id} />
                 <b>{p.name}</b>
-                <span>£{p.price} {p.period === "once" ? "once" : "a month"}</span>
               </th>
             ))}
           </tr>
@@ -417,18 +255,14 @@ export function RevealText({ children, className = "" }) {
 // ---------- last call ----------
 
 export function FinalCta() {
-  const spot = useSpotlight();
-  const mag = useMagnetic();
   return (
     <section className="wrap" style={{ paddingBottom: 40 }}>
-      <div ref={spot} className="cta2">
+      <div className="cta2">
         <div>
           <h2>Start today.</h2>
           <p>Answer the questions, pay, and your training and food plans arrive within 48 hours, checked by your coach.</p>
         </div>
-        <div className="mag-zone">
-          <button ref={mag} className="btn big-btn" onClick={() => go("start")}>Start the questionnaire</button>
-        </div>
+        <button className="btn big-btn" onClick={() => go("start")}>Start the questionnaire</button>
       </div>
     </section>
   );

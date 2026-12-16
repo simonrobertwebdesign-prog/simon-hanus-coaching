@@ -3,7 +3,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { prefersReduced } from "./motion";
-import { useSpotlight } from "./sections";
 
 const METHOD = {
   training: {
@@ -38,14 +37,12 @@ const METHOD = {
   },
 };
 
-function MethodCard({ n, title, text }) {
-  const ref = useSpotlight();
+function MethodRow({ n, title, text }) {
   return (
-    <article ref={ref} className="method-card">
-      <span className="method-num" data-text={n}>{n}</span>
-      <h3>{title}</h3>
-      <p>{text}</p>
-    </article>
+    <div className="method-row">
+      <dt><span className="method-fig">{n}</span><span className="method-t">{title}</span></dt>
+      <dd>{text}</dd>
+    </div>
   );
 }
 
@@ -73,20 +70,11 @@ export function Method() {
     return () => window.removeEventListener("resize", on);
   }, []);
 
-  // cards come in one after another; the big numbers scramble into place
+  // switching tab: the new rows settle in quickly (no entrance on first load: the content is just there)
   useGSAP(() => {
+    if (first.current) { first.current = false; return; }
     if (prefersReduced()) return;
-    const cards = grid.current.querySelectorAll(".method-card");
-    const nums = grid.current.querySelectorAll(".method-num");
-    const run = () => {
-      gsap.fromTo(cards, { y: 26, opacity: 0, rotationX: -8 }, { y: 0, opacity: 1, rotationX: 0, duration: 0.6, ease: "power3.out", stagger: 0.07, overwrite: true });
-      nums.forEach((n, i) => gsap.to(n, { duration: 0.8, delay: 0.1 + i * 0.07, scrambleText: { text: n.dataset.text, chars: "0123456789%×–+", speed: 0.6 }, overwrite: true }));
-    };
-    if (first.current) {
-      first.current = false;
-      gsap.set(cards, { opacity: 0 });
-      gsap.timeline({ scrollTrigger: { trigger: grid.current, start: "top 82%", once: true, onEnter: run } });
-    } else run();
+    gsap.fromTo(grid.current.querySelectorAll(".method-row"), { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "expo.out", stagger: 0.03, overwrite: true });
   }, { dependencies: [tab], scope: grid });
 
   const m = METHOD[tab];
@@ -106,9 +94,9 @@ export function Method() {
           </div>
         </div>
         <p className="method-intro muted">{m.intro}</p>
-        <div ref={grid} className="method-grid" role="tabpanel" key={tab}>
-          {m.items.map(([n, t, s]) => <MethodCard key={t} n={n} title={t} text={s} />)}
-        </div>
+        <dl ref={grid} className="method-list" role="tabpanel" key={tab}>
+          {m.items.map(([n, t, s]) => <MethodRow key={t} n={n} title={t} text={s} />)}
+        </dl>
       </div>
     </section>
   );
@@ -124,7 +112,7 @@ const WEEKS = {
   5: { name: "Upper / lower + push / pull / legs", days: ["Upper", "Lower", "", "Push", "Pull", "Legs", ""] },
   6: { name: "Push / pull / legs, twice", days: ["Push", "Pull", "Legs", "Push", "Pull", "Legs", ""] },
 };
-const KIND = { "Full body": "steel", Upper: "crimson", Lower: "purple", Push: "crimson", Pull: "purple", Legs: "steel" };
+const KIND = { "Full body": "steel", Upper: "crimson", Lower: "steel", Push: "crimson", Pull: "steel", Legs: "steel" };
 
 export function WeekPlanner() {
   const [n, setN] = useState(4);
@@ -134,8 +122,8 @@ export function WeekPlanner() {
   useGSAP(() => {
     if (prefersReduced()) return;
     if (firstRun.current) { firstRun.current = false; return; }
-    gsap.fromTo(grid.current.querySelectorAll(".week-cell"), { rotationY: -90, opacity: 0.2 }, { rotationY: 0, opacity: 1, duration: 0.55, ease: "back.out(1.4)", stagger: 0.05, overwrite: true });
-    gsap.fromTo(name.current, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out", overwrite: true });
+    gsap.fromTo(grid.current.querySelectorAll(".week-cell b"), { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "expo.out", stagger: 0.025, overwrite: true });
+    gsap.fromTo(name.current, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "expo.out", overwrite: true });
   }, { dependencies: [n], scope: grid });
   const w = WEEKS[n];
   return (
@@ -212,10 +200,9 @@ export function StartingNumbers() {
     build: "About 5 to 10% over this once you're trained. New to lifting? Start at this number to 5% over, and build muscle while you learn.",
     same: "Eat around this number and let the training do the work. Your weigh-ins show if it needs to move.",
   }[goal];
-  const spot = useSpotlight();
   return (
     <section className="section calc-sec" aria-labelledby="calc-h">
-      <div ref={spot} className="wrap calc">
+      <div className="wrap calc">
         <div>
           <h2 id="calc-h">Your starting numbers</h2>
           <p className="lead" style={{ marginTop: 14 }}>The same sums your food plan starts from. Move the slider and pick what fits you.</p>

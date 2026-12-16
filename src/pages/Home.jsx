@@ -5,7 +5,7 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { Story } from "./home/Story";
 import { prefersReduced } from "./home/motion";
-import { Marquee, Pillars, StackSteps, PlanCards, FinalCta, useTilt, useSpotlight } from "./home/sections";
+import { Steps, PlanCards, FinalCta } from "./home/sections";
 import { Method, WeekPlanner, StartingNumbers } from "./home/method";
 import { PLANS, BRAND } from "../config";
 import { go, scrollToId } from "../lib/router";
@@ -81,9 +81,9 @@ function Showcase() {
           ))}
         </div>
       </div>
-      <TiltScreen>
+      <div className="screen" role="tabpanel">
         <div className="app-bar">
-          {tab === "shop" ? <Plate plan="premium" size={26} /> : <span className="app-bar-dots" aria-hidden="true"><i /><i /><i /></span>}
+          {tab === "shop" && <Plate plan="premium" size={26} />}
           <b>Your client area</b>
           <span className="app-bar-plan">{tab === "shop" ? "Premium only" : "On every plan"}</span>
         </div>
@@ -169,20 +169,14 @@ function Showcase() {
           </div>
         )}
         <p className="small muted" style={{ marginTop: 18 }}>Example client with made-up numbers.</p>
-      </TiltScreen>
+      </div>
     </div>
   );
 }
 
-function TiltScreen({ children }) {
-  const ref = useTilt(5);
-  return <div ref={ref} className="screen" role="tabpanel">{children}</div>;
-}
-
 function InsideSection() {
-  const spot = useSpotlight();
   return (
-    <section ref={spot} className="section inside-sec" id="inside">
+    <section className="section inside-sec" id="inside">
       <div className="wrap">
         <Showcase />
       </div>
@@ -222,34 +216,14 @@ function useSmoothScroll() {
   }, []);
 }
 
-// Section headings stretch out to full width as they scroll into view.
-function useKineticHeadings() {
-  useEffect(() => {
-    if (prefersReduced()) return;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray("main > .section h2:not(.sr-only)").forEach((h) => {
-        gsap.fromTo(h, { fontVariationSettings: '"wdth" 60' }, {
-          fontVariationSettings: '"wdth" 108',
-          ease: "none",
-          scrollTrigger: { trigger: h, start: "top 95%", end: "top 62%", scrub: true },
-        });
-      });
-    });
-    return () => ctx.revert();
-  }, []);
-}
-
 export function Home({ session }) {
   useSmoothScroll();
-  useKineticHeadings();
   return (
     <>
       <Nav session={session} />
       <main>
         <Story />
-        <Marquee />
-        <Pillars />
-        <StackSteps />
+        <Steps />
         <Method />
         <WeekPlanner />
         <StartingNumbers />
@@ -314,7 +288,6 @@ export function Footer() {
             )}
           </nav>
         </div>
-        <div className="f-word" aria-hidden="true">Stronger by design.</div>
         <div className="f-bottom">
           <span>© {new Date().getFullYear()} {BRAND.name}</span>
           <span>Payments taken securely by Stripe. Prices in pounds, everything included.</span>

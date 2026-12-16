@@ -134,7 +134,7 @@ Do it, then save his exact words in Coaching Lessons. If it's a rule for every c
 | Swapped fish oil for tinned salmon (food first) | Keep what Simon wants; suggest the swap instead |
 | Vitamin D only October to March | All year |
 | Supplements put on the family shopping list | Supplements stay off every shopping list |
-| Took the "1000 mg" on a magnesium pot as the dose | Read actual magnesium on the back of the pot; ask for a photo |
+| Nearly used the "1000 mg" on the front of a magnesium pot as the dose | Read actual magnesium on the back of the pot; ask for a photo |
 | Picked new products when the family already had pots | Ask what they already have |
 | Percent-only portions of a shared pot | Grams of the cooked pot, % as a back-up |
 | Cod or normal salmon too fatty for a low-fat dinner | Check fat per portion; wild pink salmon |

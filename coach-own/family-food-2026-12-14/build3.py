@@ -274,7 +274,7 @@ def robert_plan():
             WEIGH_NOTE, WEEK_NOTE,
             "You picked \"Other\" for your diet without saying what. Tell your coach if there's anything you don't eat.",
             "Every main meal, the before-training snack included, has about 40 g protein or more, so your protein is spread through the day.",
-            "Supplements by time of day: morning with breakfast, vitamin D, vitamin B, vitamin C and 2 fish oil; afternoon, magnesium and zinc; dinner, 2 fish oil; creatine any time. No multivitamin needed on top.",
+            "Supplements by time of day: morning with breakfast, vitamin D, vitamin B, vitamin C and 2 fish oil; afternoon, magnesium and zinc; dinner, 2 fish oil; creatine any time. No multivitamin needed on top. Supplements aren't on the family shopping list: buy them on their own.",
             "Supplements: if you take any medicines, check with your GP or pharmacist before starting them (fish oil, for example, can matter with blood thinners). Plain fish oil, not cod liver oil.",
             "No pre-workout or caffeine needed: you train in the evening and caffeine late in the day can spoil your sleep. No protein powder needed either: your food already gives 210 g protein.",
             "Weigh yourself most mornings. This starts at about your maintenance. If the weekly average isn't creeping up (about 0.1 to 0.25 kg a week) after 2 to 3 weeks, your coach adds about 100 kcal; if it goes up faster, your coach takes a little off.",
@@ -288,25 +288,18 @@ def robert_plan():
 ROBERT_SUPPS = [  # 16 Dec 14:57, Simon: "magnesium should be their for sleep same as zinc both taken in afternoon and in mornings vitamin b and vitamin c and 2 fish oils so 4 a day in total"
     {"name": "Creatine monohydrate", "dose": "5 g (1 level scoop)", "when": "Once a day, every day (rest days too). Stir into a glass of water or your before-training skyr",
      "why": "The best-proven supplement for strength and muscle. 5 g suits your size. It takes about 3 to 4 weeks to build up in your muscles, so keep taking it. Plain creatine monohydrate powder, 250 g, about £8 to £9 at Sainsbury's (about 7 weeks)."},
-    {"name": "Vitamin D", "dose": "25 µg (1,000 IU), 1 tablet", "when": "Morning, with breakfast, October to March (all year if you're rarely outside in daylight)",
-     "why": "UK advice is that everyone should consider vitamin D in autumn and winter, as there isn't enough sun to make it, and food alone won't cover it. 25 µg is a safe dose for adults (don't go over 100 µg a day in total). Sainsbury's Vitamin D 25 µg, 90 tablets, about £3.50."},
+    {"name": "Vitamin D", "dose": "25 µg (1,000 IU), 1 tablet", "when": "Morning, with breakfast, every day of the year",
+     "why": "Helps keep bones and muscles working normally; food alone gives very little. 25 µg a day all year is a safe dose for adults (don't go over 100 µg a day in total). Sainsbury's Vitamin D 25 µg, 90 tablets, about £3.50."},
     {"name": "Vitamin B complex", "dose": "1 tablet (Vitabiotics Ultra B Complex)", "when": "Morning, with breakfast",
      "why": "All 8 B vitamins, which help turn food into energy and reduce tiredness. 1 a day gives 5 mg of vitamin B6; with the little in the magnesium that's 6.4 mg, under the 10 mg a day UK limit for B6 from supplements (more over a long time can cause tingling and numbness). Vitabiotics Ultra B Complex, 60 tablets, about £5 at Sainsbury's (2 months)."},
-    {"name": "Vitamin C", "dose": "500 mg, 1 tablet", "when": "Morning, with breakfast",
-     "why": "Supports the immune system and helps reduce tiredness. 500 mg is well under 1,000 mg a day, above which it can upset the stomach. Sainsbury's Slow Release Vitamin C 500 mg, 60 tablets, about £3.40 (2 months)."},
+    {"name": "Vitamin C", "dose": "1,000 mg, 1 tablet (the pot you have)", "when": "Morning, with breakfast",
+     "why": "Supports the immune system and helps reduce tiredness. 1,000 mg a day is the top of the UK amount for supplements: more can upset the stomach, so 1 a day and no other vitamin C tablets on top."},
     {"name": "Omega-3 fish oil", "dose": "4 capsules a day (about 1,000 mg EPA and DHA)", "when": "2 with breakfast and 2 with dinner",
      "why": "Omega-3 for general health, on top of Friday's salmon. Check the back of the pack for EPA and DHA, not the big number on the front. Plain fish oil, not cod liver oil. Ask your GP first if you're on blood thinners. Sainsbury's Omega 3 Fish Oil 1000 mg, 180 capsules, about £13 (about 6 weeks at 4 a day)."},
     {"name": "Magnesium", "dose": "375 mg, 1 tablet", "when": "Afternoon",
      "why": "Taken to help sleep and recovery; magnesium also helps reduce tiredness. 375 mg stays under 400 mg a day from supplements (more can upset the stomach). Sainsbury's Magnesium 375 mg (with a little vitamin B6), 60 tablets, about £4.40 (2 months)."},
     {"name": "Zinc", "dose": "15 mg, 1 tablet", "when": "Afternoon, with the magnesium",
      "why": "Taken to help sleep and recovery; zinc also supports the immune system. Keep zinc from supplements at 25 mg a day or less: more over a long time can lower copper and lead to anaemia. Sainsbury's Zinc 15 mg, 60 tablets, about £1.75 (2 months)."},
-]
-# Dad's own supplement lines on his copy of the family list (16 Dec: the other three plans are live, so the shared list stays as it is)
-ROBERT_EXTRAS = [
-    ("Sainsbury's", "Vitabiotics Ultra B Complex, 60 tablets", "1, if you're out", "£5.00", "(Robert; lasts 2 months)"),
-    ("Sainsbury's", "Immune slow release vitamin C 500mg, 60 tablets", "1, if you're out", "£3.40", "(Robert; lasts 2 months)"),
-    ("Sainsbury's", "Magnesium 375mg tablets, 60", "1, if you're out", "£4.40", "(Robert; lasts 2 months)"),
-    ("Sainsbury's", "Zinc 15mg tablets, 60", "1, if you're out", "£1.75", "(Robert; lasts 2 months)"),
 ]
 
 
@@ -375,12 +368,9 @@ PRODUCTS = {
     "honey": ("Sainsbury's", "Rowse runny honey, 340 g", 340, 3.00, "jar"),
     "cocopops": ("Sainsbury's", "Kellogg's Coco Pops, 480 g", 480, 3.30, "box"),
 }
-EXTRAS = [  # bought now and then, not every week
+EXTRAS = [  # bought now and then, not every week. No supplements (Simon, 16 Dec 15:07: "no leave suplimnets out of group shopping")
     ("Sainsbury's", "Kikkoman gluten free tamari, 250 ml", "1, if you're out", "£3.00", "(stir-fry; lasts about 5 weeks)"),
     ("Lidl", "Olive oil, 500 ml", "1, if you're out", "£3.99", "(all dinners; lasts about 6 weeks)"),
-    ("Sainsbury's", "Creatine monohydrate powder (plain), 250 g", "1, if you're out", "£8.57", "(Robert, and Anna if she takes it; about 7 weeks for one person)"),
-    ("Sainsbury's", "Bones vitamin D 25µg tablets, 90", "1, if you're out", "£3.50", "(Robert; lasts 3 months)"),
-    ("Sainsbury's", "Omega 3 fish oil 1000mg capsules, 180", "1, if you're out", "£13.00", "(Robert; 2 a day, lasts 3 months)"),
     ("Lidl", "Plain dried herbs and spices: sweet smoked paprika, ground cumin, garlic granules, dried mixed herbs", "1 each, if you're out", "£2.76", "(nothing hot; check each says gluten free or has nothing but the herb or spice in it)"),
 ]
 
@@ -473,12 +463,6 @@ if __name__ == "__main__":
     plans = {"anna": anna_plan(), "sam": sam_plan(), "simon": simon_plan(v1), "robert": robert_plan()}
     for k, p in plans.items():
         p.update(json.loads(json.dumps(fam)))
-        if k == "robert":  # dad's supplements on his copy only; fish oil now 4 a day
-            for r in p["shopping"]:
-                if r["item"].startswith("Omega 3 fish oil"):
-                    r["note"] = "(Robert; 4 a day, lasts about 6 weeks)"
-            at = max(i for i, r in enumerate(p["shopping"]) if r["note"].startswith("(Robert")) + 1
-            p["shopping"][at:at] = [{"shop": a, "item": b, "amount": c, "price": d, "note": e} for a, b, c, d, e in ROBERT_EXTRAS]
         p.pop("_share", None)
         for m in p["meals"]:
             m.pop("macros", None)

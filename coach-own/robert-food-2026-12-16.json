@@ -269,8 +269,8 @@
   {
    "name": "Vitamin D",
    "dose": "25 µg (1,000 IU), 1 tablet",
-   "when": "Morning, with breakfast, October to March (all year if you're rarely outside in daylight)",
-   "why": "UK advice is that everyone should consider vitamin D in autumn and winter, as there isn't enough sun to make it, and food alone won't cover it. 25 µg is a safe dose for adults (don't go over 100 µg a day in total). Sainsbury's Vitamin D 25 µg, 90 tablets, about £3.50."
+   "when": "Morning, with breakfast, every day of the year",
+   "why": "Helps keep bones and muscles working normally; food alone gives very little. 25 µg a day all year is a safe dose for adults (don't go over 100 µg a day in total). Sainsbury's Vitamin D 25 µg, 90 tablets, about £3.50."
   },
   {
    "name": "Vitamin B complex",
@@ -280,9 +280,9 @@
   },
   {
    "name": "Vitamin C",
-   "dose": "500 mg, 1 tablet",
+   "dose": "1,000 mg, 1 tablet (the pot you have)",
    "when": "Morning, with breakfast",
-   "why": "Supports the immune system and helps reduce tiredness. 500 mg is well under 1,000 mg a day, above which it can upset the stomach. Sainsbury's Slow Release Vitamin C 500 mg, 60 tablets, about £3.40 (2 months)."
+   "why": "Supports the immune system and helps reduce tiredness. 1,000 mg a day is the top of the UK amount for supplements: more can upset the stomach, so 1 a day and no other vitamin C tablets on top."
   },
   {
    "name": "Omega-3 fish oil",
@@ -318,7 +318,7 @@
   "The week this shopping list is for: Mon chicken fajita bowl, Tue mince and mash, Wed spaghetti bolognese, Thu chicken stir-fry, Fri salmon and potatoes, Sat mince and mash, Sun spaghetti bolognese. Cook the mince and the bolognese once for 2 nights each and keep the second half in the fridge. Swap the days round as you like.",
   "You picked \"Other\" for your diet without saying what. Tell your coach if there's anything you don't eat.",
   "Every main meal, the before-training snack included, has about 40 g protein or more, so your protein is spread through the day.",
-  "Supplements by time of day: morning with breakfast, vitamin D, vitamin B, vitamin C and 2 fish oil; afternoon, magnesium and zinc; dinner, 2 fish oil; creatine any time. No multivitamin needed on top.",
+  "Supplements by time of day: morning with breakfast, vitamin D, vitamin B, vitamin C and 2 fish oil; afternoon, magnesium and zinc; dinner, 2 fish oil; creatine any time. No multivitamin needed on top. Supplements aren't on the family shopping list: buy them on their own.",
   "Supplements: if you take any medicines, check with your GP or pharmacist before starting them (fish oil, for example, can matter with blood thinners). Plain fish oil, not cod liver oil.",
   "No pre-workout or caffeine needed: you train in the evening and caffeine late in the day can spoil your sleep. No protein powder needed either: your food already gives 210 g protein.",
   "Weigh yourself most mornings. This starts at about your maintenance. If the weekly average isn't creeping up (about 0.1 to 0.25 kg a week) after 2 to 3 weeks, your coach adds about 100 kcal; if it goes up faster, your coach takes a little off."
@@ -612,55 +612,6 @@
    "amount": "1, if you're out",
    "price": "£3.99",
    "note": "(all dinners; lasts about 6 weeks)"
-  },
-  {
-   "shop": "Sainsbury's",
-   "item": "Creatine monohydrate powder (plain), 250 g",
-   "amount": "1, if you're out",
-   "price": "£8.57",
-   "note": "(Robert, and Anna if she takes it; about 7 weeks for one person)"
-  },
-  {
-   "shop": "Sainsbury's",
-   "item": "Bones vitamin D 25µg tablets, 90",
-   "amount": "1, if you're out",
-   "price": "£3.50",
-   "note": "(Robert; lasts 3 months)"
-  },
-  {
-   "shop": "Sainsbury's",
-   "item": "Omega 3 fish oil 1000mg capsules, 180",
-   "amount": "1, if you're out",
-   "price": "£13.00",
-   "note": "(Robert; 4 a day, lasts about 6 weeks)"
-  },
-  {
-   "shop": "Sainsbury's",
-   "item": "Vitabiotics Ultra B Complex, 60 tablets",
-   "amount": "1, if you're out",
-   "price": "£5.00",
-   "note": "(Robert; lasts 2 months)"
-  },
-  {
-   "shop": "Sainsbury's",
-   "item": "Immune slow release vitamin C 500mg, 60 tablets",
-   "amount": "1, if you're out",
-   "price": "£3.40",
-   "note": "(Robert; lasts 2 months)"
-  },
-  {
-   "shop": "Sainsbury's",
-   "item": "Magnesium 375mg tablets, 60",
-   "amount": "1, if you're out",
-   "price": "£4.40",
-   "note": "(Robert; lasts 2 months)"
-  },
-  {
-   "shop": "Sainsbury's",
-   "item": "Zinc 15mg tablets, 60",
-   "amount": "1, if you're out",
-   "price": "£1.75",
-   "note": "(Robert; lasts 2 months)"
   },
   {
    "shop": "Lidl",

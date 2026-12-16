@@ -1,0 +1,673 @@
+{
+ "title": "Your food: 3,400 kcal, 210 g protein",
+ "calories": 3400,
+ "protein_g": 210,
+ "carbs_g": 430,
+ "fat_g": 90,
+ "summary": "Built for a slow lean bulk: about your maintenance, so you keep building without gaining much fat. 5 meals with very little cooking, and a lunch you can take to work. Dinner is one of 5 family dinners, the same food as Simon, Anna and Sam, in your amount. Nothing spicy.",
+ "meals": [
+  {
+   "name": "Breakfast: skyr, oats and fruit (about 860 kcal)",
+   "items": [
+    {
+     "food": "Arla skyr natural",
+     "amount": "200 g"
+    },
+    {
+     "food": "Porridge oats (stir in raw, or soak overnight)",
+     "amount": "100 g"
+    },
+    {
+     "food": "Frozen summer fruits",
+     "amount": "130 g"
+    },
+    {
+     "food": "Runny honey",
+     "amount": "10 g"
+    },
+    {
+     "food": "Walnuts",
+     "amount": "40 g"
+    }
+   ]
+  },
+  {
+   "name": "Lunch: chicken wraps to take to work (about 920 kcal)",
+   "items": [
+    {
+     "food": "Wholemeal tortilla wraps",
+     "amount": "3"
+    },
+    {
+     "food": "Chicken breast (raw weight; cook a batch for the week)",
+     "amount": "120 g"
+    },
+    {
+     "food": "Grated mature cheddar",
+     "amount": "40 g"
+    },
+    {
+     "food": "Salad: lettuce, cucumber, tomato",
+     "amount": "50 g"
+    },
+    {
+     "food": "Apple",
+     "amount": "1"
+    }
+   ]
+  },
+  {
+   "name": "Before training: 1 to 2 hours before (about 730 kcal)",
+   "items": [
+    {
+     "food": "Bananas",
+     "amount": "2"
+    },
+    {
+     "food": "Unsalted rice cakes",
+     "amount": "6"
+    },
+    {
+     "food": "Smooth peanut butter (on the rice cakes)",
+     "amount": "30 g"
+    },
+    {
+     "food": "Arla skyr natural (for protein before training)",
+     "amount": "200 g"
+    }
+   ]
+  },
+  {
+   "group": "Dinner: pick one of 5",
+   "label": "Chicken fajita bowl",
+   "name": "Dinner 1: Chicken fajita rice bowl (about 760 kcal)",
+   "items": [
+    {
+     "food": "Your portion of the cooked pot",
+     "amount": "about 350 g (25%)"
+    },
+    {
+     "food": "In your share: Chicken breast, raw",
+     "amount": "195 g"
+    },
+    {
+     "food": "In your share: Peppers",
+     "amount": "105 g"
+    },
+    {
+     "food": "In your share: Onion",
+     "amount": "60 g"
+    },
+    {
+     "food": "In your share: Sweetcorn (drained)",
+     "amount": "60 g"
+    },
+    {
+     "food": "In your share: Olive oil",
+     "amount": "4 g"
+    },
+    {
+     "food": "Basmati rice (dry weight)",
+     "amount": "115 g"
+    }
+   ],
+   "note": "The pot for all 4 of you: 780 g chicken breast, 420 g peppers (2½ peppers), 240 g onion (1½ onions), 240 g sweetcorn (about 1 tin), 18 g olive oil (about 4 tsp). Cooked, it weighs about 1,390 g: you about 350 g, Simon about 440 g, Sam about 280 g, Anna about 320 g. Slice the chicken, peppers and onion; fry in the oil with sweet smoked paprika, cumin and garlic (no chilli); stir in the sweetcorn. Squeeze of lime. Make the seasoning yourself: shop fajita mixes are spicy and often have wheat flour in them."
+  },
+  {
+   "group": "Dinner: pick one of 5",
+   "label": "Mince and mash",
+   "name": "Dinner 2: Turkey mince, mash and peas (about 770 kcal)",
+   "items": [
+    {
+     "food": "Your portion of the cooked pot",
+     "amount": "about 310 g (24%)"
+    },
+    {
+     "food": "In your share: Turkey breast mince, 2% fat, raw",
+     "amount": "170 g"
+    },
+    {
+     "food": "In your share: Onion",
+     "amount": "50 g"
+    },
+    {
+     "food": "In your share: Carrot",
+     "amount": "65 g"
+    },
+    {
+     "food": "In your share: Frozen peas",
+     "amount": "65 g"
+    },
+    {
+     "food": "In your share: Tomato purée",
+     "amount": "20 g"
+    },
+    {
+     "food": "In your share: Olive oil",
+     "amount": "3 g"
+    },
+    {
+     "food": "Potatoes (raw weight)",
+     "amount": "600 g"
+    }
+   ],
+   "note": "The pot for all 4 of you: 700 g turkey breast mince, 2% fat, 220 g onion (1½ onions), 270 g carrot (3½ carrots), 270 g frozen peas, 80 g tomato purée, 11 g olive oil (about 2 tsp). Cooked, it weighs about 1,300 g: you about 310 g, Simon about 410 g, Sam about 270 g, Anna about 310 g. Fry the onion in the oil, brown the mince, add grated carrot, garlic, the tomato purée, dried mixed herbs and a mug of water. Simmer 20 minutes and stir in the peas for the last 3. Boil the potatoes for 20 minutes and mash them with a splash of their cooking water (no butter or milk). No spice."
+  },
+  {
+   "group": "Dinner: pick one of 5",
+   "label": "Spaghetti bolognese",
+   "name": "Dinner 3: Beef and turkey bolognese with gluten free spaghetti (about 770 kcal)",
+   "items": [
+    {
+     "food": "Your portion of the cooked pot",
+     "amount": "about 450 g (25%)"
+    },
+    {
+     "food": "In your share: Beef mince, 5% fat, raw",
+     "amount": "100 g"
+    },
+    {
+     "food": "In your share: Turkey breast mince, 2% fat, raw",
+     "amount": "100 g"
+    },
+    {
+     "food": "In your share: Chopped tomatoes",
+     "amount": "205 g"
+    },
+    {
+     "food": "In your share: Onion",
+     "amount": "70 g"
+    },
+    {
+     "food": "In your share: Carrot",
+     "amount": "70 g"
+    },
+    {
+     "food": "In your share: Tomato purée",
+     "amount": "15 g"
+    },
+    {
+     "food": "Gluten free spaghetti (dry weight)",
+     "amount": "115 g"
+    }
+   ],
+   "note": "The pot for all 4 of you: 410 g beef mince, 5% fat, 410 g turkey breast mince, 2% fat, 820 g chopped tomatoes (about 2 tins), 270 g onion (2 onions), 270 g carrot (3½ carrots), 70 g tomato purée. Cooked, it weighs about 1,780 g: you about 450 g, Simon about 550 g, Sam about 370 g, Anna about 420 g. Brown both minces in a dry pan (5% beef needs no oil), add the onion, grated carrot and garlic, then the tomatoes, purée and dried mixed herbs. Simmer 25 minutes. Cook the gluten free spaghetti in its own pan."
+  },
+  {
+   "group": "Dinner: pick one of 5",
+   "label": "Chicken stir-fry",
+   "name": "Dinner 4: Chicken stir-fry with rice noodles (about 780 kcal)",
+   "items": [
+    {
+     "food": "Your portion of the cooked pot",
+     "amount": "about 370 g (25%)"
+    },
+    {
+     "food": "In your share: Chicken breast, raw",
+     "amount": "195 g"
+    },
+    {
+     "food": "In your share: Stir-fry veg",
+     "amount": "225 g"
+    },
+    {
+     "food": "In your share: Gluten free tamari (soy sauce)",
+     "amount": "15 ml"
+    },
+    {
+     "food": "In your share: Olive oil",
+     "amount": "4 g"
+    },
+    {
+     "food": "Gluten free rice noodles (dry weight)",
+     "amount": "125 g"
+    }
+   ],
+   "note": "The pot for all 4 of you: 780 g chicken breast, 900 g stir-fry veg, 60 ml gluten free tamari, 18 g olive oil (about 4 tsp). Cooked, it weighs about 1,470 g: you about 370 g, Simon about 470 g, Sam about 290 g, Anna about 340 g. Fry thin strips of chicken in the oil, add garlic, then the veg for 3 minutes, then the tamari. Soak or boil the rice noodles and toss them in. Use tamari, not normal soy sauce: normal soy sauce has wheat in it."
+  },
+  {
+   "group": "Dinner: pick one of 5",
+   "label": "Salmon and potatoes",
+   "name": "Dinner 5: Salmon, potatoes and peas (about 770 kcal)",
+   "items": [
+    {
+     "food": "Wild pink salmon (weighed frozen)",
+     "amount": "210 g (about 2 fillets)"
+    },
+    {
+     "food": "Frozen peas",
+     "amount": "105 g"
+    },
+    {
+     "food": "Potatoes (raw weight)",
+     "amount": "625 g"
+    }
+   ],
+   "note": "For all 4 of you: about 860 g salmon (about 10 fillets), plus each person's own potatoes and peas below. Bake the salmon from frozen for 20 to 25 minutes at 200°C with lemon, garlic and black pepper. Boil the potatoes (cut in chunks) for 15 to 20 minutes and the peas for 3 minutes. No oil needed. Each person weighs their own salmon: the fillets are about 90 g each."
+  },
+  {
+   "name": "Evening (about 160 kcal)",
+   "items": [
+    {
+     "food": "Arla skyr natural",
+     "amount": "150 g"
+    },
+    {
+     "food": "Runny honey",
+     "amount": "20 g"
+    }
+   ]
+  }
+ ],
+ "supplements": [
+  {
+   "name": "Creatine monohydrate",
+   "dose": "5 g (1 level scoop)",
+   "when": "Once a day, every day (rest days too). Stir into a glass of water or your before-training skyr",
+   "why": "The best-proven supplement for strength and muscle. 5 g suits your size. It takes about 3 to 4 weeks to build up in your muscles, so keep taking it. Plain creatine monohydrate powder, 250 g, about £8 to £9 at Sainsbury's (about 7 weeks)."
+  },
+  {
+   "name": "Vitamin D",
+   "dose": "25 µg (1,000 IU), 1 tablet",
+   "when": "Morning, with breakfast, October to March (all year if you're rarely outside in daylight)",
+   "why": "UK advice is that everyone should consider vitamin D in autumn and winter, as there isn't enough sun to make it, and food alone won't cover it. 25 µg is a safe dose for adults (don't go over 100 µg a day in total). Sainsbury's Vitamin D 25 µg, 90 tablets, about £3.50."
+  },
+  {
+   "name": "Vitamin B complex",
+   "dose": "1 tablet (Vitabiotics Ultra B Complex)",
+   "when": "Morning, with breakfast",
+   "why": "All 8 B vitamins, which help turn food into energy and reduce tiredness. 1 a day gives 5 mg of vitamin B6; with the little in the magnesium that's 6.4 mg, under the 10 mg a day UK limit for B6 from supplements (more over a long time can cause tingling and numbness). Vitabiotics Ultra B Complex, 60 tablets, about £5 at Sainsbury's (2 months)."
+  },
+  {
+   "name": "Vitamin C",
+   "dose": "500 mg, 1 tablet",
+   "when": "Morning, with breakfast",
+   "why": "Supports the immune system and helps reduce tiredness. 500 mg is well under 1,000 mg a day, above which it can upset the stomach. Sainsbury's Slow Release Vitamin C 500 mg, 60 tablets, about £3.40 (2 months)."
+  },
+  {
+   "name": "Omega-3 fish oil",
+   "dose": "4 capsules a day (about 1,000 mg EPA and DHA)",
+   "when": "2 with breakfast and 2 with dinner",
+   "why": "Omega-3 for general health, on top of Friday's salmon. Check the back of the pack for EPA and DHA, not the big number on the front. Plain fish oil, not cod liver oil. Ask your GP first if you're on blood thinners. Sainsbury's Omega 3 Fish Oil 1000 mg, 180 capsules, about £13 (about 6 weeks at 4 a day)."
+  },
+  {
+   "name": "Magnesium",
+   "dose": "375 mg, 1 tablet",
+   "when": "Afternoon",
+   "why": "Taken to help sleep and recovery; magnesium also helps reduce tiredness. 375 mg stays under 400 mg a day from supplements (more can upset the stomach). Sainsbury's Magnesium 375 mg (with a little vitamin B6), 60 tablets, about £4.40 (2 months)."
+  },
+  {
+   "name": "Zinc",
+   "dose": "15 mg, 1 tablet",
+   "when": "Afternoon, with the magnesium",
+   "why": "Taken to help sleep and recovery; zinc also supports the immune system. Keep zinc from supplements at 25 mg a day or less: more over a long time can lower copper and lead to anaemia. Sainsbury's Zinc 15 mg, 60 tablets, about £1.75 (2 months)."
+  }
+ ],
+ "swaps": [
+  "Skyr ↔ 0% fat Greek style yogurt (same weight)",
+  "Chicken ↔ a tin of tuna in water, drained, or turkey breast (same weight)",
+  "3 wraps ↔ 5 slices of wholemeal bread",
+  "Walnuts ↔ almonds or mixed nuts (same weight)",
+  "Any dinner ↔ any of the other 4, any night"
+ ],
+ "notes": [
+  "Your day comes to 3,420 to 3,440 kcal: 209 to 210 g protein, 427 to 432 g carbs and 89 to 91 g fat, depending on the dinner.",
+  "You train in the evening: have the before-training snack 1 to 2 hours before you go, and dinner after.",
+  "Every dinner is dairy free and gluten free for Anna, and none is spicy.",
+  "Weigh rice, pasta and noodles dry, potatoes raw, and meat and fish raw. For your portion of a pot: put your plate on the scales, zero them, and spoon on your grams. Pots cook down a bit differently each time, so if a pot looks much bigger or smaller than its weight here, weigh the whole pot (take the pan's weight off) and take your % of it instead.",
+  "The week this shopping list is for: Mon chicken fajita bowl, Tue mince and mash, Wed spaghetti bolognese, Thu chicken stir-fry, Fri salmon and potatoes, Sat mince and mash, Sun spaghetti bolognese. Cook the mince and the bolognese once for 2 nights each and keep the second half in the fridge. Swap the days round as you like.",
+  "You picked \"Other\" for your diet without saying what. Tell your coach if there's anything you don't eat.",
+  "Every main meal, the before-training snack included, has about 40 g protein or more, so your protein is spread through the day.",
+  "Supplements by time of day: morning with breakfast, vitamin D, vitamin B, vitamin C and 2 fish oil; afternoon, magnesium and zinc; dinner, 2 fish oil; creatine any time. No multivitamin needed on top.",
+  "Supplements: if you take any medicines, check with your GP or pharmacist before starting them (fish oil, for example, can matter with blood thinners). Plain fish oil, not cod liver oil.",
+  "No pre-workout or caffeine needed: you train in the evening and caffeine late in the day can spoil your sleep. No protein powder needed either: your food already gives 210 g protein.",
+  "Weigh yourself most mornings. This starts at about your maintenance. If the weekly average isn't creeping up (about 0.1 to 0.25 kg a week) after 2 to 3 weeks, your coach adds about 100 kcal; if it goes up faster, your coach takes a little off."
+ ],
+ "shopping_title": "Family shopping list: Simon, Anna, Sam and Robert",
+ "shopping_note": "One week for all four of you, bought together: Lidl first, then Sainsbury's for the gluten free things, turkey and salmon. Lidl doesn't put its prices online, so its prices are rough. Everything for the dinners and for Anna is dairy free and gluten free, and nothing is spicy.",
+ "shopping": [
+  {
+   "shop": "Lidl",
+   "item": "Crownfield porridge oats, 1 kg",
+   "amount": "2 bags",
+   "price": "£2.10",
+   "note": "(Robert, Sam, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Freshona frozen summer fruits, 500 g",
+   "amount": "9 bags",
+   "price": "£16.11",
+   "note": "(Anna, Robert, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Freshona frozen breakfast topper fruit, 500 g",
+   "amount": "4 bags",
+   "price": "£7.96",
+   "note": "(Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Alesto walnuts, 200 g",
+   "amount": "3 bags",
+   "price": "£5.97",
+   "note": "(Anna, Robert, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Woodcote 12 medium free range eggs",
+   "amount": "2 boxes",
+   "price": "£4.98",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Cherry tomatoes, 250 g",
+   "amount": "3 punnets",
+   "price": "£2.37",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Bananas, loose",
+   "amount": "28",
+   "price": "£4.20",
+   "note": "(Anna, Robert, Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Smooth peanut butter, 340 g",
+   "amount": "2 jars",
+   "price": "£2.58",
+   "note": "(Anna, Robert, Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Unsalted rice cakes, 100 g (about 12)",
+   "amount": "7 packs",
+   "price": "£4.55",
+   "note": "(Robert, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Golden Sun basmati rice, 1 kg",
+   "amount": "1 bag",
+   "price": "£1.69",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Mature cheddar, 400 g",
+   "amount": "2 blocks",
+   "price": "£4.98",
+   "note": "(Robert, Sam, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "British chicken breast fillets, 1 kg",
+   "amount": "5 packs",
+   "price": "£33.95",
+   "note": "(dinners, Robert, Sam, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "British beef mince 5% fat, 500 g",
+   "amount": "2 packs",
+   "price": "£9.98",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Wholemeal tortilla wraps, 8 pack",
+   "amount": "7 packs",
+   "price": "£7.63",
+   "note": "(Robert, Sam, Simon)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Semi-skimmed milk, 4 pints (2.27 L)",
+   "amount": "1 bottle",
+   "price": "£1.45",
+   "note": "(Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Mixed salad, 200 g",
+   "amount": "4 bags",
+   "price": "£3.16",
+   "note": "(Robert, Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Apples, loose",
+   "amount": "14",
+   "price": "£4.20",
+   "note": "(Robert, Sam)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Chopped tomatoes, 400 g tin",
+   "amount": "5 tins",
+   "price": "£2.10",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Sweetcorn in water, 326 g tin (260 g drained)",
+   "amount": "1 tin",
+   "price": "£0.55",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Brown onions, 1 kg (about 7)",
+   "amount": "2 bags",
+   "price": "£1.78",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Peppers, 3 pack",
+   "amount": "1 pack",
+   "price": "£1.09",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Carrots, 1 kg",
+   "amount": "2 bags",
+   "price": "£1.10",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Tomato purée, 200 g tube",
+   "amount": "2 tubes",
+   "price": "£1.10",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Stir fry vegetable mix, about 320 g",
+   "amount": "3 bags",
+   "price": "£3.27",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Freshona frozen garden peas, 1 kg",
+   "amount": "1 bag",
+   "price": "£1.35",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "White potatoes, 2 kg",
+   "amount": "3 bags",
+   "price": "£3.87",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Garlic, 4 bulbs",
+   "amount": "1 pack",
+   "price": "£0.69",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Lemon",
+   "amount": "1",
+   "price": "£0.30",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "British 2% fat turkey breast mince, 500 g",
+   "amount": "5 packs",
+   "price": "£24.75",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Wild pink salmon fillets, frozen, 360 g (about 4)",
+   "amount": "3 packs",
+   "price": "£16.50",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Free From oats (gluten free), 450 g",
+   "amount": "1 bag",
+   "price": "£1.70",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Free From brown sliced bread (gluten free), 535 g",
+   "amount": "2 loaves",
+   "price": "£3.80",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Alpro soya original drink, 1 L",
+   "amount": "3 cartons",
+   "price": "£6.30",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Alpro plain soya yogurt, 500 g",
+   "amount": "3 tubs",
+   "price": "£5.70",
+   "note": "(Anna)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Free From spaghetti (gluten free), 500 g",
+   "amount": "2 bags",
+   "price": "£1.50",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Thai Dragon pad thai rice noodles (gluten free), 200 g",
+   "amount": "3 packs",
+   "price": "£3.75",
+   "note": "(dinners)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Arla skyr natural, 1 kg",
+   "amount": "6 tubs",
+   "price": "£19.20",
+   "note": "(Robert, Simon)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Rowse runny honey, 340 g",
+   "amount": "3 jars",
+   "price": "£9.00",
+   "note": "(Anna, Robert, Simon)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Kellogg's Coco Pops, 480 g",
+   "amount": "1 box",
+   "price": "£3.30",
+   "note": "(Simon)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Kikkoman gluten free tamari, 250 ml",
+   "amount": "1, if you're out",
+   "price": "£3.00",
+   "note": "(stir-fry; lasts about 5 weeks)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Olive oil, 500 ml",
+   "amount": "1, if you're out",
+   "price": "£3.99",
+   "note": "(all dinners; lasts about 6 weeks)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Creatine monohydrate powder (plain), 250 g",
+   "amount": "1, if you're out",
+   "price": "£8.57",
+   "note": "(Robert, and Anna if she takes it; about 7 weeks for one person)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Bones vitamin D 25µg tablets, 90",
+   "amount": "1, if you're out",
+   "price": "£3.50",
+   "note": "(Robert; lasts 3 months)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Omega 3 fish oil 1000mg capsules, 180",
+   "amount": "1, if you're out",
+   "price": "£13.00",
+   "note": "(Robert; 4 a day, lasts about 6 weeks)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Vitabiotics Ultra B Complex, 60 tablets",
+   "amount": "1, if you're out",
+   "price": "£5.00",
+   "note": "(Robert; lasts 2 months)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Immune slow release vitamin C 500mg, 60 tablets",
+   "amount": "1, if you're out",
+   "price": "£3.40",
+   "note": "(Robert; lasts 2 months)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Magnesium 375mg tablets, 60",
+   "amount": "1, if you're out",
+   "price": "£4.40",
+   "note": "(Robert; lasts 2 months)"
+  },
+  {
+   "shop": "Sainsbury's",
+   "item": "Zinc 15mg tablets, 60",
+   "amount": "1, if you're out",
+   "price": "£1.75",
+   "note": "(Robert; lasts 2 months)"
+  },
+  {
+   "shop": "Lidl",
+   "item": "Plain dried herbs and spices: sweet smoked paprika, ground cumin, garlic granules, dried mixed herbs",
+   "amount": "1 each, if you're out",
+   "price": "£2.76",
+   "note": "(nothing hot; check each says gluten free or has nothing but the herb or spice in it)"
+  }
+ ]
+}

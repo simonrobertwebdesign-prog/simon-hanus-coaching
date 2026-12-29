@@ -10,6 +10,7 @@ import { PhotoCompare } from "../components/PhotoCompare";
 import { HowToButton, HowToFold } from "../components/HowTo";
 import { adherence, bodySummary, checkinState, lastTimeFor, lifts, nextDay, strengthSeries, weeklySessions } from "../lib/insights";
 import { bestSet, cx, fmtDate, fmtDay, kg, relDay, today, wt, isTimed, entryTimed, setText, setLong } from "../lib/util";
+import { plain, planNotes, splitNotes, splitSafety, whyExercise, whyMeal, whySupplement } from "../lib/explain";
 
 const NAV = [
   ["app", "Today", "today"],
@@ -352,6 +353,30 @@ function QuickWeigh({ reload }) {
   );
 }
 
+// Short notes and safety lines show as they are; longer set-up tips fold away so the plan stays easy to read.
+function Cue({ text, label = "Set-up tips" }) {
+  const t = plain(text);
+  if (!t) return null;
+  if (t.length <= 70) return <span className="note">{t}</span>;
+  const { safety, rest } = splitSafety(t);
+  return (
+    <>
+      {safety && <span className="note">{safety}</span>}
+      {rest && <details className="cue"><summary>{label}</summary><span className="note">{rest}</span></details>}
+    </>
+  );
+}
+
+function GoodToKnow({ items }) {
+  const { safety, rest } = splitNotes(items);
+  return (
+    <>
+      {safety.length > 0 && <><h3 className="stay-safe">Stay safe</h3><ul className="small">{safety.map((n) => <li key={n}>{n}</li>)}</ul></>}
+      {rest.length > 0 && <details className="cue"><summary>Good to know</summary><ul className="small">{rest.map((n) => <li key={n}>{n}</li>)}</ul></details>}
+    </>
+  );
+}
+
 function TrainingView({ plan, workouts, onLog, who }) {
   const c = plan.content;
   // Open on the session that's up next, not always the first one.
@@ -360,15 +385,8 @@ function TrainingView({ plan, workouts, onLog, who }) {
   return (
     <div className="stack" style={{ "--gap": "16px" }}>
       <div className="panel">
-        <p>{c.summary}</p>
-        {(() => {
-          const facts = [["When", c.schedule], ["How hard", c.effort], ["Getting stronger", c.progression]].filter(([, v]) => v);
-          return (
-            <div className="cols" style={{ "--n": facts.length, marginTop: 16 }}>
-              {facts.map(([k, v]) => <div key={k}><div className="small muted">{k}</div><b>{v}</b></div>)}
-            </div>
-          );
-        })()}
+        <div className="small muted">When</div>
+        <b>{plain(c.schedule) || c.title}</b>
       </div>
       <div className="days" role="group" aria-label="Training days">
         {c.days.map((d, k) => (
@@ -392,7 +410,8 @@ function TrainingView({ plan, workouts, onLog, who }) {
                 <tr key={e.name}>
                   <td>
                     <span className="ex-name">{e.name} <HowToButton name={e.name} /></span>
-                    {e.notes && <span className="note">{e.notes}</span>}
+                    {whyExercise(e.name) && <span className="why-line">{whyExercise(e.name)}</span>}
+                    <Cue text={e.notes} />
                     {last && <span className="note">Last: {last.sets.map((s) => setText(s, isTimed(e.reps))).join(", ")}</span>}
                   </td>
                   <td>{e.sets}</td><td>{e.reps}</td><td>{e.rest}</td>
@@ -401,7 +420,7 @@ function TrainingView({ plan, workouts, onLog, who }) {
             })}
           </tbody>
         </table>
-        {c.notes?.length > 0 && <ul className="small muted" style={{ marginTop: 14 }}>{c.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
+        <GoodToKnow items={planNotes(c)} />
       </div>
       <History workouts={workouts} />
     </div>
@@ -623,7 +642,8 @@ function MealChoice({ group, options }) {
           ))}
         </div>
         <div aria-live="polite">
-          <p style={{ fontWeight: 700, margin: "0 0 6px" }}>{m.name}</p>
+          <p style={{ fontWeight: 700, margin: "0 0 4px" }}>{m.name}</p>
+          <p className="why-line" style={{ margin: "0 0 8px" }}>{whyMeal(m)}</p>
           <ul>{m.items.map((it, k) => <li key={k}><span>{it.food}</span><span>{it.amount}</span></li>)}</ul>
           {m.note && <p className="small muted" style={{ marginTop: 10 }}>{m.note}</p>}
         </div>
@@ -639,7 +659,6 @@ function FoodView({ plan, tier }) {
       <div className="panel">
         <div className="panel-head">
           <div><div className="small muted">Every day</div><h2 data-h="3" style={{ fontSize: "2rem" }}>{c.calories?.toLocaleString()} kcal</h2></div>
-          <p className="muted" style={{ maxWidth: "46ch" }}>{c.summary}</p>
         </div>
         <div className="macros">
           <div className="macro"><span>Protein</span><b>{c.protein_g} g</b><i style={{ "--c": "var(--red)" }} /></div>
@@ -652,7 +671,7 @@ function FoodView({ plan, tier }) {
         <h2 data-h="3">Your meals</h2>
         {mealBlocks(c.meals).map((b) => (b.options ? <MealChoice key={b.group} group={b.group} options={b.options} /> : (
           <div className="meal" key={b.meal.name}>
-            <b>{b.meal.name}</b>
+            <div><b>{b.meal.name}</b><p className="why-line" style={{ margin: "4px 0 0" }}>{whyMeal(b.meal)}</p></div>
             <ul>{b.meal.items.map((it, k) => <li key={k}><span>{it.food}</span><span>{it.amount}</span></li>)}</ul>
           </div>
         )))}
@@ -665,7 +684,7 @@ function FoodView({ plan, tier }) {
             <tbody>
               {c.supplements.map((s, i) => (
                 <tr key={i}>
-                  <td>{s.name}{s.why && <div className="small muted" style={{ fontWeight: 400 }}>{s.why}</div>}</td>
+                  <td>{s.name}{whySupplement(s) && <span className="why-line">{whySupplement(s)}</span>}<Cue text={s.why} label="More" /></td>
                   <td style={{ fontWeight: 400 }}>{s.dose}</td>
                   <td style={{ fontWeight: 400 }}>{s.when}</td>
                 </tr>
@@ -679,8 +698,8 @@ function FoodView({ plan, tier }) {
       )}
       <div className="cols">
         {c.swaps?.length > 0 && <div className="panel"><h2 data-h="3">Easy swaps</h2><ul>{c.swaps.map((s) => <li key={s}>{s}</li>)}</ul></div>}
-        {c.notes?.length > 0 && <div className="panel"><h2 data-h="3">Notes</h2><ul>{c.notes.map((s) => <li key={s}>{s}</li>)}</ul></div>}
       </div>
+      {c.notes?.length > 0 && <div className="panel"><GoodToKnow items={c.notes} /></div>}
     </div>
   );
 }

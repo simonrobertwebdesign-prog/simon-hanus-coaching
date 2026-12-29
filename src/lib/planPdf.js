@@ -8,6 +8,7 @@ import boldUrl from "../assets/pdf/InstrumentSans-Bold.ttf?url";
 import headUrl from "../assets/pdf/Anybody-Heavy.ttf?url";
 import { BODY_CHARS, HEAD_CHARS } from "./pdfGlyphs";
 import { findExercise } from "./exercises";
+import { plain, whyExercise, whyMeal, whySupplement } from "./explain";
 
 const INK = [21, 32, 43];
 const GRAPHITE = [86, 98, 110];
@@ -26,7 +27,7 @@ const BOTTOM = PAGE_H - 20; // keep clear of the footer
 // ---------- text the fonts can draw ----------
 const SWAPS = [
   [/\s*↔\s*/g, ": swap for "], [/→/g, " to "], [/µg/g, "mcg"], [/µ/g, "mc"], [/≥\s*/g, "at least "], [/≤\s*/g, "up to "], [/≈\s*/g, "about "],
-  [/½/g, "1/2"], [/¼/g, "1/4"], [/¾/g, "3/4"], [/✓/g, ""], [/[   ]/g, " "], [/[‐‑]/g, "-"],
+  [/(\d)(?=[½¼¾])/g, "$1 "], [/½/g, "1/2"], [/¼/g, "1/4"], [/¾/g, "3/4"], [/✓/g, ""], [/[   ]/g, " "], [/[‐‑]/g, "-"],
 ];
 const bodySet = new Set(BODY_CHARS);
 const headSet = new Set(HEAD_CHARS);
@@ -159,8 +160,7 @@ function footers(doc) {
 
 // ---------- training ----------
 function training(doc, w, c) {
-  if (c.summary) w.text(c.summary, { size: 10.5, gap: 3 });
-  const facts = [["When", c.schedule], ["How hard", c.effort], ["Getting stronger", c.progression]].filter(([, v]) => v);
+  const facts = [["When", c.schedule], ["How hard", c.effort], ["Getting stronger", c.progression]].filter(([, v]) => v).map(([k, v]) => [k, plain(v)]);
   if (facts.length)
     w.table({
       body: facts,
@@ -175,12 +175,13 @@ function training(doc, w, c) {
   for (const day of c.days || []) {
     const body = [];
     for (const e of day.exercises || []) {
-      const hasNote = !!(e.notes && String(e.notes).trim());
+      const note = [whyExercise(e.name), plain(e.notes)].filter(Boolean).join(" ");
+      const hasNote = !!note;
       const box = { content: "", rowSpan: hasNote ? 2 : 1, styles: { minCellHeight: 9.5 } };
       body.push([{ content: e.name, styles: { fontStyle: "bold" } }, String(e.sets ?? ""), String(e.reps ?? ""), String(e.rest ?? ""), ...weeks.map(() => ({ ...box }))]);
-      if (hasNote) body.push([{ content: e.notes, colSpan: 4, styles: { fontSize: 8.3, textColor: GRAPHITE, cellPadding: { top: 0.6, bottom: 2.2, left: 2.2, right: 2.2 } } }]);
+      if (hasNote) body.push([{ content: note, colSpan: 4, styles: { fontSize: 8.3, textColor: GRAPHITE, cellPadding: { top: 0.6, bottom: 2.2, left: 2.2, right: 2.2 } } }]);
     }
-    const notes = (day.exercises || []).filter((e) => e.notes && String(e.notes).trim()).length;
+    const notes = (day.exercises || []).filter((e) => whyExercise(e.name) || e.notes).length;
     w.keep(16 + 8 + (day.exercises || []).length * 9.5 + notes * 5.5);
     w.heading(day.name, day.focus);
     w.table({
@@ -193,8 +194,8 @@ function training(doc, w, c) {
   }
 
   if (c.notes?.length) {
-    w.heading("Notes from your coach");
-    w.bullets(c.notes);
+    w.heading("Good to know");
+    w.bullets(c.notes.map(plain));
   }
 
   // How to do each exercise (the moving pictures stay on the website)
@@ -251,8 +252,6 @@ function food(doc, w, c) {
     });
     w.y += 22;
   }
-  if (c.summary) w.text(c.summary, { size: 10.5, gap: 3 });
-
   if (c.meals?.length) {
     w.keep(16 + 9 * 6);
     w.heading("Your meals");
@@ -263,6 +262,7 @@ function food(doc, w, c) {
         head: [[{ content: m.name, colSpan: 2 }]],
         headStyles: { fillColor: PAPER, textColor: INK, lineColor: RULE, fontSize: 9.5 },
         body: [
+          [{ content: whyMeal(m), colSpan: 2, styles: { fontSize: 8.6, textColor: GRAPHITE } }],
           ...(m.items || []).map((it) => [it.food, it.amount]),
           ...(m.note ? [[{ content: m.note, colSpan: 2, styles: { fontSize: 8.3, textColor: GRAPHITE } }]] : []),
         ],
@@ -280,7 +280,7 @@ function food(doc, w, c) {
       head: [["What", "How much", "When"]],
       body: c.supplements.flatMap((s) => [
         [{ content: s.name, styles: { fontStyle: "bold" } }, s.dose || "", s.when || ""],
-        ...(s.why ? [[{ content: s.why, colSpan: 3, styles: { fontSize: 8.3, textColor: GRAPHITE, cellPadding: { top: 0.6, bottom: 2.2, left: 2.2, right: 2.2 } } }]] : []),
+        ...(whySupplement(s) || s.why ? [[{ content: [whySupplement(s), plain(s.why)].filter(Boolean).join(" "), colSpan: 3, styles: { fontSize: 8.3, textColor: GRAPHITE, cellPadding: { top: 0.6, bottom: 2.2, left: 2.2, right: 2.2 } } }]] : []),
       ]),
       columnStyles: { 0: { cellWidth: 82 } },
     });
@@ -311,7 +311,7 @@ function food(doc, w, c) {
   }
 
   if (c.swaps?.length) { w.heading("Easy swaps"); w.bullets(c.swaps); }
-  if (c.notes?.length) { w.heading("Notes"); w.bullets(c.notes); }
+  if (c.notes?.length) { w.heading("Good to know"); w.bullets(c.notes.map(plain)); }
 }
 
 // ---------- the one thing the site calls ----------

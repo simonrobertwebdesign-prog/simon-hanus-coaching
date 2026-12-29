@@ -109,7 +109,7 @@ export const supabaseApi = {
     must(await sb.rpc("report_payment", { p_session: sessionId || null }));
   },
   async myPlans() {
-    const rows = must(await sb.from("plans").select("*").eq("client_id", me.id).eq("status", "live"));
+    const rows = must(await sb.from("plans").select("id, client_id, kind, status, version, content, created_at, approved_at").eq("client_id", me.id).eq("status", "live"));
     return {
       training: rows.find((p) => p.kind === "training") || null,
       nutrition: rows.find((p) => p.kind === "nutrition") || null,

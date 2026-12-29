@@ -10,6 +10,7 @@ import { cx, fmtDate, fmtDay, initials, kg, relDay, today, wt, entryTimed, setTe
 import { installAgent } from "../lib/agent";
 import { giftWork, giftCount, monthsWithUs, MAX_FRIENDS } from "../lib/gifts";
 import { LIBRARY, findExercise } from "../lib/exercises";
+import { plain, planNotes, whyExercise, whyMeal, whySupplement } from "../lib/explain";
 
 export function Coach({ route }) {
   const [counts, setCounts] = useState({ approvals: 0 });
@@ -298,20 +299,6 @@ function PlanApproval({ p, onDone }) {
         </div>
       </div>
       <div className="approval-body">
-        {p.why?.length > 0 && (
-          <div>
-            <h3 data-h="4" style={{ marginBottom: 10 }}>Why it's built like this</h3>
-            <div className="why">
-              {p.why.map((w, i) => (
-                <div className="why-item" key={i}>
-                  <b>{w.point}</b>
-                  <p><span>Why: </span>{w.why}</p>
-                  <p><span>Effect: </span>{w.effect}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
         {p.kind === "training" ? <TrainingPreview c={p.content} /> : <FoodPreview c={p.content} />}
       </div>
       <Decide
@@ -401,13 +388,7 @@ function TrainingPreview({ c }) {
     <div className="stack">
       <div>
         <h2 data-h="3">{c.title}</h2>
-        <p className="muted" style={{ marginTop: 4 }}>{c.summary}</p>
-        <p className="small" style={{ marginTop: 6 }}>
-          {[["When", c.schedule], ["Effort", c.effort]].filter(([, v]) => v).map(([k, v]) => (
-            <span key={k}><b>{k}:</b> {v.replace(/\.$/, "")}. </span>
-          ))}
-        </p>
-        {c.progression && <p className="small" style={{ marginTop: 4 }}><b>Progress:</b> {c.progression}</p>}
+        {c.schedule && <p className="small" style={{ marginTop: 6 }}><b>When:</b> {plain(c.schedule)}</p>}
       </div>
       <div className="cols" style={{ "--n": Math.min(3, c.days.length) }}>
         {c.days.map((d) => (
@@ -417,7 +398,7 @@ function TrainingPreview({ c }) {
             <table className="ex-table small" style={{ marginTop: 6 }}>
               <tbody>{d.exercises.map((e) => (
                 <tr key={e.name}>
-                  <td style={{ padding: "6px 4px" }}>{e.name}{e.notes && <div className="muted" style={{ fontWeight: 400, marginTop: 2 }}>{e.notes}</div>}</td>
+                  <td style={{ padding: "6px 4px" }}>{e.name}{whyExercise(e.name) && <div style={{ fontWeight: 400, marginTop: 2 }}>{whyExercise(e.name)}</div>}{e.notes && <div className="muted" style={{ fontWeight: 400, marginTop: 2 }}>{plain(e.notes)}</div>}</td>
                   <td style={{ padding: "6px 4px", whiteSpace: "nowrap", verticalAlign: "top" }}>{e.sets} × {e.reps}{e.rest && <div className="muted">{e.rest} rest</div>}</td>
                 </tr>
               ))}</tbody>
@@ -425,7 +406,7 @@ function TrainingPreview({ c }) {
           </div>
         ))}
       </div>
-      <PreviewList title="Notes for the client" items={c.notes} />
+      <PreviewList title="Notes (safety lines show, the rest folds away for the client)" items={planNotes(c).filter(Boolean).map(plain)} />
     </div>
   );
 }
@@ -446,7 +427,7 @@ function FoodPreview({ c }) {
   return (
     <div className="stack">
       <div className="row between">
-        <div><h2 data-h="3">{c.title}</h2><p className="muted" style={{ marginTop: 4 }}>{c.summary}</p></div>
+        <h2 data-h="3">{c.title}</h2>
         <span className="chip">{Number(c.calories).toLocaleString("en-GB")} kcal, P {c.protein_g} g, C {c.carbs_g} g, F {c.fat_g} g</span>
       </div>
       <div>
@@ -454,6 +435,7 @@ function FoodPreview({ c }) {
           <div className="meal" key={m.name}>
             <b>{m.name}{m.group && <span className="small muted" style={{ display: "block", fontWeight: 400 }}>{m.group}</span>}</b>
             <div>
+              <p className="small" style={{ margin: "0 0 6px" }}>{whyMeal(m)}</p>
               <ul>{m.items.map((it, i) => <li key={i}><span>{it.food}</span><span>{it.amount}</span></li>)}</ul>
               {m.note && <p className="small muted" style={{ marginTop: 8 }}>{m.note}</p>}
             </div>
@@ -463,7 +445,7 @@ function FoodPreview({ c }) {
       {c.supplements?.length > 0 && (
         <div className="meal">
           <b>Supplements</b>
-          <ul>{c.supplements.map((s, i) => <li key={i}><span>{s.name}{s.why ? ` (${s.why})` : ""}</span><span>{s.dose}, {s.when}</span></li>)}</ul>
+          <ul>{c.supplements.map((s, i) => <li key={i}><span>{s.name}{whySupplement(s) && <span className="muted" style={{ display: "block" }}>{whySupplement(s)}</span>}</span><span>{s.dose}, {s.when}</span></li>)}</ul>
         </div>
       )}
       {c.shopping?.length > 0 && (
@@ -473,7 +455,7 @@ function FoodPreview({ c }) {
         </div>
       )}
       <PreviewList title="Swaps" items={c.swaps} />
-      <PreviewList title="Notes for the client" items={c.notes} />
+      <PreviewList title="Notes (safety lines show, the rest folds away for the client)" items={[...(c.notes || []), ...(c.supplements || []).filter((s) => s.why).map((s) => `${s.name}: ${s.why}`)].map(plain)} />
     </div>
   );
 }
@@ -853,7 +835,7 @@ function PlanEditor({ plan, tier, onClose, onSaved }) {
                         <td><input className="input" value={s.name} placeholder="What" onChange={(e) => up("name", e.target.value)} aria-label="Supplement" /></td>
                         <td style={{ width: 120 }}><input className="input" value={s.dose} placeholder="How much" onChange={(e) => up("dose", e.target.value)} aria-label="Dose" /></td>
                         <td style={{ width: 170 }}><input className="input" value={s.when} placeholder="When" onChange={(e) => up("when", e.target.value)} aria-label="When" /></td>
-                        <td><input className="input" value={s.why || ""} placeholder="Why (optional)" onChange={(e) => up("why", e.target.value)} aria-label="Why" /></td>
+                        <td><input className="input" value={s.why || ""} placeholder="Limits and tips (optional)" onChange={(e) => up("why", e.target.value)} aria-label="Limits and tips" /></td>
                         <td style={{ width: 40 }}><button className="x" aria-label="Remove supplement" onClick={() => set("supplements", c.supplements.filter((_, i) => i !== si))}>✕</button></td>
                       </tr>
                     );
